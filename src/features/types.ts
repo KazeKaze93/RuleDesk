@@ -60,6 +60,11 @@ export type Feature = {
   settingsCaption?: string;
   /** Forget the saved feature state whenever its settings Switch is flipped. */
   resetStateOnToggle?: boolean;
+  /**
+   * Works from the user's own favorites: not run on another user's Favorites
+   * page (`isForeignFavoritesPage`), where the site's grid is left as it is.
+   */
+  ownFavoritesOnly?: boolean;
   mount: (ctx: FeatureContext) => void;
 };
 

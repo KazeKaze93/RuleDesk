@@ -27,6 +27,7 @@ import {
   type Feature,
 } from "../features/types";
 import { detectPageKind } from "../site/pages";
+import { isForeignFavoritesPage } from "./favorites-user";
 import { installMenuSkeleton } from "./menu-skeleton";
 import {
   SEARCH_TOOLS_AI_ROW_BODY_CLASS,
@@ -194,6 +195,10 @@ function favoritesOpenNarrowed(): boolean {
  */
 function holdFavoritesGrid(): void {
   if (document.body === null || detectPageKind(window.location.search) !== "favorites") {
+    return;
+  }
+  // Another user's favorites: the script draws no grid there, the site's stays.
+  if (isForeignFavoritesPage()) {
     return;
   }
   if (!resolveFeatureEnabled(peekLayoutSettings(), FAVORITES_FEATURE_ID, true)) {

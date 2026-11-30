@@ -1,3 +1,4 @@
+import { isForeignFavoritesPage } from "../boot/favorites-user";
 import { detectPageKind } from "./pages";
 import {
   SITE_SELECTORS,
@@ -199,7 +200,8 @@ export function syncFavoritesPage(
   root: ParentNode = document,
   search: string = window.location.search,
 ): void {
-  if (detectPageKind(search) !== "favorites") {
+  // Another user's favorites are not the user's: nothing of them is stored.
+  if (detectPageKind(search) !== "favorites" || isForeignFavoritesPage(search, root)) {
     return;
   }
 

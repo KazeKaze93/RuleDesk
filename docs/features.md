@@ -206,6 +206,8 @@ The site's Favorites page, with a column at the left that holds everything the s
 
 Select puts a selection bar at the top of the column: pick posts, then remove them from favorites, add them to a collection or, with an API key, download them. While posts are being selected the filters under the bar are shown but locked.
 
+All of this is for the user's own favorites. The favorites of another user (`page=favorites&s=view&id=…` with an id that is not the user's, opened from a profile) are left as the site shows them: no column, the site's grid and pager, and nothing of them is stored. The user's id is the one in the site's "My Favorites" link, kept for the pages that have no such link; it is never taken from the address of a Favorites page.
+
 The site has no search inside favorites. The script can offer one only because it keeps a local list: **Sync favorites** (settings → Favorites) walks the user's favorites pages once and stores ids and tags; "Full resync" rebuilds the list. Search, the type switch, Scroll and Shuffle appear after a full resync. The local list holds tags and ids only, so the site's other metatags (`rating:`, `score:`, `user:`) do not work here; they do on Posts.
 
 ## Download manager
