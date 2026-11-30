@@ -24,7 +24,7 @@ import {
   resolveFeatureEnabled,
   type BootLayoutSettings,
 } from "./cheap-appearance";
-import { readFavoritesUser } from "./favorites-user";
+import { readFavoritesUser, readFavoritesUserFromMenu } from "./favorites-user";
 import { readFeedCountCache, sameSearch, showFeedCount } from "./feed-count";
 import { applyHeaderLayout } from "./header-layout";
 import {
@@ -49,8 +49,6 @@ import {
 const FEED_FEATURE_ID = "feed";
 const FEED_COUNTER_FEATURE_ID = "feed-counter";
 const FEED_LABEL = "Feed";
-const MY_FAVORITES_LINK_SELECTOR = `li#${MY_FAVORITES_CONTAINER_ID} a[href*="page=favorites"]`;
-const POSITIVE_INT = /^[1-9]\d*$/;
 
 function findPostsItem(navbar: Element): HTMLLIElement | null {
   for (const anchor of navbar.querySelectorAll("li > a")) {
@@ -72,27 +70,12 @@ function makeItem(id: string, label: string, href: string): HTMLLIElement {
   return item;
 }
 
-/** The id in the site's own menu link, or null when the page has no such link. */
-function userIdFromSiteLink(): string | null {
-  const link = document.querySelector(MY_FAVORITES_LINK_SELECTOR);
-  const href = link?.getAttribute("href");
-  if (href === null || href === undefined) {
-    return null;
-  }
-  try {
-    const userId = new URL(href, window.location.href).searchParams.get(SEARCH_PARAM_ID);
-    return userId !== null && POSITIVE_INT.test(userId) ? userId : null;
-  } catch {
-    return null;
-  }
-}
-
 /**
  * The address of the user's favorites: from the site's own menu link, and on a
  * page that has none (Comments) from the id kept by the menu code.
  */
 function favoritesHref(): string | null {
-  const userId = userIdFromSiteLink() ?? readFavoritesUser();
+  const userId = readFavoritesUserFromMenu() ?? readFavoritesUser();
   if (userId === null) {
     return null;
   }

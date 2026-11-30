@@ -1,3 +1,4 @@
+import { isForeignFavoritesPage } from "../boot/favorites-user";
 import { SEARCH_PARAM_PID } from "../config/constants";
 import { getSyncState, loadFavSet } from "../storage/favs";
 import { FAVORITES_SYNC_PID_STEP } from "./favorites-sync";
@@ -80,9 +81,9 @@ function favoritesListIsComplete(): boolean {
   return sync?.finishedAt !== undefined && sync.running !== true;
 }
 
-/** Call once on the Favorites page. */
+/** Call once on the Favorites page. Another user's pager is left as it is. */
 export function mountFavoritesPager(search: string = window.location.search): void {
-  if (!favoritesListIsComplete()) {
+  if (isForeignFavoritesPage(search) || !favoritesListIsComplete()) {
     return;
   }
   const lastPid = lastRealPid(loadFavSet().size);

@@ -1226,6 +1226,7 @@ export const favoritesBulkFeature: Feature = {
   id: FEATURE_ID,
   label: FEATURE_LABEL,
   pages: [...FEATURE_PAGES],
+  ownFavoritesOnly: true,
   defaultEnabled: true,
   css: FEATURE_CSS,
   mount: mountFavoritesBulk,

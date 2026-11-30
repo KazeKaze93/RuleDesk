@@ -10,6 +10,7 @@ import {
   RDW_ROUTE_FOLLOWING,
   RDW_ROUTE_SETTINGS,
 } from "../src/pages/constants";
+import { FAVORITES_USER_KEY } from "../src/boot/favorites-user";
 import { hideRdwPage } from "../src/pages/host";
 import {
   installSiteMenu,
@@ -152,6 +153,7 @@ describe("navigateToRdwRoute history", () => {
 describe("favorites user id persistence", () => {
   beforeEach(() => {
     installGmMocks();
+    window.localStorage.clear();
     mountNavbar();
     window.history.replaceState(
       null,
@@ -167,24 +169,17 @@ describe("favorites user id persistence", () => {
     vi.restoreAllMocks();
   });
 
-  it("persists id from favorites URL when menu submenu is absent", () => {
+  it("does not take the id of a favorites page address as the user's own", () => {
     expect(getSyncState()).toBeUndefined();
-    const href = resolveFavoritesHref(document, window.location.search);
-    expect(href).toContain(`id=${String(USER_ID)}`);
-    expect(getSyncState()?.userId).toBe(USER_ID);
-    expect(getSyncState()?.finishedAt).toEqual(expect.any(String));
+    expect(resolveFavoritesHref(document)).toBeNull();
+    expect(getSyncState()).toBeUndefined();
+    expect(window.localStorage.getItem(FAVORITES_USER_KEY)).toBeNull();
   });
 
-  it("installSiteMenu keeps Favorites item on favorites page via URL id", () => {
+  it("installSiteMenu leaves Favorites out on a favorites page when no own id is known", () => {
     installSiteMenu();
-    const item = document.getElementById(MENU_ITEM_ID.favorites);
-    expect(item).not.toBeNull();
-    const anchor = item?.querySelector("a");
-    expect(anchor).toBeInstanceOf(HTMLAnchorElement);
-    expect(anchor?.getAttribute("href") ?? "").toContain(
-      `id=${String(USER_ID)}`,
-    );
-    expect(getSyncState()?.userId).toBe(USER_ID);
+    expect(document.getElementById(MENU_ITEM_ID.favorites)).toBeNull();
+    expect(getSyncState()).toBeUndefined();
   });
 
   it("prefers my-favorites-container link over URL and saved", () => {
@@ -201,7 +196,7 @@ describe("favorites user id persistence", () => {
       finishedAt: "2020-01-01T00:00:00.000Z",
       userId: 999,
     });
-    const href = resolveFavoritesHref(document, window.location.search);
+    const href = resolveFavoritesHref(document);
     expect(href).toContain(`id=${String(OTHER_USER_ID)}`);
     expect(getSyncState()?.userId).toBe(OTHER_USER_ID);
   });
@@ -210,7 +205,7 @@ describe("favorites user id persistence", () => {
     window.history.replaceState(null, "", "/index.php?page=post&s=list");
     persistFavoritesUserId(USER_ID);
     expect(getSyncState()?.userId).toBe(USER_ID);
-    const href = resolveFavoritesHref(document, window.location.search);
+    const href = resolveFavoritesHref(document);
     expect(href).toContain(`id=${String(USER_ID)}`);
   });
 

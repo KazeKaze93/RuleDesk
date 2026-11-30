@@ -1,5 +1,6 @@
 import { CURRENT_PAGE_CLASS, MENU_ITEM_ID, MY_FAVORITES_CONTAINER_ID } from "../pages/constants";
 import { FEED_COUNT_CSS } from "./feed-count";
+import { isForeignFavoritesPage } from "./favorites-user";
 import { STICKY_HEADER_CSS } from "./sticky-header";
 
 /**
@@ -441,6 +442,10 @@ function markSubnav(): void {
  */
 export function markFavoritesCurrent(navbar: Element): void {
   if (new URLSearchParams(window.location.search).get("page") !== FAVORITES_PAGE_PARAM) {
+    return;
+  }
+  // The menu item leads to the user's own favorites, not to the ones shown.
+  if (isForeignFavoritesPage()) {
     return;
   }
   if (navbar.querySelector(`li.${CURRENT_PAGE_CLASS}`) !== null) {

@@ -24,7 +24,6 @@ import {
 } from "../storage/schema";
 import { putFavoriteIndexEntriesQuietly } from "../storage/favorites-index";
 import { readFavoriteIndexEntries } from "./favorites-index-read";
-import { detectPageKind } from "./pages";
 import { extractPostIdFromFavoritesDeleteOnclick } from "./selectors";
 
 /** Minimum pause between sequential favorites page fetches. */
@@ -219,34 +218,17 @@ export function extractUserIdFromDocument(root: ParentNode): number | null {
 }
 
 /**
- * Reads `id` from a favorites view URL search string.
- * Returns null when the location is not a favorites page or id is missing.
- */
-export function extractUserIdFromFavoritesSearch(
-  search: string,
-): number | null {
-  if (detectPageKind(search) !== "favorites") {
-    return null;
-  }
-  const params = new URLSearchParams(search);
-  return parsePositiveInt(params.get(SEARCH_PARAM_ID));
-}
-
-/**
- * Resolve favorites owner id: menu link → favorites URL id → saved sync value.
+ * The user's own id: menu link → saved sync value. Never the `id` of a
+ * Favorites page address: that page may be another user's, and its id kept as
+ * the user's own would send the next sync to that user's favorites.
  */
 export function resolveFavoritesUserId(
   root: ParentNode,
-  search: string,
   savedUserId: number | undefined,
 ): number | null {
   const fromMenu = extractUserIdFromDocument(root);
   if (fromMenu !== null) {
     return fromMenu;
-  }
-  const fromUrl = extractUserIdFromFavoritesSearch(search);
-  if (fromUrl !== null) {
-    return fromUrl;
   }
   if (savedUserId !== undefined && Number.isFinite(savedUserId)) {
     return Math.trunc(savedUserId);
@@ -533,11 +515,7 @@ export async function runFavoritesSync(
   const tabId = options.tabId ?? createFavoritesSyncTabId();
 
   const existing = getSyncState();
-  const userId = resolveFavoritesUserId(
-    document,
-    window.location.search,
-    existing?.userId,
-  );
+  const userId = resolveFavoritesUserId(document, existing?.userId);
   if (userId === null) {
     log.warn("favorites sync: user id not found");
     return { status: "error", message: FAVORITES_SYNC_ERROR_NOT_LOGGED_IN };

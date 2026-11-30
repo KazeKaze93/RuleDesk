@@ -2,6 +2,10 @@
 
 What changed for the user in each version, newest first. Versions before 0.12.0 are not listed.
 
+## 0.75.4
+
+- Favorites of another user (opened from a profile) are shown as the site gives them. Before, the script put the user's own favorites in place of the grid when Scroll or hidden AI posts were on, cut the pager to the count of the user's own favorites, and took that user's id for the user's own: the menu item "Favorites" and a "Sync favorites" started on a page without the site's own "My Favorites" link then went to the other user's favorites. The script now takes the user's id only from the site's "My Favorites" link; an id taken wrongly before is put right on the next page that has the link (Posts)
+
 ## 0.75.3
 
 - Upload: the list of recent uploads the site now shows under the form stands to the right of the form, in a card of its own, and goes under it only when the window is too narrow. With nothing in it, the list is not shown

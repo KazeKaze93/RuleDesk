@@ -1,4 +1,5 @@
 import { log } from "../log";
+import { isForeignFavoritesPage } from "../boot/favorites-user";
 import type { PageKind } from "../site/pages";
 import { getFeatureChoiceValue, getFeatureState, setFeatureState } from "../storage/store";
 import {
@@ -77,12 +78,23 @@ export function clearChoiceBodyClasses(feature: Feature): void {
   }
 }
 
+/**
+ * The feature's pages, less another user's Favorites for a feature that works
+ * from the user's own favorites.
+ */
+export function runsOnPage(feature: Feature, pageKind: PageKind, search: string): boolean {
+  if (!feature.pages.includes(pageKind)) {
+    return false;
+  }
+  return feature.ownFavoritesOnly !== true || !isForeignFavoritesPage(search);
+}
+
 /** Mounts a feature that is not mounted yet, on the page given. */
 export function mountFeatureOnce(feature: Feature, pageKind: PageKind, search: string): void {
   if (mountedIds.has(feature.id)) {
     return;
   }
-  if (!feature.pages.includes(pageKind)) {
+  if (!runsOnPage(feature, pageKind, search)) {
     return;
   }
   mountedIds.add(feature.id);
@@ -111,7 +123,7 @@ export function applyFeatureChrome(
   if (mountedIds.has(feature.id)) {
     return;
   }
-  if (!feature.pages.includes(pageKind)) {
+  if (!runsOnPage(feature, pageKind, search)) {
     return;
   }
 

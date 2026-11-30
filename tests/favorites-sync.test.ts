@@ -16,7 +16,6 @@ import {
   FAVORITES_SYNC_PID_STEP,
   FAVORITES_SYNC_RETRY_DELAYS_MS,
   extractUserIdFromDocument,
-  extractUserIdFromFavoritesSearch,
   pageIdsAllInLocalSet,
   readFavoritesSyncMode,
   resolveFavoritesUserId,
@@ -188,40 +187,17 @@ describe("resolveFavoritesUserId", () => {
     document.body.replaceChildren();
   });
 
-  it("prefers menu link over URL and saved value", () => {
+  it("prefers menu link over saved value", () => {
     mountMyFavoritesLink(111);
-    expect(
-      resolveFavoritesUserId(
-        document,
-        "?page=favorites&s=view&id=222",
-        333,
-      ),
-    ).toBe(111);
-  });
-
-  it("uses favorites URL id when menu link is missing", () => {
-    expect(
-      extractUserIdFromFavoritesSearch("?page=favorites&s=view&id=222"),
-    ).toBe(222);
-    expect(
-      resolveFavoritesUserId(
-        document,
-        "?page=favorites&s=view&id=222",
-        333,
-      ),
-    ).toBe(222);
+    expect(resolveFavoritesUserId(document, 333)).toBe(111);
   });
 
   it("falls back to saved sync userId", () => {
-    expect(
-      resolveFavoritesUserId(document, "?page=post&s=list&tags=cat", 333),
-    ).toBe(333);
+    expect(resolveFavoritesUserId(document, 333)).toBe(333);
   });
 
   it("returns null when no source has an id", () => {
-    expect(
-      resolveFavoritesUserId(document, "?page=post&s=list&tags=cat", undefined),
-    ).toBeNull();
+    expect(resolveFavoritesUserId(document, undefined)).toBeNull();
   });
 });
 
@@ -491,18 +467,13 @@ describe("runFavoritesSync", () => {
     });
   });
 
-  it("resolves userId from favorites URL when menu link is absent", async () => {
+  it("does not take the user id from a favorites page address", async () => {
     document.body.replaceChildren();
     vi.stubGlobal("location", {
       search: `?page=favorites&s=view&id=${String(USER_ID)}`,
     });
-    mockFetchSequence([
-      {
-        body: favoritesPageHtml({
-          ids: [9],
-        }),
-      },
-    ]);
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
 
     const result = await runFavoritesSync({
       onProgress: () => {},
@@ -510,8 +481,9 @@ describe("runFavoritesSync", () => {
       tabId: TAB_ID,
     });
 
-    expect(result).toEqual({ status: "completed", total: 1, pages: 1 });
-    expect(getSyncState()?.userId).toBe(USER_ID);
+    expect(result.status).toBe("error");
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(getSyncState()).toBeUndefined();
   });
 
   it("resolves userId from saved sync state when menu and URL lack it", async () => {

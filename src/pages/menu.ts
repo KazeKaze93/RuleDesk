@@ -119,18 +119,11 @@ function buildFavoritesHrefFromUserId(userId: number): string {
 
 /**
  * Favorites → site page; null when user id is unknown.
- * Sources (Package E): menu link → favorites URL id → saved sync userId.
- * Always persists a resolved id.
+ * Sources: menu link → saved sync userId. The id of a Favorites page address
+ * is never used: it may be another user's. Always persists a resolved id.
  */
-export function resolveFavoritesHref(
-  root: ParentNode = document,
-  search: string = window.location.search,
-): string | null {
-  const userId = resolveFavoritesUserId(
-    root,
-    search,
-    getSyncState()?.userId,
-  );
+export function resolveFavoritesHref(root: ParentNode = document): string | null {
+  const userId = resolveFavoritesUserId(root, getSyncState()?.userId);
   if (userId === null || userId <= 0) {
     return null;
   }
