@@ -111,6 +111,10 @@ const CLASS_STATS = "rdw-post-panel-stats";
 const CLASS_STAT_LABEL = "rdw-post-panel-stat-label";
 const CLASS_STAT_VALUE = "rdw-post-panel-stat-value";
 const CLASS_SOURCE = "rdw-post-panel-source";
+/** Holds the parts of the Source line, one under another. */
+const CLASS_SOURCES = "rdw-post-panel-sources";
+/** A part of the Source line that is text, not a link. */
+const CLASS_SOURCE_TEXT = "rdw-post-panel-source-text";
 const CLASS_ICAME = "rdw-post-panel-icame";
 const CLASS_COMMENTS = "rdw-post-panel-comments";
 const CLASS_COMMENTS_HOST = "rdw-post-panel-comments-host";
@@ -698,15 +702,26 @@ function StatRowView(props: { readonly row: StatRow }): JSX.Element {
   return (
     <>
       <span className={CLASS_STAT_LABEL}>{row.label}</span>
-      {row.label === "Source" && row.href !== null ? (
-        <a
-          className={`${CLASS_STAT_VALUE} ${CLASS_SOURCE}`}
-          href={row.href}
-          title={row.href}
-          rel={SOURCE_LINK_REL}
-        >
-          {row.value}
-        </a>
+      {row.label === "Source" && row.sources !== undefined ? (
+        <div className={`${CLASS_STAT_VALUE} ${CLASS_SOURCES}`}>
+          {row.sources.map((part, index) =>
+            part.href !== null ? (
+              <a
+                key={index}
+                className={CLASS_SOURCE}
+                href={part.href}
+                title={part.href}
+                rel={SOURCE_LINK_REL}
+              >
+                {part.text}
+              </a>
+            ) : (
+              <span key={index} className={CLASS_SOURCE_TEXT}>
+                {part.text}
+              </span>
+            ),
+          )}
+        </div>
       ) : row.href !== null ? (
         <a className={CLASS_STAT_VALUE} href={row.href}>
           {row.value}
@@ -729,6 +744,8 @@ export {
   CLASS_STATS,
   CLASS_ICAME,
   CLASS_SOURCE,
+  CLASS_SOURCES,
+  CLASS_SOURCE_TEXT,
   CLASS_COMMENTS,
   CLASS_COMMENTS_HOST,
   CLASS_INFO,

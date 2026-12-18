@@ -25,6 +25,7 @@ import {
   CLASS_ICAME,
   CLASS_ORIGINAL,
   CLASS_SOURCE,
+  CLASS_SOURCE_TEXT,
   CLASS_STATS,
   CLASS_TAB_PANEL,
   CLASS_TABS,
@@ -798,6 +799,68 @@ describe("postActionsFeature", () => {
     expect(source?.getAttribute("title")).toBe(SOURCE_HREF);
     expect(source?.getAttribute("rel")).toBe("nofollow noreferrer");
     expect(source?.hasAttribute("target")).toBe(false);
+  });
+
+  /** Puts new contents in the site's Source line built by buildPostDom. */
+  function setSourceLine(...nodes: (Node | string)[]): void {
+    const li = [...document.querySelectorAll("div#stats li")].find((item) =>
+      (item.textContent ?? "").startsWith("Source:"),
+    );
+    li?.replaceChildren("Source: ", ...nodes);
+  }
+
+  function siteLink(href: string, text: string): HTMLAnchorElement {
+    const link = document.createElement("a");
+    link.href = href;
+    link.rel = "nofollow";
+    link.textContent = text;
+    return link;
+  }
+
+  it("shows every link of a Source line with more than one source", () => {
+    buildPostDom();
+    setSourceLine(
+      siteLink("https://x.com/Nyx_x__", "x.com/Nyx_x__"),
+      " ",
+      siteLink("https://www.patreon.com/c/Nyx_x__", "www.patreon.com/c/Nyx_x__"),
+    );
+    postActionsFeature.mount(makeCtx());
+    const links = [...document.querySelectorAll(`a.${CLASS_SOURCE}`)];
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "https://x.com/Nyx_x__",
+      "https://www.patreon.com/c/Nyx_x__",
+    ]);
+    expect(links.map((link) => link.textContent)).toEqual([
+      "x.com/Nyx_x__",
+      "www.patreon.com/c/Nyx_x__",
+    ]);
+    expect(links.every((link) => link.getAttribute("rel") === "nofollow noreferrer")).toBe(true);
+  });
+
+  it("keeps a Source that is text, and a link that is no http(s) as text", () => {
+    buildPostDom();
+    setSourceLine(
+      "Pixiv user 123 ",
+      siteLink("https://x.com/Nyx_x__", "x.com/Nyx_x__"),
+      " ",
+      siteLink("javascript:void(0)", "bad link"),
+    );
+    postActionsFeature.mount(makeCtx());
+    const texts = [...document.querySelectorAll(`.${CLASS_SOURCE_TEXT}`)].map(
+      (node) => node.textContent,
+    );
+    expect(texts).toEqual(["Pixiv user 123", "bad link"]);
+    const links = [...document.querySelectorAll(`a.${CLASS_SOURCE}`)];
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(["https://x.com/Nyx_x__"]);
+    expect(document.querySelector('a[href^="javascript:"]')?.closest(`.${CLASS_STATS}`)).toBeNull();
+  });
+
+  it("shows a Source line that is only text", () => {
+    buildPostDom();
+    setSourceLine("my own drawing");
+    postActionsFeature.mount(makeCtx());
+    expect(document.querySelector(`a.${CLASS_SOURCE}`)).toBeNull();
+    expect(document.querySelector(`.${CLASS_SOURCE_TEXT}`)?.textContent).toBe("my own drawing");
   });
 
   it("omits Source row when site Source li is absent", () => {

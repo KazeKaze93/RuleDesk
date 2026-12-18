@@ -113,7 +113,7 @@ Wherever posts or cards can be selected, the bar is the same: how many are selec
 **Post side panel** replaces the site's scattered links with one panel beside the picture. On a wide window the picture and the panel stand together in the middle of the page. The picture is in the size the site gives it. It is made smaller only to be no wider than the room beside the panel, and a picture the site shows larger than its usual copy (wider than 850 px) also to be no taller than the window. The key F presses Favorite:
 
 - buttons: Favorite, Collections ("+"), Vote, "I came", Original (opens the full file), Download (saves the file; needs no key)
-- three tabs: **Info** (id, date, uploader, size, source, rating), **Comments** with their count, and **Related posts**
+- three tabs: **Info** (id, date, uploader, size, source, rating; every source of the post, one under another, a link of the web as a link and anything else as text), **Comments** with their count, and **Related posts**
 - the site's own actions in one list: Edit, Resize image, Report to moderation, Add note
 - when the post was opened from a custom collection: a strip with previous / next that walks the collection, and a button back to it
 

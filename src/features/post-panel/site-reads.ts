@@ -34,10 +34,19 @@ export const PANEL_STAT_LABELS = [
 
 export type PanelStatLabel = (typeof PANEL_STAT_LABELS)[number];
 
+/** One piece of the Source line: a link of the web, or text the uploader typed. */
+export type SourcePart = {
+  readonly text: string;
+  /** `http` or `https` only; null for text. */
+  readonly href: string | null;
+};
+
 export type StatRow = {
   readonly label: PanelStatLabel;
   readonly value: string;
   readonly href: string | null;
+  /** Source only: every link and piece of text of the line, in the site's order. */
+  readonly sources?: readonly SourcePart[];
 };
 
 export type MoreLink = {
@@ -300,24 +309,60 @@ function parsePostedRows(li: HTMLElement): StatRow[] {
   return rows;
 }
 
+const SOURCE_PREFIX_RE = /^\s*Source\s*:\s*/i;
+const HTTP_RE = /^https?:/i;
+
+/**
+ * The Source line as parts. A post may have more than one source: each
+ * link of the web is a part, and text between them is a part too, so that
+ * nothing the site shows is lost. A link that is no `http(s)` is text.
+ */
+function readSourceParts(li: HTMLElement): SourcePart[] {
+  const parts: SourcePart[] = [];
+  let text = "";
+  const flushText = (): void => {
+    const value = normalizeSpace(text);
+    text = "";
+    if (value.length > 0) {
+      parts.push({ text: value, href: null });
+    }
+  };
+  for (const node of li.childNodes) {
+    if (node instanceof HTMLAnchorElement) {
+      const href = node.getAttribute("href") ?? "";
+      const label = normalizeSpace(node.textContent ?? "");
+      // The address is the uploader's: only one of the web is made a link again.
+      if (href.length > 0 && href !== "#" && HTTP_RE.test(node.href)) {
+        flushText();
+        parts.push({ text: label.length > 0 ? label : href, href });
+      } else {
+        text += ` ${label} `;
+      }
+      continue;
+    }
+    if (node instanceof HTMLBRElement) {
+      flushText();
+      continue;
+    }
+    text += node.textContent ?? "";
+    if (parts.length === 0) {
+      text = text.replace(SOURCE_PREFIX_RE, "");
+    }
+  }
+  flushText();
+  return parts;
+}
+
 function parseSourceRow(li: HTMLElement): StatRow | null {
-  const link = li.querySelector("a[href]");
-  if (!(link instanceof HTMLAnchorElement)) {
+  const sources = readSourceParts(li);
+  if (sources.length === 0) {
     return null;
   }
-  const href = link.getAttribute("href");
-  if (href === null || href.length === 0 || href === "#") {
-    return null;
-  }
-  // The address is the uploader's: only one of the web is made a link again.
-  if (!/^https?:/i.test(link.href)) {
-    return null;
-  }
-  const text = link.textContent?.trim() ?? "";
   return {
     label: "Source",
-    value: text.length > 0 ? text : href,
-    href,
+    value: sources.map((part) => part.text).join(" "),
+    href: sources.find((part) => part.href !== null)?.href ?? null,
+    sources,
   };
 }
 
