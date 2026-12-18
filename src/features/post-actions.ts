@@ -232,6 +232,15 @@ ${BODY_SELECTOR} #${POST_ACTIONS_ID} .rdw-post-panel-stats {
 ${BODY_SELECTOR} #${POST_ACTIONS_ID} .rdw-post-panel-stat-label {
   color: var(--rdw-muted);
 }
+${BODY_SELECTOR} #${POST_ACTIONS_ID} .rdw-post-panel-sources {
+  display: grid;
+  gap: 2px;
+  /* A long link is cut inside the cell, not let out past the panel. */
+  min-width: 0;
+}
+${BODY_SELECTOR} #${POST_ACTIONS_ID} .rdw-post-panel-source-text {
+  overflow-wrap: anywhere;
+}
 ${BODY_SELECTOR} #${POST_ACTIONS_ID} .rdw-post-panel-source {
   display: block;
   overflow: hidden;

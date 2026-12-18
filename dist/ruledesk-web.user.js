@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         RuleDesk Web
 // @namespace    https://github.com/kazekaze93/ruledesk-web
-// @version      0.75.4
+// @version      0.75.5
 // @description  Collections, playlists, favorites, artist updates, and page tweaks for rule34.xxx
 // @license      GPL-3.0-or-later
 // @match        https://rule34.xxx/*
@@ -10913,12 +10913,12 @@ startEarlyLayout();
 whenDomReady(() => {
 	applyLayoutBeforePaint();
 	scheduleAfterFirstPaint(() => {
-		module.import('./app-C1iWunx4-m9Bi5ERN.js').then(function(n){return n.aW}).then(({ startApp }) => startApp()).catch((error) => {
+		module.import('./app-CSn2ri-i-DzHcq1PT.js').then(function(n){return n.aW}).then(({ startApp }) => startApp()).catch((error) => {
 			log.error("start failed", error);
 		});
 	});
 });})}}));
-System.register("./app-C1iWunx4-m9Bi5ERN.js", ['./___monkey.entry.js'],(function(exports,module){'use strict';var resolveSwitchThumbOn,
+System.register("./app-CSn2ri-i-DzHcq1PT.js", ['./___monkey.entry.js'],(function(exports,module){'use strict';var resolveSwitchThumbOn,
 RDW_THEME_ATTR,
 APPEARANCE_THEME_SITE,
 SITE_DEFAULT_SWITCH_ON,
@@ -24407,17 +24407,55 @@ function parsePostedRows(li) {
 	});
 	return rows;
 }
+var SOURCE_PREFIX_RE = /^\s*Source\s*:\s*/i;
+var HTTP_RE = /^https?:/i;
+/**
+* The Source line as parts. A post may have more than one source: each
+* link of the web is a part, and text between them is a part too, so that
+* nothing the site shows is lost. A link that is no `http(s)` is text.
+*/
+function readSourceParts(li) {
+	const parts = [];
+	let text = "";
+	const flushText = () => {
+		const value = normalizeSpace(text);
+		text = "";
+		if (value.length > 0) parts.push({
+			text: value,
+			href: null
+		});
+	};
+	for (const node of li.childNodes) {
+		if (node instanceof HTMLAnchorElement) {
+			const href = node.getAttribute("href") ?? "";
+			const label = normalizeSpace(node.textContent ?? "");
+			if (href.length > 0 && href !== "#" && HTTP_RE.test(node.href)) {
+				flushText();
+				parts.push({
+					text: label.length > 0 ? label : href,
+					href
+				});
+			} else text += ` ${label} `;
+			continue;
+		}
+		if (node instanceof HTMLBRElement) {
+			flushText();
+			continue;
+		}
+		text += node.textContent ?? "";
+		if (parts.length === 0) text = text.replace(SOURCE_PREFIX_RE, "");
+	}
+	flushText();
+	return parts;
+}
 function parseSourceRow(li) {
-	const link = li.querySelector("a[href]");
-	if (!(link instanceof HTMLAnchorElement)) return null;
-	const href = link.getAttribute("href");
-	if (href === null || href.length === 0 || href === "#") return null;
-	if (!/^https?:/i.test(link.href)) return null;
-	const text = link.textContent?.trim() ?? "";
+	const sources = readSourceParts(li);
+	if (sources.length === 0) return null;
 	return {
 		label: "Source",
-		value: text.length > 0 ? text : href,
-		href
+		value: sources.map((part) => part.text).join(" "),
+		href: sources.find((part) => part.href !== null)?.href ?? null,
+		sources
 	};
 }
 function parseSimpleRow(li, label) {
@@ -28078,6 +28116,10 @@ var CLASS_STATS = "rdw-post-panel-stats";
 var CLASS_STAT_LABEL = "rdw-post-panel-stat-label";
 var CLASS_STAT_VALUE = "rdw-post-panel-stat-value";
 var CLASS_SOURCE = "rdw-post-panel-source";
+/** Holds the parts of the Source line, one under another. */
+var CLASS_SOURCES = "rdw-post-panel-sources";
+/** A part of the Source line that is text, not a link. */
+var CLASS_SOURCE_TEXT = "rdw-post-panel-source-text";
 var CLASS_ICAME = "rdw-post-panel-icame";
 var CLASS_COMMENTS = "rdw-post-panel-comments";
 var CLASS_COMMENTS_HOST = "rdw-post-panel-comments-host";
@@ -28501,12 +28543,18 @@ function StatRowView(props) {
 	return /* @__PURE__ */ createVNode(Fragment, { children: [/* @__PURE__ */ createVNode("span", {
 		className: CLASS_STAT_LABEL,
 		children: row.label
-	}), row.label === "Source" && row.href !== null ? /* @__PURE__ */ createVNode("a", {
-		className: `${CLASS_STAT_VALUE} ${CLASS_SOURCE}`,
-		href: row.href,
-		title: row.href,
-		rel: SOURCE_LINK_REL,
-		children: row.value
+	}), row.label === "Source" && row.sources !== void 0 ? /* @__PURE__ */ createVNode("div", {
+		className: `${CLASS_STAT_VALUE} ${CLASS_SOURCES}`,
+		children: row.sources.map((part, index) => part.href !== null ? /* @__PURE__ */ createVNode("a", {
+			className: CLASS_SOURCE,
+			href: part.href,
+			title: part.href,
+			rel: SOURCE_LINK_REL,
+			children: part.text
+		}, index) : /* @__PURE__ */ createVNode("span", {
+			className: CLASS_SOURCE_TEXT,
+			children: part.text
+		}, index))
 	}) : row.href !== null ? /* @__PURE__ */ createVNode("a", {
 		className: CLASS_STAT_VALUE,
 		href: row.href,
@@ -28674,6 +28722,15 @@ ${BODY_SELECTOR$1} #${POST_ACTIONS_ID} .rdw-post-panel-stats {
 }
 ${BODY_SELECTOR$1} #${POST_ACTIONS_ID} .rdw-post-panel-stat-label {
   color: var(--rdw-muted);
+}
+${BODY_SELECTOR$1} #${POST_ACTIONS_ID} .rdw-post-panel-sources {
+  display: grid;
+  gap: 2px;
+  /* A long link is cut inside the cell, not let out past the panel. */
+  min-width: 0;
+}
+${BODY_SELECTOR$1} #${POST_ACTIONS_ID} .rdw-post-panel-source-text {
+  overflow-wrap: anywhere;
 }
 ${BODY_SELECTOR$1} #${POST_ACTIONS_ID} .rdw-post-panel-source {
   display: block;
@@ -31873,35 +31930,35 @@ var followingFactory = null;
 var statsFactory = null;
 function getSettingsFactory() {
 	if (settingsFactory === null) settingsFactory = async () => {
-		const mod = await module.import('./settings-page-BU5sIgob-B-ZbOQN2.js');
+		const mod = await module.import('./settings-page-IbbriEk_-BsJSRm9o.js');
 		return /* @__PURE__ */ createVNode(mod.SettingsPage, {});
 	};
 	return settingsFactory;
 }
 function getCollectionsFactory() {
 	if (collectionsFactory === null) collectionsFactory = async () => {
-		const mod = await module.import('./collections-page-Bl0FvZnK-UsQxOqPg.js');
+		const mod = await module.import('./collections-page-DZga8tjI-BnsvPF33.js');
 		return /* @__PURE__ */ createVNode(mod.CollectionsPage, {});
 	};
 	return collectionsFactory;
 }
 function getFollowingFactory() {
 	if (followingFactory === null) followingFactory = async () => {
-		const mod = await module.import('./following-page-EhN2N6xE-Dmq6UQht.js');
+		const mod = await module.import('./following-page-CoqjcXfx-ep9pmaUE.js');
 		return /* @__PURE__ */ createVNode(mod.FollowingPage, {});
 	};
 	return followingFactory;
 }
 function getStatsFactory() {
 	if (statsFactory === null) statsFactory = async () => {
-		const mod = await module.import('./stats-section-C-ndchgZ-T_Q5iuP9.js');
+		const mod = await module.import('./stats-section-DYFqx7XL-DbCCOjXr.js');
 		return /* @__PURE__ */ createVNode(mod.StatsPage, {});
 	};
 	return statsFactory;
 }
 function collectionDetailFactory(collectionId) {
 	return async () => {
-		const mod = await module.import('./collection-detail-page-xhl31Gy5-CTUKOdyv.js');
+		const mod = await module.import('./collection-detail-page-YcxiolRP-CXPueMhB.js');
 		return /* @__PURE__ */ createVNode(mod.CollectionDetailPage, { collectionId }, collectionId);
 	};
 }
@@ -33552,8 +33609,8 @@ async function startApp() {
 	await yieldToMain();
 	step("favorites sync resume", maybeResumeFavoritesSync);
 	step("stats point", recordStatsPoint);
-}var appC1iWunx4=/*#__PURE__*/Object.freeze({__proto__:null,A:useEscape,C:FEATURES,D:fetchNextPage,E:featureSettingsGroup,F:readSiteBlacklist,I:writeSiteBlacklist,M:useTagKindLookup,N:chipKindOfTag,O:fetchArtistSnapshot,P:TAG_KIND_LOOKUP_SETTING_ID,S:isFeatureEnabled,T:SETTINGS_GROUPS,_:readViewMode,a:SETTINGS_SECTION_UPLOAD,b:applyCssOnlyFeatureEnabled,c:writeTagSets,d:FOLLOWING_VIEW_STATE_ID,f:PAGE_CENTRE_PADDING,g:isViewMode,h:VIEW_OPTIONS,i:saveBackground,j:topFavoriteTags,k:setGridFavButtonsVisible,l:navigateToRdwRoute,m:VIEW_LIST,n:clearBackground,o:TAG_SET_TAGS_MAX,p:VIEW_LABEL,r:loadBackground,s:readTagSets,startApp:startApp,t:backgroundTooLarge,u:COLLECTIONS_VIEW_STATE_ID,v:writeViewMode,w:SETTINGS_GROUP,x:getFeatureChoice,y:applyCssOnlyFeatureChoice});exports("aW",appC1iWunx4);})}}));
-System.register("./settings-page-BU5sIgob-B-ZbOQN2.js", ['./app-C1iWunx4-m9Bi5ERN.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var useState,
+}var appCSn2riI=/*#__PURE__*/Object.freeze({__proto__:null,A:useEscape,C:FEATURES,D:fetchNextPage,E:featureSettingsGroup,F:readSiteBlacklist,I:writeSiteBlacklist,M:useTagKindLookup,N:chipKindOfTag,O:fetchArtistSnapshot,P:TAG_KIND_LOOKUP_SETTING_ID,S:isFeatureEnabled,T:SETTINGS_GROUPS,_:readViewMode,a:SETTINGS_SECTION_UPLOAD,b:applyCssOnlyFeatureEnabled,c:writeTagSets,d:FOLLOWING_VIEW_STATE_ID,f:PAGE_CENTRE_PADDING,g:isViewMode,h:VIEW_OPTIONS,i:saveBackground,j:topFavoriteTags,k:setGridFavButtonsVisible,l:navigateToRdwRoute,m:VIEW_LIST,n:clearBackground,o:TAG_SET_TAGS_MAX,p:VIEW_LABEL,r:loadBackground,s:readTagSets,startApp:startApp,t:backgroundTooLarge,u:COLLECTIONS_VIEW_STATE_ID,v:writeViewMode,w:SETTINGS_GROUP,x:getFeatureChoice,y:applyCssOnlyFeatureChoice});exports("aW",appCSn2riI);})}}));
+System.register("./settings-page-IbbriEk_-BsJSRm9o.js", ['./app-CSn2ri-i-DzHcq1PT.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var useState,
 useRef,
 useEffect,
 settingsSectionFromHash,
@@ -36578,7 +36635,7 @@ function SettingsPage() {
 		]
 	});
 }})}}));
-System.register("./collections-page-Bl0FvZnK-UsQxOqPg.js", ['./___monkey.entry.js','./app-C1iWunx4-m9Bi5ERN.js','./filter-terms-CT7fH-RQ-CPTFDA7H.js'],(function(exports){'use strict';var reloadFromStorage,
+System.register("./collections-page-DZga8tjI-BnsvPF33.js", ['./___monkey.entry.js','./app-CSn2ri-i-DzHcq1PT.js','./filter-terms-CT7fH-RQ-B8bx6ue4.js'],(function(exports){'use strict';var reloadFromStorage,
 load,
 listCollectionGroups,
 UI_TEXT,
@@ -38078,7 +38135,7 @@ function CollectionsPage() {
 		]
 	});
 }})}}));
-System.register("./following-page-EhN2N6xE-Dmq6UQht.js", ['./___monkey.entry.js','./app-C1iWunx4-m9Bi5ERN.js','./filter-terms-CT7fH-RQ-CPTFDA7H.js'],(function(exports){'use strict';var reloadFromStorage,
+System.register("./following-page-CoqjcXfx-ep9pmaUE.js", ['./___monkey.entry.js','./app-CSn2ri-i-DzHcq1PT.js','./filter-terms-CT7fH-RQ-B8bx6ue4.js'],(function(exports){'use strict';var reloadFromStorage,
 getSeenPostId,
 listFollowGroups,
 followKindOf,
@@ -39364,7 +39421,7 @@ function FollowingPage() {
 		]
 	});
 }})}}));
-System.register("./filter-terms-CT7fH-RQ-CPTFDA7H.js", ['./app-C1iWunx4-m9Bi5ERN.js'],(function(exports){'use strict';var useState,
+System.register("./filter-terms-CT7fH-RQ-B8bx6ue4.js", ['./app-CSn2ri-i-DzHcq1PT.js'],(function(exports){'use strict';var useState,
 useContext,
 OverlayInPlace,
 useRef,
@@ -40317,7 +40374,7 @@ function matchesAnyTerm(texts, terms) {
 	const lowered = texts.map((text) => text.toLowerCase());
 	return terms.some((term) => lowered.some((text) => text.includes(term)));
 }})}}));
-System.register("./stats-section-C-ndchgZ-T_Q5iuP9.js", ['./app-C1iWunx4-m9Bi5ERN.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var createVNode,
+System.register("./stats-section-DYFqx7XL-DbCCOjXr.js", ['./app-CSn2ri-i-DzHcq1PT.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var createVNode,
 Card,
 useState,
 useEffect,
@@ -41050,7 +41107,7 @@ function formatMonth(time) {
 		year: "numeric"
 	});
 }})}}));
-System.register("./collection-detail-page-xhl31Gy5-CTUKOdyv.js", ['./app-C1iWunx4-m9Bi5ERN.js','./___monkey.entry.js'],(function(exports){'use strict';var useState,
+System.register("./collection-detail-page-YcxiolRP-CXPueMhB.js", ['./app-CSn2ri-i-DzHcq1PT.js','./___monkey.entry.js'],(function(exports){'use strict';var useState,
 useEscape,
 useRef,
 useMemo,
