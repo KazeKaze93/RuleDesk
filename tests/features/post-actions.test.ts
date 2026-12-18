@@ -837,6 +837,23 @@ describe("postActionsFeature", () => {
     expect(links.every((link) => link.getAttribute("rel") === "nofollow noreferrer")).toBe(true);
   });
 
+  it("reads the Source line of two sources as the site gives it (docs/site.md)", () => {
+    buildPostDom();
+    const li = [...document.querySelectorAll("div#stats li")].find((item) =>
+      (item.textContent ?? "").startsWith("Source:"),
+    );
+    if (li !== undefined) {
+      li.innerHTML =
+        'Source: <a href="https://x.com/Nyx_x__" rel="nofollow">x.com/Nyx_x__</a> <a href="https://www.patreon.com/c/Nyx_x__" rel="nofollow">www.patreon.com/c/Nyx_x__</a>';
+    }
+    postActionsFeature.mount(makeCtx());
+    expect([...document.querySelectorAll(`a.${CLASS_SOURCE}`)].map((link) => link.textContent)).toEqual([
+      "x.com/Nyx_x__",
+      "www.patreon.com/c/Nyx_x__",
+    ]);
+    expect(document.querySelector(`.${CLASS_SOURCE_TEXT}`)).toBeNull();
+  });
+
   it("keeps a Source that is text, and a link that is no http(s) as text", () => {
     buildPostDom();
     setSourceLine(
