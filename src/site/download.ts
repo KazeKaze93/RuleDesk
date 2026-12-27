@@ -15,6 +15,12 @@ const FOLDER_MAX_LENGTH = 60;
 const FOLDER_FORBIDDEN = /[\\/:*?"<>|]+/g;
 const FOLDER_SPACES = /\s+/g;
 const FOLDER_EDGE = /^[. ]+|[. ]+$/g;
+/** Half of an emoji left at a cut. */
+const CUT_SURROGATE = /[\uD800-\uDBFF]$/;
+
+function cutText(text: string, length: number): string {
+  return text.length <= length ? text : text.slice(0, length).replace(CUT_SURROGATE, "");
+}
 
 /** `rule34-<postId>.<ext>`, the extension taken from the file address. */
 export function downloadFileName(url: string, postId: number): string {
@@ -34,11 +40,10 @@ export function downloadFileName(url: string, postId: number): string {
  * name. Where that download folder is, is the browser's own setting.
  */
 export function downloadFolder(label: string): string {
-  const safe = label
-    .replace(FOLDER_FORBIDDEN, " ")
-    .replace(FOLDER_SPACES, " ")
-    .slice(0, FOLDER_MAX_LENGTH)
-    .replace(FOLDER_EDGE, "");
+  const safe = cutText(
+    label.replace(FOLDER_FORBIDDEN, " ").replace(FOLDER_SPACES, " "),
+    FOLDER_MAX_LENGTH,
+  ).replace(FOLDER_EDGE, "");
   return safe.length > 0 ? safe : FOLDER_FALLBACK;
 }
 
@@ -74,7 +79,7 @@ const NAME_FORBIDDEN = /[\\/:*?"<>|\u0000-\u001f]+/g;
 const NAME_SEPARATOR_RUN = /([-_. ])[-_. ]+/g;
 const NAME_EDGE = /^[-_. ]+|[-_. ]+$/g;
 const NAME_MAX_LENGTH = 120;
-const DATE_LENGTH = 10;
+const DATE_PART_LENGTH = 2;
 const PATH_TAIL = /([^/]+?)(?:\.[a-z0-9]{2,5})?$/i;
 
 function isFileMaskToken(value: string): value is FileMaskToken {
@@ -98,6 +103,13 @@ function fileHash(url: string): string {
   return PATH_TAIL.exec(filePath(url))?.[1] ?? "";
 }
 
+/** YYYY-MM-DD of the user's own day, not of the one in Greenwich. */
+function localDay(now: number): string {
+  const date = new Date(now);
+  const part = (value: number): string => String(value).padStart(DATE_PART_LENGTH, "0");
+  return `${String(date.getFullYear())}-${part(date.getMonth() + 1)}-${part(date.getDate())}`;
+}
+
 function tokenValue(token: FileMaskToken, info: FileNameInfo, now: number): string {
   switch (token) {
     case "id":
@@ -115,7 +127,7 @@ function tokenValue(token: FileMaskToken, info: FileNameInfo, now: number): stri
     case "owner":
       return info.owner ?? "";
     case "date":
-      return new Date(now).toISOString().slice(0, DATE_LENGTH);
+      return localDay(now);
   }
 }
 
@@ -124,21 +136,29 @@ function tokenValue(token: FileMaskToken, info: FileNameInfo, now: number): stri
  * a file system does not take is dropped, and the extension of the file is
  * added. A token without a value leaves nothing behind, not a stray
  * separator; an unknown one is dropped. A mask that comes out empty falls
- * back to the default name.
+ * back to the default name. A name too long is cut, and ends with the post id
+ * when the cut took it off: files of one job must not get the same name.
  */
 export function buildFileName(mask: string, info: FileNameInfo, now: number = Date.now()): string {
+  const id = String(info.postId);
+  const cut = (text: string): string => {
+    const short = cutText(text, NAME_MAX_LENGTH);
+    return text === short || short.includes(id)
+      ? short
+      : `${cutText(text, NAME_MAX_LENGTH - id.length - 1).replace(NAME_EDGE, "")} ${id}`;
+  };
   const fill = (text: string): string =>
-    text
-      .replace(MASK_TOKEN, (_whole, raw: string) => {
-        const token = raw.toLowerCase();
-        return isFileMaskToken(token) ? tokenValue(token, info, now) : "";
-      })
-      .replace(NAME_FORBIDDEN, " ")
-      .replace(FOLDER_SPACES, " ")
-      .replace(NAME_SEPARATOR_RUN, "$1")
-      .replace(NAME_EDGE, "")
-      .slice(0, NAME_MAX_LENGTH)
-      .replace(NAME_EDGE, "");
+    cut(
+      text
+        .replace(MASK_TOKEN, (_whole, raw: string) => {
+          const token = raw.toLowerCase();
+          return isFileMaskToken(token) ? tokenValue(token, info, now) : "";
+        })
+        .replace(NAME_FORBIDDEN, " ")
+        .replace(FOLDER_SPACES, " ")
+        .replace(NAME_SEPARATOR_RUN, "$1")
+        .replace(NAME_EDGE, ""),
+    ).replace(NAME_EDGE, "");
   const base = fill(mask);
   return `${base.length > 0 ? base : fill(DEFAULT_FILE_MASK)}.${fileExtension(info.url)}`;
 }

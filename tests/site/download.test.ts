@@ -5,6 +5,7 @@ import {
   downloadFile,
   downloadFileName,
   downloadFolder,
+  buildFileName,
 } from "../../src/site/download";
 
 describe("download", () => {
@@ -58,5 +59,31 @@ describe("download", () => {
     await expect(downloadFile("https://example.test/a.jpg", "a.jpg")).rejects.toThrow(
       "not_whitelisted",
     );
+  });
+});
+
+describe("names that are cut", () => {
+  const info = (postId: number): { postId: number; url: string } => ({
+    postId,
+    url: "https://wimg.rule34.xxx//images/1/a.jpg",
+  });
+
+  it("keep the post id, so that two files do not get one name", () => {
+    const mask = `${"x".repeat(115)} [id]`;
+    const name = buildFileName(mask, info(12345678));
+    expect(name).toContain("12345678");
+    expect(name.length).toBeLessThanOrEqual(120 + ".jpg".length);
+    expect(name).not.toBe(buildFileName(mask, info(12345679)));
+  });
+
+  it("do not end with half of an emoji", () => {
+    expect(downloadFolder(`${"x".repeat(59)}\u{1F431}`)).toBe("x".repeat(59));
+  });
+
+  it("take the date from the user's own clock", () => {
+    const justAfterMidnight = new Date(2026, 0, 2, 0, 30).getTime();
+    const beforeMidnight = new Date(2026, 0, 2, 23, 30).getTime();
+    expect(buildFileName("[date]", info(1), justAfterMidnight)).toBe("2026-01-02.jpg");
+    expect(buildFileName("[date]", info(1), beforeMidnight)).toBe("2026-01-02.jpg");
   });
 });

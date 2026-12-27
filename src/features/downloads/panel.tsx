@@ -12,6 +12,7 @@ import {
   cancelDownload,
   getDownloadState,
   pauseDownload,
+  RUNNING_ELSEWHERE,
   restoreDownloads,
   resumeDownload,
   subscribeDownloads,
@@ -194,20 +195,26 @@ export function downloadCountText(state: DownloadState): string {
   return state.failed > 0 ? `${counted}, ${String(state.failed)} ${TEXT_FAILED}` : counted;
 }
 
+function lookupText(state: DownloadState): string {
+  // A search has no total until it is walked to the end: only what is found so far.
+  return state.expected === null
+    ? `${TEXT_COLLECTING} ${String(state.total)} ${TEXT_FOUND}`
+    : `${TEXT_COLLECTING} ${String(state.total)} ${TEXT_OF} ${String(state.expected)}`;
+}
+
 export function downloadStatusText(state: DownloadState): string {
   if (state.phase === "collecting") {
-    // A search has no total until it is walked to the end: only what is found so far.
-    return state.expected === null
-      ? `${TEXT_COLLECTING} ${String(state.total)} ${TEXT_FOUND}`
-      : `${TEXT_COLLECTING} ${String(state.total)} ${TEXT_OF} ${String(state.expected)}`;
+    return lookupText(state);
   }
   if (state.phase === "error") {
     return state.message;
   }
   if (state.phase === "paused") {
     // A pause the user did not make says why; the one made with Pause needs no reason.
-    const paused = state.message.length > 0 ? `${TEXT_PAUSED}: ${state.message}` : TEXT_PAUSED;
-    return `${paused}${TEXT_SEPARATOR}${downloadCountText(state)}`;
+    const reason = state.message.length > 0 ? `${TEXT_PAUSED}: ${state.message}` : TEXT_PAUSED;
+    const paused = state.message === RUNNING_ELSEWHERE ? RUNNING_ELSEWHERE : reason;
+    const counted = state.lookingUp === true ? lookupText(state) : downloadCountText(state);
+    return `${paused}${TEXT_SEPARATOR}${counted}`;
   }
   if (state.phase === "done") {
     return `${TEXT_DONE}${TEXT_SEPARATOR}${downloadCountText(state)}`;
@@ -230,6 +237,9 @@ export function downloadChipText(state: DownloadState): string {
   }
   if (state.phase === "done") {
     return CHIP_DONE;
+  }
+  if (state.phase === "paused" && state.lookingUp === true) {
+    return TEXT_PAUSED;
   }
   const percent = `${String(Math.round(savedShare(state) * PERCENT))}%`;
   return state.phase === "paused" ? `${TEXT_PAUSED}${TEXT_SEPARATOR}${percent}` : percent;

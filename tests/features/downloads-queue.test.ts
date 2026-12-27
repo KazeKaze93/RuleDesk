@@ -172,7 +172,7 @@ describe("download manager", () => {
     // Paused by the user: there is no reason to give.
     expect(getDownloadState().message).toBe("");
     expect(names).toHaveLength(1);
-    expect(memory.get(DOWNLOADS_POSITION_KEY)).toEqual({ next: 1, failed: [] });
+    expect(memory.get(DOWNLOADS_POSITION_KEY)).toMatchObject({ next: 1, failed: [] });
 
     resumeDownload();
     await vi.advanceTimersByTimeAsync(LONG_MS);
@@ -256,7 +256,7 @@ describe("download manager", () => {
     await run;
     expect(getDownloadState()).toMatchObject({ phase: "error" });
     expect(getDownloadState().message).toContain("no files");
-    expect(memory.has(DOWNLOADS_JOB_KEY)).toBe(false);
+    expect(memory.get(DOWNLOADS_JOB_KEY)).toBeNull();
   });
 
   it("reports an API refusal instead of starting, and Cancel clears it", async () => {

@@ -2,6 +2,17 @@
 
 What changed for the user in each version, newest first. Versions before 0.12.0 are not listed.
 
+## 0.75.9
+
+Downloads:
+
+- Two tabs no longer spoil each other's download. A job started in a second tab took the place of the first one's, and part of the files was never saved. Now the second tab says that another one is downloading; a job that waits is shown there instead of being replaced
+- A tab opened during a download shows "Running in another tab". Cancel there stops the job, and Resume does not save the same files again
+- Going to another page while the files are being looked up no longer loses the job: the lookup goes on from where it was
+- One failed request to the API no longer throws away everything found. The request is asked once more, and if it fails again, the job waits and Resume goes on from there
+- Pause during a file and then Resume saved that file twice
+- File names: a long name keeps the post id at its end, so that files of one download do not get the same name. The date is of your own time zone, not of UTC
+
 ## 0.75.8
 
 Fewer requests to the site, so fewer "too many requests" answers.

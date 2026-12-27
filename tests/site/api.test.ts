@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+  API_FAILURE_PAUSE_MS,
   API_LAST_REQUEST_KEY,
   API_LIMIT_PAUSE_MS,
   API_LIMIT_RETRIES,
@@ -100,6 +101,33 @@ describe("site API for downloads", () => {
     expect(files.map((file) => file.postId)).toEqual([7, 9]);
   });
 
+  it("asks once more after a failure of the server or the network, and goes on", async () => {
+    let calls = 0;
+    stubManager(() => {
+      calls += 1;
+      return calls === 1
+        ? { status: 502, body: "" }
+        : { status: 200, body: JSON.stringify([post(5)]) };
+    });
+    const run = collectPostFiles({ kind: "ids", ids: [5] }, { credentials: CREDENTIALS, onProgress: () => {}, isCancelled: () => false });
+    await vi.advanceTimersByTimeAsync(API_FAILURE_PAUSE_MS + API_MIN_INTERVAL_MS);
+    expect((await run).map((file) => file.postId)).toEqual([5]);
+    expect(calls).toBe(2);
+  });
+
+  it("goes on with a lookup from where it stopped", async () => {
+    const seen = stubApi([JSON.stringify([post(2)]), "[]"]);
+    const from = { files: [{ postId: 3, url: "https://wimg.rule34.xxx//images/1/3.jpg" }], next: 3 };
+    const files = await settle(
+      collectPostFiles(
+        { kind: "query", tags: "cat" },
+        { credentials: CREDENTIALS, from, onProgress: () => {}, isCancelled: () => false },
+      ),
+    );
+    expect(seen).toEqual(["cat id:<3", "cat id:<2"]);
+    expect(files.map((file) => file.postId)).toEqual([3, 2]);
+  });
+
   it("reports a failed request by its status", async () => {
     stubManager(() => ({ status: 500, body: "" }));
     const walk = collectPostFiles(
@@ -107,7 +135,7 @@ describe("site API for downloads", () => {
       { credentials: CREDENTIALS, onProgress: () => {}, isCancelled: () => false },
     );
     const failed = expect(walk).rejects.toThrow("API HTTP 500");
-    await vi.advanceTimersByTimeAsync(API_MIN_INTERVAL_MS);
+    await vi.advanceTimersByTimeAsync(API_FAILURE_PAUSE_MS + API_MIN_INTERVAL_MS);
     await failed;
   });
 
