@@ -13,6 +13,7 @@ import {
   DOWNLOADS_JOB_KEY,
   DOWNLOADS_POSITION_KEY,
   PAUSED_ELSEWHERE,
+  RUNNING_ELSEWHERE,
   resetDownloadsState,
   type DownloadState,
 } from "../../src/features/downloads/queue";
@@ -125,6 +126,17 @@ describe("downloads panel texts", () => {
     expect(downloadStatusText({ ...BASE, phase: "paused", message: PAUSED_ELSEWHERE })).toBe(
       "Paused: started in another tab or session · 2 of 3 files",
     );
+  });
+
+  it("does not call a job at work in another tab paused, and says how far a stopped lookup is", () => {
+    expect(downloadStatusText({ ...BASE, phase: "paused", message: RUNNING_ELSEWHERE })).toBe(
+      "Running in another tab · 2 of 3 files",
+    );
+    const lookup = { ...BASE, phase: "paused", total: 37, done: 0, expected: 100, lookingUp: true } as const;
+    expect(downloadStatusText({ ...lookup, message: "API request failed" })).toBe(
+      "Paused: API request failed · Looking up files… 37 of 100",
+    );
+    expect(downloadChipText(lookup)).toBe("Paused");
   });
 
   it("shows the percent on the chip while there is one", () => {

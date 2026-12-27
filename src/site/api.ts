@@ -106,6 +106,12 @@ export const API_LIMIT_PAUSE_MS = 15_000;
 /** How many times one request is asked again after "too many requests". */
 export const API_LIMIT_RETRIES = 3;
 const HTTP_TOO_MANY_REQUESTS = 429;
+/** How many times a request that got no answer, or a server's error, is asked again. */
+export const API_FAILURE_RETRIES = 1;
+export const API_FAILURE_PAUSE_MS = 5000;
+const HTTP_SERVER_ERROR_FROM = 500;
+/** In place of a status when there was no answer. */
+const NO_STATUS = 0;
 /** The time taken by the last API request of any tab, ms since epoch; it may be a little ahead. */
 export const API_LAST_REQUEST_KEY = "ruledesk-web.api-last";
 
@@ -169,7 +175,12 @@ export function resetApiPace(): void {
   }
 }
 
-type ApiAnswer = { readonly status: number; readonly text: string };
+type ApiAnswer = {
+  readonly status: number;
+  readonly text: string;
+  /** Why there was no answer. */
+  readonly failure?: string;
+};
 
 const ERROR_NO_REQUEST = "The script manager cannot ask the API (GM_xmlhttpRequest is missing)";
 const ERROR_NETWORK = "API request failed";
@@ -217,13 +228,13 @@ function ask(url: string): Promise<ApiAnswer> {
         resolve({ status: response.status, text: body });
       },
       onerror: () => {
-        reject(new Error(ERROR_NETWORK));
+        resolve({ status: NO_STATUS, text: "", failure: ERROR_NETWORK });
       },
       onabort: () => {
-        reject(new Error(ERROR_NETWORK));
+        resolve({ status: NO_STATUS, text: "", failure: ERROR_NETWORK });
       },
       ontimeout: () => {
-        reject(new Error(ERROR_TIMEOUT));
+        resolve({ status: NO_STATUS, text: "", failure: ERROR_TIMEOUT });
       },
     });
   });
@@ -231,10 +242,12 @@ function ask(url: string): Promise<ApiAnswer> {
 
 /**
  * One API request, in its turn, asked again a few times after "too many
- * requests". Null when the run was cancelled while the request waited.
+ * requests", and once after a failure of the network or the server. Null when the run was cancelled while the request waited.
  */
 async function requestText(query: ApiQuery, options: CollectOptions): Promise<string | null> {
-  for (let attempt = 0; ; attempt += 1) {
+  let refusals = 0;
+  let failures = 0;
+  for (;;) {
     if (options.isCancelled()) {
       return null;
     }
@@ -243,10 +256,20 @@ async function requestText(query: ApiQuery, options: CollectOptions): Promise<st
       return null;
     }
     const answer = await ask(buildApiUrl(query, options.credentials));
-    if (answer.status === HTTP_TOO_MANY_REQUESTS && attempt < API_LIMIT_RETRIES) {
+    if (answer.status === HTTP_TOO_MANY_REQUESTS && refusals < API_LIMIT_RETRIES) {
+      refusals += 1;
       // Something else is using the key (another browser, another tool): wait it out.
       await sleep(API_LIMIT_PAUSE_MS);
       continue;
+    }
+    const failed = answer.failure !== undefined || answer.status >= HTTP_SERVER_ERROR_FROM;
+    if (failed && failures < API_FAILURE_RETRIES) {
+      failures += 1;
+      await sleep(API_FAILURE_PAUSE_MS);
+      continue;
+    }
+    if (answer.failure !== undefined) {
+      throw new Error(answer.failure);
     }
     if (answer.status < HTTP_OK_FROM || answer.status >= HTTP_OK_BELOW) {
       throw new Error(`API HTTP ${String(answer.status)}`);
@@ -306,10 +329,19 @@ export function queryForWalk(tags: string): string {
     .join(" ");
 }
 
+/** How far a lookup has got: enough to go on from there on another page. */
+export type LookupPoint = {
+  readonly files: readonly PostFile[];
+  /** Of a search: the lowest post id seen, 0 at the start. Of a list: the place of the next id. */
+  readonly next: number;
+};
+
 export type CollectOptions = {
   readonly credentials: ApiCredentials;
+  /** Where an earlier lookup of the same source has stopped. */
+  readonly from?: LookupPoint;
   /** Called after every request with the number of files found so far. */
-  readonly onProgress: (found: number) => void;
+  readonly onProgress: (found: number, reached: LookupPoint) => void;
   readonly isCancelled: () => boolean;
 };
 
@@ -320,8 +352,8 @@ export type CollectOptions = {
  */
 async function collectQuery(tags: string, options: CollectOptions): Promise<PostFile[]> {
   const base = queryForWalk(tags);
-  const files: PostFile[] = [];
-  let below: number | null = null;
+  const files: PostFile[] = [...(options.from?.files ?? [])];
+  let below: number | null = options.from?.next || null;
   for (;;) {
     const cursor: string = below === null ? "" : `${ID_BELOW_PREFIX}${String(below)}`;
     const query = [base === ALL_QUERY ? "" : base, cursor]
@@ -340,7 +372,7 @@ async function collectQuery(tags: string, options: CollectOptions): Promise<Post
       files.push(file);
       lowest = Math.min(lowest, file.postId);
     }
-    options.onProgress(files.length);
+    options.onProgress(files.length, { files, next: lowest });
     if (below !== null && lowest >= below) {
       // The cursor did not move: stop instead of asking forever.
       return files;
@@ -361,8 +393,11 @@ async function collectIds(
   ids: readonly number[],
   options: CollectOptions,
 ): Promise<PostFile[]> {
-  const files: PostFile[] = [];
-  for (const id of ids) {
+  const files: PostFile[] = [...(options.from?.files ?? [])];
+  for (const [index, id] of ids.entries()) {
+    if (index < (options.from?.next ?? 0)) {
+      continue;
+    }
     const text = await requestText({ id }, options);
     if (text === null) {
       break;
@@ -372,7 +407,7 @@ async function collectIds(
     if (file !== undefined) {
       files.push(file);
     }
-    options.onProgress(files.length);
+    options.onProgress(files.length, { files, next: index + 1 });
   }
   return files;
 }

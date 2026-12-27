@@ -97,6 +97,9 @@ Into your browser's download folder, each job into a folder named after the coll
 **How do I change the names of the files?**
 RuleDesk → Downloads → File name. Pick one of the ready names, or "Custom…" and switch the parts on and off: id, md5, rating, score, width, height, owner, date.
 
+**The panel says "Running in another tab".**
+One tab downloads at a time. Leave it to that tab, or press Cancel to stop the job there. If that tab was closed, press Resume.
+
 **The browser's download icon blinks for every file.**
 That is the browser reporting each saved file. The script cannot switch it off.
 

@@ -217,7 +217,7 @@ Saves original files in bulk: a custom collection (all of it or selected posts),
 - It needs the user's own API key: generated on the site's account options page and pasted whole into RuleDesk → Downloads. Without a key the bulk buttons are not shown at all. The single Download button on a post page works without one
 - Files go into the browser's download folder, each job into a folder named after the collection or the search. A userscript cannot save anywhere else
 - **File name** (RuleDesk → Downloads): a list of ready masks, or "Custom…" where the parts of a name are switched on and off: id, md5, rating, score, width, height, owner, date. The default is `rule34-<id>`
-- A panel in the corner shows the job: progress, Pause, Resume, Cancel. One job at a time. It survives going to another page
+- A panel in the corner shows the job: progress, Pause, Resume, Cancel. One job at a time in the whole browser: another tab shows it as "Running in another tab", and Cancel there stops it. It survives going to another page, also while the files are still being looked up. When the API fails, the job waits with what was found, and Resume goes on from there
 
 ## Statistics
 
