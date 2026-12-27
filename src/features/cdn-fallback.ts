@@ -1,3 +1,4 @@
+import { GIF_PLAYING_ATTRIBUTE, isGifUrl } from "./gif-post";
 import type { Feature, FeatureContext } from "./types";
 
 /**
@@ -6,7 +7,10 @@ import type { Feature, FeatureContext } from "./types";
  *
  * The host list comes from the desktop RuleDesk, where it served API file
  * addresses. A retry happens only after a real load error, at most once per
- * host, and only for an address on one of these hosts.
+ * host for each file, and only for an address on one of these hosts.
+ *
+ * A GIF that no server gives goes back to the still copy the site had put on
+ * the page (gif-post.ts points the picture at the GIF).
  */
 
 const FEATURE_ID = "cdn-fallback";
@@ -48,11 +52,13 @@ export function nextCdnUrl(current: string, tried: ReadonlySet<string>): string 
   return null;
 }
 
-function hostOf(address: string): string {
+/** The server and the file of an address; null when it is no address. */
+function partsOf(address: string): { readonly host: string; readonly path: string } | null {
   try {
-    return new URL(address, window.location.href).hostname;
+    const url = new URL(address, window.location.href);
+    return { host: url.hostname, path: url.pathname };
   } catch {
-    return "";
+    return null;
   }
 }
 
@@ -61,15 +67,36 @@ function mountCdnFallback(_ctx: FeatureContext): void {
   if (!(image instanceof HTMLImageElement)) {
     return;
   }
-  const tried = new Set<string>();
-  image.addEventListener(EVENT_ERROR, () => {
+  /** The servers tried, by file: the still copy and the GIF are two files. */
+  const triedByPath = new Map<string, Set<string>>();
+  const first = image.getAttribute("src") ?? "";
+  let still = first.length > 0 && !isGifUrl(first) ? first : null;
+
+  const tryNext = (): void => {
     const current = image.getAttribute("src") ?? "";
-    tried.add(hostOf(current));
+    const parts = partsOf(current);
+    if (parts === null) {
+      return;
+    }
+    const tried = triedByPath.get(parts.path) ?? new Set<string>();
+    tried.add(parts.host);
+    triedByPath.set(parts.path, tried);
     const next = nextCdnUrl(current, tried);
     if (next !== null) {
+      if (!isGifUrl(next)) {
+        still = next;
+      }
       image.setAttribute("src", next);
+    } else if (isGifUrl(current) && still !== null) {
+      image.removeAttribute(GIF_PLAYING_ATTRIBUTE);
+      image.setAttribute("src", still);
     }
-  });
+  };
+  image.addEventListener(EVENT_ERROR, tryNext);
+  // It may have failed before the script came: that error is not told again.
+  if (first.length > 0 && image.complete && image.naturalWidth === 0) {
+    tryNext();
+  }
 }
 
 export const cdnFallbackFeature: Feature = {

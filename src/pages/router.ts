@@ -1,5 +1,7 @@
 import { log } from "../log";
 import { ensureStyleElement } from "../boot/appearance-dom";
+import { holdPostArrowKeys } from "../site/post-arrow-keys";
+import { loadRecent } from "../storage/store";
 import {
   HEADER_SELECTOR,
   RDW_OWN_PAGE_CLASS,
@@ -21,6 +23,8 @@ const EVENT_HASHCHANGE = "hashchange";
 const EVENT_POPSTATE = "popstate";
 const EVENT_CLICK = "click";
 const HISTORY_STATE_TITLE = "";
+/** Who keeps the arrow keys from the site while a page of the script is shown. */
+const ARROW_KEYS_HOLDER = "own-page";
 
 let routerBound = false;
 let syncGeneration = 0;
@@ -43,12 +47,16 @@ async function enterRoute(route: RdwPage): Promise<void> {
     return;
   }
   document.documentElement.classList.add(RDW_OWN_PAGE_CLASS);
+  holdPostArrowKeys(ARROW_KEYS_HOLDER, true);
+  // The pages draw from the copy in memory: what another tab saved since is read first.
+  loadRecent();
   await showRdwPage(route, header);
   setOwnPageCurrentHighlight(menuRouteForPage(route));
 }
 
 function leaveRoute(): void {
   document.documentElement.classList.remove(RDW_OWN_PAGE_CLASS);
+  holdPostArrowKeys(ARROW_KEYS_HOLDER, false);
   hideRdwPage();
   clearOwnPageCurrentHighlight();
 }

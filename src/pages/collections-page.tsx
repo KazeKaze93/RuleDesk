@@ -31,6 +31,7 @@ import {
 } from "../storage/store";
 import {
   GROUP_ALL,
+  GROUP_NONE,
   GroupDialogs,
   GroupTabs,
   MoveToGroupMenu,
@@ -58,6 +59,8 @@ import { collectionDetailHash, dynamicCollectionMarkHash } from "./constants";
 import { checkableCollections, runCollectionsCheck } from "./collections-check";
 
 const EVENT_PAGESHOW = "pageshow";
+const EVENT_VISIBILITY = "visibilitychange";
+const VISIBILITY_HIDDEN = "hidden";
 
 const PAGE_CLASS = "rdw-collections-page";
 const HEADER_CLASS = "rdw-collections-header";
@@ -1070,6 +1073,11 @@ function NewCollectionDialog(props: {
 }
 
 export function CollectionsPage(): JSX.Element {
+  const [, setRevision] = useState(() => {
+    // Opened over a page read long ago: another tab may have changed the data.
+    reloadFromStorage();
+    return 0;
+  });
   const [filter, setFilter] = useState<ListFilter>(FILTER_ALL);
   const [nameQuery, setNameQuery] = useState("");
   const [view, setView] = useState<ViewMode>(() => readViewMode(COLLECTIONS_VIEW_STATE_ID));
@@ -1080,13 +1088,12 @@ export function CollectionsPage(): JSX.Element {
   const [queryDraft, setQueryDraft] = useState("");
   const [formError, setFormError] = useState("");
   const [formErrorField, setFormErrorField] = useState<FormField>(FIELD_NAME);
-  const [, setRevision] = useState(0);
   const [selecting, setSelecting] = useState(false);
   const [selectedIds, setSelectedIds] = useState<readonly string[]>([]);
   const [confirmOpen, setConfirmOpen] = useState(false);
   // The open tab of the groups; what the dialogs of a group are asked for; the
   // id of the card being dragged to a tab.
-  const [groupTab, setGroupTab] = useState(GROUP_ALL);
+  const [chosenTab, setGroupTab] = useState(GROUP_ALL);
   const [groupRequest, setGroupRequest] = useState<GroupRequest | null>(null);
   const [dragId, setDragId] = useState<string | null>(null);
   // The collection whose cross was pressed: it is deleted after a confirmation.
@@ -1145,19 +1152,28 @@ export function CollectionsPage(): JSX.Element {
   }, []);
 
   useEffect(() => {
-    // Back from a results page restores this page as it was: read the data again.
-    const onPageShow = (): void => {
+    // Back from a results page restores this page as it was, and another tab
+    // may have changed the data while this one was hidden: read it again.
+    const onReturn = (): void => {
+      if (document.visibilityState === VISIBILITY_HIDDEN) {
+        return;
+      }
       reloadFromStorage();
       setRevision((value) => value + 1);
     };
-    window.addEventListener(EVENT_PAGESHOW, onPageShow);
+    window.addEventListener(EVENT_PAGESHOW, onReturn);
+    document.addEventListener(EVENT_VISIBILITY, onReturn);
     return (): void => {
-      window.removeEventListener(EVENT_PAGESHOW, onPageShow);
+      window.removeEventListener(EVENT_PAGESHOW, onReturn);
+      document.removeEventListener(EVENT_VISIBILITY, onReturn);
     };
   }, []);
 
   const collections = load().collections;
   const groups = listCollectionGroups();
+  // A group deleted in another tab has no tab any more: All is shown then.
+  const groupTab =
+    chosenTab === GROUP_NONE || groups.includes(chosenTab) ? chosenTab : GROUP_ALL;
   const visible = sortCollections(visibleCollections(collections, filter, nameQuery), sort).filter(
     (collection) => inGroupTab(collection.group, groupTab),
   );
@@ -1222,10 +1238,16 @@ export function CollectionsPage(): JSX.Element {
       return;
     }
     const name = nameDraft.trim();
-    if (newKind === KIND_DYNAMIC) {
-      createDynamicCollection(name, queryDraft);
-    } else {
-      createPlaylist(name);
+    const created =
+      newKind === KIND_DYNAMIC
+        ? createDynamicCollection(name, queryDraft)
+        : createPlaylist(name);
+    // Made in an open group, it belongs there; elsewhere it would not be seen.
+    if (groupTab !== GROUP_ALL && groupTab !== GROUP_NONE) {
+      setCollectionGroup([created.id], groupTab);
+    }
+    if (!nameMatchesFilter(name, nameQuery)) {
+      setNameQuery("");
     }
     setFilter((current) => filterAfterCreate(newKind, current));
     closeDialog();

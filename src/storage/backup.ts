@@ -13,7 +13,9 @@ import {
   loadBackground,
   saveBackground,
 } from "./background-store";
+import { serialize } from "../search/query";
 import { isSiteUrl } from "../site/urls";
+import { removeCountMirror, removeCoverMirror } from "./cover-mirror";
 import {
   clearFavsCache,
   extractFavIdsFromMarks,
@@ -325,6 +327,32 @@ function storageWithoutMarkFavs(storage: StorageData): StorageData {
   return { ...storage, marks: stripped.marks };
 }
 
+/** The query of every saved search, by id. */
+function queriesById(storage: StorageData): Map<string, string> {
+  const queries = new Map<string, string>();
+  for (const collection of storage.collections) {
+    if (!isPlaylist(collection)) {
+      queries.set(collection.id, collection.query ?? serialize(collection.tags));
+    }
+  }
+  return queries;
+}
+
+/**
+ * The covers and counts beside the storage are of the queries this browser
+ * had. A card reads them first, so those of a query the import changed go.
+ */
+function forgetChangedQueries(before: StorageData, after: StorageData): void {
+  const previous = queriesById(before);
+  const current = queriesById(after);
+  for (const id of new Set([...previous.keys(), ...current.keys()])) {
+    if (previous.get(id) !== current.get(id)) {
+      removeCoverMirror(id);
+      removeCountMirror(id);
+    }
+  }
+}
+
 async function applyImportedState(
   storage: StorageData,
   favs: FavsData | undefined,
@@ -337,7 +365,9 @@ async function applyImportedState(
     ? storage
     : storageWithoutMarkFavs(storage);
   const stripped = stripLegacyPanelWindowSize(storageToWrite);
+  const before = load();
   save(stripped.data);
+  forgetChangedQueries(before, stripped.data);
   if (applyFavs && favs !== undefined) {
     writeFavsForBackup(favs);
   }

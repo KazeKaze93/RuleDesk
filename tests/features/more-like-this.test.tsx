@@ -496,4 +496,16 @@ describe("the tab of the panel", () => {
     // Two in a row, in the width of the panel.
     expect(moreLikeThisFeature.css).toMatch(/\.rdw-mlt-grid \{[^}]*repeat\(2, minmax\(0, 1fr\)\)/);
   });
+
+  it("says so when the post has only an artist and service tags", async () => {
+    const props = await mount({
+      tags: [
+        { tag: "esqeazy", kind: "artist", count: 410 },
+        { tag: "hi_res", kind: "metadata", count: 900000 },
+      ],
+      readFavorites: null,
+    });
+    expect(host.querySelector('[role="status"]')?.textContent).toContain("too few or too common");
+    expect(props.load).not.toHaveBeenCalled();
+  });
 });

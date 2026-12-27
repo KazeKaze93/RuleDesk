@@ -27,7 +27,9 @@ import {
   parsePlaylistQuery,
   parseTags,
 } from "../search/query";
+import { isMetatag } from "../search/metatags";
 import { SITE_SELECTORS } from "../site/selectors";
+import { decodeTagEntities } from "../site/tag-entities";
 import { readArtistsMirror } from "../storage/artists-mirror";
 import { getUpdatesGroupSize, listArtistTags } from "../storage/store";
 import {
@@ -109,10 +111,11 @@ const TOKEN_SPLIT_RE = /\s+/;
 const MULTI_SPACE_RE = /\s+/g;
 const POLL_INTERVAL_MS = 700;
 const NAV_DEBOUNCE_MS = 400;
-const META_SEP = ":";
 const SCORE_TOKEN_PREFIX = "score:>=";
 const SCORE_TOKEN_RE = /^score:>=(\d+)$/;
 const SORT_TOKEN_PREFIX = "sort:";
+/** The site's default order, spelled out. */
+const SORT_NEWEST_TOKEN = "sort:id:desc";
 const MEDIA_VIDEO = "video";
 const MEDIA_IMAGES = `${EXCLUDE_PREFIX}${MEDIA_VIDEO}`;
 const TAG_TYPE_CLASS_PREFIX = "tag-type-";
@@ -197,7 +200,7 @@ const SORT_OPTIONS: ReadonlyArray<{
   { value: "random", label: "Random", token: "sort:random" },
 ];
 
-const SORT_TOKEN_TO_MODE = new Map<string, SortMode>();
+const SORT_TOKEN_TO_MODE = new Map<string, SortMode>([[SORT_NEWEST_TOKEN, "newest"]]);
 for (const option of SORT_OPTIONS) {
   if (option.token !== null) {
     SORT_TOKEN_TO_MODE.set(option.token, option.value);
@@ -400,78 +403,89 @@ function bareTag(token: string): string {
 }
 
 function normalizeTagKey(raw: string): string {
-  return raw.trim().toLowerCase().replaceAll(" ", "_");
+  return decodeTagEntities(raw.trim()).toLowerCase().replaceAll(" ", "_");
 }
 
-function isMediaToken(token: string): boolean {
-  return token === MEDIA_VIDEO || token === MEDIA_IMAGES;
+const CONTROL_MEDIA = "media";
+const CONTROL_SORT = "sort";
+const CONTROL_SCORE = "score";
+type ControlName = typeof CONTROL_MEDIA | typeof CONTROL_SORT | typeof CONTROL_SCORE;
+
+function scoreOfToken(token: string): number | null {
+  const raw = SCORE_TOKEN_RE.exec(token)?.[1];
+  const value = raw === undefined ? 0 : Number(raw);
+  return Number.isFinite(value) && value > 0 ? value : null;
 }
 
-function isSortToken(token: string): boolean {
-  return bareTag(token).startsWith(SORT_TOKEN_PREFIX);
+/**
+ * The control that can show exactly this token. Null for one that only looks
+ * alike (`sort:width:desc`, `score:<5`, `-score:>=10`): a control that took it
+ * for its own would drop it or turn its meaning over.
+ */
+function controlOfToken(token: string): ControlName | null {
+  if (token === MEDIA_VIDEO || token === MEDIA_IMAGES) {
+    return CONTROL_MEDIA;
+  }
+  if (SORT_TOKEN_TO_MODE.has(token)) {
+    return CONTROL_SORT;
+  }
+  return scoreOfToken(token) === null ? null : CONTROL_SCORE;
 }
 
-function isScoreToken(token: string): boolean {
-  return SCORE_TOKEN_RE.test(bareTag(token));
+/** Places of the tokens between a "(" and its ")", the brackets included. */
+function placesInGroups(tokens: readonly string[]): ReadonlySet<number> {
+  const inside = new Set<number>();
+  const opened: number[] = [];
+  tokens.forEach((token, index) => {
+    if (bareTag(token) === UPDATES_OR_OPEN) {
+      opened.push(index);
+    } else if (token === UPDATES_OR_CLOSE) {
+      const start = opened.pop();
+      for (let place = start ?? index + 1; place <= index; place += 1) {
+        inside.add(place);
+      }
+    }
+  });
+  return inside;
 }
 
-function isControlledToken(token: string): boolean {
-  return isMediaToken(token) || isSortToken(token) || isScoreToken(token);
+/**
+ * For every token the control it belongs to, or null. What stands in brackets
+ * belongs to the user: `( video ~ 3d )` is no choice of Media.
+ */
+function readControls(tokens: readonly string[]): (ControlName | null)[] {
+  const inGroups = placesInGroups(tokens);
+  return tokens.map((token, index) => (inGroups.has(index) ? null : controlOfToken(token)));
 }
 
-function isMetaToken(token: string): boolean {
-  return bareTag(token).includes(META_SEP);
+function tokensOfControl(tokens: readonly string[], control: ControlName): string[] {
+  const controls = readControls(tokens);
+  return tokens.filter((_, index) => controls[index] === control);
 }
 
 function readMediaMode(tokens: readonly string[]): MediaMode {
-  let hasVideo = false;
-  let hasImages = false;
-  for (const token of tokens) {
-    if (token === MEDIA_VIDEO) {
-      hasVideo = true;
-    } else if (token === MEDIA_IMAGES) {
-      hasImages = true;
-    }
-  }
-  if (hasVideo) {
+  const own = tokensOfControl(tokens, CONTROL_MEDIA);
+  if (own.includes(MEDIA_VIDEO)) {
     return "videos";
   }
-  if (hasImages) {
-    return "images";
-  }
-  return "all";
+  return own.length > 0 ? "images" : "all";
 }
 
 function readSortMode(tokens: readonly string[]): SortMode {
-  for (const token of tokens) {
-    const mode = SORT_TOKEN_TO_MODE.get(bareTag(token));
-    if (mode !== undefined) {
-      return mode;
-    }
-  }
-  return "newest";
+  const own = tokensOfControl(tokens, CONTROL_SORT)[0];
+  return (own === undefined ? undefined : SORT_TOKEN_TO_MODE.get(own)) ?? "newest";
 }
 
 function readMinScore(tokens: readonly string[]): number | null {
-  for (const token of tokens) {
-    const match = SCORE_TOKEN_RE.exec(bareTag(token));
-    if (match === null) {
-      continue;
-    }
-    const raw = match[1];
-    if (raw === undefined) {
-      continue;
-    }
-    const value = Number(raw);
-    if (Number.isFinite(value) && value > 0) {
-      return value;
-    }
-  }
-  return null;
+  const own = tokensOfControl(tokens, CONTROL_SCORE)[0];
+  return own === undefined ? null : scoreOfToken(own);
 }
 
-function freeTokens(tokens: readonly string[]): string[] {
-  return tokens.filter((token) => !isControlledToken(token));
+function mediaTokenForMode(mode: MediaMode): string | null {
+  if (mode === "images") {
+    return MEDIA_IMAGES;
+  }
+  return mode === "videos" ? MEDIA_VIDEO : null;
 }
 
 function sortTokenForMode(mode: SortMode): string | null {
@@ -479,24 +493,27 @@ function sortTokenForMode(mode: SortMode): string | null {
   return option?.token ?? null;
 }
 
-function buildTokenSet(
-  current: readonly string[],
-  media: MediaMode,
-  sort: SortMode,
-  minScore: number | null,
+/**
+ * The search without any order of its own, one no option stands for included:
+ * the chosen order takes its place, two of them make no sense.
+ */
+function withoutOrder(tokens: readonly string[]): string[] {
+  const inGroups = placesInGroups(tokens);
+  return tokens.filter(
+    (token, index) => inGroups.has(index) || !token.startsWith(SORT_TOKEN_PREFIX),
+  );
+}
+
+/** The search with the token of one control changed; all the rest stays as typed. */
+function replaceControl(
+  tokens: readonly string[],
+  control: ControlName,
+  nextToken: string | null,
 ): string[] {
-  const next = freeTokens(current);
-  if (media === "images") {
-    next.push(MEDIA_IMAGES);
-  } else if (media === "videos") {
-    next.push(MEDIA_VIDEO);
-  }
-  const sortToken = sortTokenForMode(sort);
-  if (sortToken !== null) {
-    next.push(sortToken);
-  }
-  if (minScore !== null && minScore > 0) {
-    next.push(`${SCORE_TOKEN_PREFIX}${String(minScore)}`);
+  const controls = readControls(tokens);
+  const next = tokens.filter((_, index) => controls[index] !== control);
+  if (nextToken !== null) {
+    next.push(nextToken);
   }
   return next;
 }
@@ -788,6 +805,7 @@ function chipsSignature(chips: readonly ChipModel[]): string {
 
 function buildChipModels(tokens: readonly string[]): ChipModel[] {
   const tagTypes = buildSidebarTagTypes();
+  const controls = readControls(tokens);
   const chips: ChipModel[] = [];
   let index = 0;
   while (index < tokens.length) {
@@ -795,7 +813,9 @@ function buildChipModels(tokens: readonly string[]): ChipModel[] {
     if (token === undefined) {
       break;
     }
-    if (isControlledToken(token)) {
+    // Shown by its control. What no control can show is a chip, so nothing of
+    // the search is out of sight.
+    if ((controls[index] ?? null) !== null) {
       index += 1;
       continue;
     }
@@ -844,7 +864,7 @@ function buildChipModels(tokens: readonly string[]): ChipModel[] {
       // Not in the list beside the posts: what is remembered of the tag, or
       // the kind it is followed as.
       chipKind: tagType === null ? chipKindOfTag(bareTag(token)) : chipKindFromTagType(tagType),
-      title: isMetaToken(token) ? token : null,
+      title: isMetatag(token) ? token : null,
     });
     index += 1;
   }
@@ -894,7 +914,7 @@ function SearchToolsPanel(props: SearchToolsPanelProps): JSX.Element {
   const [scoreDraft, setScoreDraft] = useState<number | null>(view.minScore);
   useTagKindLookup(
     view.chips.flatMap((chip) =>
-      chip.kind === "tag" && !chip.excluded && chip.chipKind === "default" && !isMetaToken(chip.token)
+      chip.kind === "tag" && !chip.excluded && chip.chipKind === "default" && !isMetatag(chip.token)
         ? [bareTag(chip.token)]
         : [],
     ),
@@ -1084,7 +1104,7 @@ function SearchToolsPanel(props: SearchToolsPanelProps): JSX.Element {
     event.preventDefault();
     const current = parseTokens(input.value);
     const currentToken = current[start];
-    if (currentToken === undefined || isMetaToken(currentToken)) {
+    if (currentToken === undefined || isMetatag(currentToken)) {
       return;
     }
     writeTokens(replaceTokenAt(current, start, toggleExclude(currentToken)), {
@@ -1098,10 +1118,9 @@ function SearchToolsPanel(props: SearchToolsPanelProps): JSX.Element {
       return;
     }
     const tokens = parseTokens(input.value);
-    writeTokens(
-      buildTokenSet(tokens, media, readSortMode(tokens), readMinScore(tokens)),
-      { navigate: true },
-    );
+    writeTokens(replaceControl(tokens, CONTROL_MEDIA, mediaTokenForMode(media)), {
+      navigate: true,
+    });
   };
 
   const onSortChange = (value: string): void => {
@@ -1110,10 +1129,9 @@ function SearchToolsPanel(props: SearchToolsPanelProps): JSX.Element {
       return;
     }
     const tokens = parseTokens(input.value);
-    writeTokens(
-      buildTokenSet(tokens, readMediaMode(tokens), sort, readMinScore(tokens)),
-      { navigate: true },
-    );
+    writeTokens(replaceControl(withoutOrder(tokens), CONTROL_SORT, sortTokenForMode(sort)), {
+      navigate: true,
+    });
   };
 
   const commitScore = (): void => {
@@ -1128,11 +1146,10 @@ function SearchToolsPanel(props: SearchToolsPanelProps): JSX.Element {
       return;
     }
     writeTokens(
-      buildTokenSet(
+      replaceControl(
         tokens,
-        readMediaMode(tokens),
-        readSortMode(tokens),
-        minScore,
+        CONTROL_SCORE,
+        minScore === null ? null : `${SCORE_TOKEN_PREFIX}${String(minScore)}`,
       ),
       { navigate: true },
     );
@@ -1217,7 +1234,7 @@ function SearchToolsPanel(props: SearchToolsPanelProps): JSX.Element {
                     chip.chipKind === "default" ? chipKindOfTag(bareTag(chip.token)) : chip.chipKind;
                   const kindClass =
                     !excluded && chipKind !== "default" ? `rdw-chip--${chipKind}` : "";
-                  const toggleable = !isMetaToken(chip.token);
+                  const toggleable = !isMetatag(chip.token);
                   return (
                     <span
                       key={`t-${String(chip.start)}-${chip.token}`}

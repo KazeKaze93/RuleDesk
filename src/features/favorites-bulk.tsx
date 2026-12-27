@@ -22,6 +22,7 @@ import {
   FavoritesBrowser,
   postsLabel,
   bindInPlaceRemoval,
+  dropRemovedFavorite,
   favoritesGridRoot,
   openRandomFavorite,
 } from "./favorites-browser";
@@ -42,7 +43,7 @@ import {
 } from "../site/favorites-page";
 import { FAVORITES_SYNC_PAGE_PAUSE_MS } from "../site/favorites-sync";
 import { SITE_SELECTORS } from "../site/selectors";
-import { lastFavoritesSyncAt, loadFavSet, removeFav } from "../storage/favs";
+import { lastFavoritesSyncAt, loadFavSet } from "../storage/favs";
 import {
   Button,
   Dialog,
@@ -925,7 +926,7 @@ function FavoritesBulkBar(props: FavoritesBulkBarProps): JSX.Element | null {
           return;
         }
 
-        removeFav(postId);
+        dropRemovedFavorite(postId);
         removeDomCellForPost(postId);
 
         done += 1;

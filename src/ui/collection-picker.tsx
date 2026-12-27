@@ -33,6 +33,7 @@ export const COLLECTION_PICKER_TEXT = {
   noMatch: "No matching collections",
   togglePrefix: "Toggle collection",
   nameTaken: "A collection with this name already exists.",
+  gone: "This collection was deleted in another tab.",
   list: "Custom collections",
 } as const;
 
@@ -159,17 +160,13 @@ function matchesFilter(collection: Collection, filter: string): boolean {
   return needle.length === 0 || collection.name.toLowerCase().includes(needle);
 }
 
+/** Null when the collection is not there any more. */
 function addPost(
   collectionId: string,
   postId: number,
   readThumbUrl: () => string | null,
-): void {
-  const thumbUrl = readThumbUrl();
-  if (thumbUrl === null) {
-    addPostToCollection(collectionId, postId);
-    return;
-  }
-  addPostToCollection(collectionId, postId, thumbUrl);
+): Collection | null {
+  return addPostToCollection(collectionId, postId, readThumbUrl() ?? undefined);
 }
 
 /**
@@ -199,11 +196,11 @@ export function CollectionPicker(props: CollectionPickerProps): JSX.Element {
   };
 
   const toggle = (collectionId: string): void => {
-    if (memberIds.has(collectionId)) {
-      removePostFromPlaylist(collectionId, props.postId);
-    } else {
-      addPost(collectionId, props.postId, props.readThumbUrl);
-    }
+    const result = memberIds.has(collectionId)
+      ? removePostFromPlaylist(collectionId, props.postId)
+      : addPost(collectionId, props.postId, props.readThumbUrl);
+    // The row goes with the redraw; the line says why nothing was added.
+    setError(result === null ? COLLECTION_PICKER_TEXT.gone : "");
     changed();
   };
 

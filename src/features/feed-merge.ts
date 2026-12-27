@@ -1,6 +1,11 @@
 import { SEARCH_PARAM_PID, SEARCH_PARAM_TAGS } from "../config/constants";
 import { log } from "../log";
-import { buildUpdatesSearchUrl, feedGroupQueries, findFeedGroupIndex } from "../search/query";
+import {
+  buildUpdatesSearchUrl,
+  feedGroupQueries,
+  findFeedGroupIndex,
+  withSortRandom,
+} from "../search/query";
 import { isBlacklisted, readSiteBlacklist } from "../site/blacklist";
 import { fetchNextPage } from "../site/next-page";
 import { SITE_SELECTORS, extractPostIdFromThumb } from "../site/selectors";
@@ -14,7 +19,8 @@ import { AI_SCOPE_FEED, alignSiteAiFilter } from "./ai-scope";
  * into groups and every group is its own search, newest post first. The feed
  * page is the first group's search. This module reads the other groups' result
  * pages (one request at a time, with a pause) and shows all groups as one list
- * ordered by post id, newest first.
+ * ordered by post id, newest first. With `sort:random` every group is asked in
+ * random order, and the groups take turns instead.
  */
 
 /** Set on body while the merged feed owns the grid; infinite scroll stays off. */
@@ -142,6 +148,41 @@ export function drainMerged<T>(
   }
 }
 
+/**
+ * The same for groups in random order, where no post has a certain place: the
+ * groups give one post each in turn, in the order the site sent them. A round
+ * waits for a group that still has pages, so none falls behind the others.
+ */
+export function drainInTurn<T>(
+  sources: MergeSource<T>[],
+  idOf: (item: T) => number,
+  seen: Set<number>,
+): DrainResult<T> {
+  const emitted: T[] = [];
+  for (;;) {
+    const starving = sources.findIndex(
+      (source) => source.buffer.length === 0 && source.nextUrl !== null,
+    );
+    if (starving >= 0) {
+      return { emitted, starving };
+    }
+    if (sources.every((source) => source.buffer.length === 0)) {
+      return { emitted, starving: null };
+    }
+    for (const source of sources) {
+      const item = source.buffer.shift();
+      if (item === undefined) {
+        continue;
+      }
+      const id = idOf(item);
+      if (!seen.has(id)) {
+        seen.add(id);
+        emitted.push(item);
+      }
+    }
+  }
+}
+
 function thumbPostId(thumb: Element): number {
   const raw = extractPostIdFromThumb(thumb);
   const id = raw === null ? Number.NaN : Number(raw);
@@ -214,6 +255,8 @@ export function isMergedFeedPage(
 export type FeedMergeOptions = {
   readonly artistTags: string[];
   readonly groupSize: number;
+  /** The page was asked for with `sort:random`: no order by date. */
+  readonly random?: boolean;
   /** Called after posts were added to the grid (e.g. to recount new posts). */
   readonly onChange: () => void;
 };
@@ -227,7 +270,9 @@ export function mountFeedMerge(options: FeedMergeOptions): boolean {
   if (imageList === null) {
     return false;
   }
+  const random = options.random === true;
   const queries = feedGroupQueries(options.artistTags, options.groupSize);
+  const ordered = (thumbs: Element[]): Element[] => (random ? thumbs : thumbs.sort(byNewest));
   document.body.classList.add(FEED_MERGE_BODY_CLASS);
 
   const own = Array.from(imageList.querySelectorAll(SITE_SELECTORS.thumb));
@@ -236,8 +281,8 @@ export function mountFeedMerge(options: FeedMergeOptions): boolean {
   }
   const sources: MergeSource<Element>[] = queries.map((query, index) =>
     index === 0
-      ? { buffer: own.sort(byNewest), nextUrl: readPagerNextUrl() }
-      : { buffer: [], nextUrl: buildUpdatesSearchUrl(query) },
+      ? { buffer: ordered(own), nextUrl: readPagerNextUrl() }
+      : { buffer: [], nextUrl: buildUpdatesSearchUrl(random ? withSortRandom(query) : query) },
   );
 
   const sentinel = document.createElement("div");
@@ -299,7 +344,7 @@ export function mountFeedMerge(options: FeedMergeOptions): boolean {
       applyBlacklist(node, blacklist);
       fresh.push(node);
     }
-    source.buffer.push(...fresh.sort(byNewest));
+    source.buffer.push(...ordered(fresh));
     source.nextUrl = page.nextUrl;
     status.textContent = "";
   };
@@ -326,7 +371,9 @@ export function mountFeedMerge(options: FeedMergeOptions): boolean {
     running = true;
     try {
       for (;;) {
-        const result = drainMerged(sources, thumbPostId, seen);
+        const result = random
+          ? drainInTurn(sources, thumbPostId, seen)
+          : drainMerged(sources, thumbPostId, seen);
         show(result.emitted);
         if (result.starving === null) {
           status.textContent = TEXT_END;

@@ -113,6 +113,9 @@ It reads your profile page on the site, two requests per press, and stores the n
 
 ## Settings and data
 
+**A tag is not added to the blacklist: "the list is too long".**
+The site keeps the blacklist in a cookie, and a browser holds about 4 KB in one. Remove some tags to make room.
+
 **My blacklist changed back.**
 The script keeps the blacklist in the site's cookie in this browser. The list in your account settings on the site is separate and may replace it after you log in again.
 

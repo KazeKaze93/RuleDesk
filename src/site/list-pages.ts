@@ -70,9 +70,16 @@ const UNIT_REPLIES = "replies";
 /** Cells of a topics row, counted from 0: title, created by, updated, updated by, replies. */
 const UPDATED_BY_CELL = 3;
 const REPLIES_CELL = 4;
-/** How many topics are remembered; the oldest are forgotten first. */
+/** How many topics are remembered; those read longest ago are forgotten first. */
 export const FORUM_MEMORY_MAX = 600;
 const TOPIC_ID_PARAM = "id";
+/**
+ * Before a topic's id in the memory. An object puts keys that are whole
+ * numbers in the order of the numbers, whatever order they were added in; with
+ * a letter before them they stay in the order the topics were read in.
+ */
+const TOPIC_KEY_PREFIX = "t";
+const WHOLE_NUMBER = /^\d+$/;
 const SPACES = /\s+/g;
 
 // ---- artists and tags
@@ -219,13 +226,24 @@ function readForumMemory(): ForumMemory | null {
   return isForumMemory(stored) ? stored : null;
 }
 
-/** Keeps the newest entries: a topic written again moves to the end. */
+function storedTopicKey(key: string): string {
+  return WHOLE_NUMBER.test(key) ? `${TOPIC_KEY_PREFIX}${key}` : key;
+}
+
+/**
+ * Keeps the entries read last: a topic written again moves to the end. What
+ * earlier versions stored under bare ids has no order of reading and is
+ * taken as it comes, before everything read since.
+ */
 export function withForumEntries(
   memory: ForumMemory,
   entries: readonly (readonly [string, string])[],
 ): ForumMemory {
-  const next = new Map(Object.entries(memory));
-  for (const [key, signature] of entries) {
+  const next = new Map(
+    Object.entries(memory).map(([key, signature]) => [storedTopicKey(key), signature]),
+  );
+  for (const [topic, signature] of entries) {
+    const key = storedTopicKey(topic);
     next.delete(key);
     next.set(key, signature);
   }
@@ -235,7 +253,7 @@ export function withForumEntries(
 
 /** "new" for a topic never seen, "updated" for one whose row changed, null for a read one. */
 export function forumBadge(memory: ForumMemory, key: string, signature: string): string | null {
-  const known = memory[key];
+  const known = memory[storedTopicKey(key)] ?? memory[key];
   if (known === undefined) {
     return FORUM_BADGE_NEW;
   }
@@ -394,6 +412,12 @@ function mountForum(forum: Element): void {
     setFeatureState(FORUM_STATE_ID, withForumEntries(readForumMemory() ?? {}, entries));
   };
 
+  // The read topics of the page are written along with one that is opened, as
+  // read just now: a sticky one, on the page every time, is not forgotten then.
+  const unchanged = topics
+    .filter((topic) => forumBadge(memory, topic.key, topic.signature) === null)
+    .map((topic) => [topic.key, topic.signature] as const);
+
   let marked = 0;
   for (const topic of topics) {
     const badge = forumBadge(memory, topic.key, topic.signature);
@@ -409,7 +433,7 @@ function mountForum(forum: Element): void {
     (link?.parentElement ?? topic.row.lastElementChild)?.append(label);
     // Opening the topic reads it.
     link?.addEventListener("click", () => {
-      remember([[topic.key, topic.signature]]);
+      remember([...unchanged, [topic.key, topic.signature]]);
     });
   }
   if (marked === 0) {

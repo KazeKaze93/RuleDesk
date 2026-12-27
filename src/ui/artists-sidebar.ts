@@ -11,6 +11,7 @@ import {
 import { normalizeArtistTag } from "../search/query";
 import { detectPageKind } from "../site/pages";
 import { SITE_SELECTORS } from "../site/selectors";
+import { decodeTagEntities } from "../site/tag-entities";
 import {
   readArtistsMirror,
   writeArtistsMirror,
@@ -57,7 +58,7 @@ function extractArtistTagFromLi(li: Element): string | null {
     if (tags === null) {
       continue;
     }
-    return normalizeArtistTag(tags);
+    return normalizeArtistTag(decodeTagEntities(tags));
   }
   return null;
 }
@@ -137,13 +138,21 @@ const FOLLOW_ROWS: readonly (readonly [string, FollowKind])[] = [
   [SITE_SELECTORS.tagTypeCopyright, FOLLOW_KIND_COPYRIGHT],
 ];
 
+/**
+ * True when a stored tag is `tag`. Versions before the entities were decoded
+ * stored "baldur&#039;s_gate": it is the same follow, not a second one.
+ */
+function isSameTag(stored: string, tag: string): boolean {
+  return stored === tag || decodeTagEntities(stored) === tag;
+}
+
 function isFollowingResolved(tag: string): boolean {
-  return readMergedArtistTags().includes(tag);
+  return readMergedArtistTags().some((entry) => isSameTag(entry, tag));
 }
 
 function followArtist(tag: string, kind: FollowKind): void {
   const current = readMergedArtistTags();
-  if (current.includes(tag)) {
+  if (current.some((entry) => isSameTag(entry, tag))) {
     persistArtistTags(current);
     return;
   }
@@ -152,7 +161,7 @@ function followArtist(tag: string, kind: FollowKind): void {
 
 function unfollowArtist(tag: string): void {
   const current = readMergedArtistTags();
-  persistArtistTags(current.filter((entry) => entry !== tag));
+  persistArtistTags(current.filter((entry) => !isSameTag(entry, tag)));
 }
 
 function applyFollowState(button: HTMLButtonElement, following: boolean): void {

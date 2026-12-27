@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         RuleDesk Web
 // @namespace    https://github.com/kazekaze93/ruledesk-web
-// @version      0.75.9
+// @version      0.75.10
 // @description  Collections, playlists, favorites, artist updates, and page tweaks for rule34.xxx
 // @license      GPL-3.0-or-later
 // @match        https://rule34.xxx/*
@@ -1145,7 +1145,7 @@
 
 ;(typeof System!='undefined')&&(System=new System.constructor());
 System.register("./___monkey.entry.js", [],(function(exports,module){'use strict';return{execute:(function(){exports({
-$:isSiteUrl,
+$:playlistsContaining,
 I:array,
 K:rememberFavoritesUser,
 L:setSyncState,
@@ -1153,157 +1153,160 @@ V:union,
 W:reloadFavs,
 X:isFavoritesListWhole,
 Y:addFavs,
-Z:extractPostIdFromFavoritesDeleteOnclick,
+Z:listPlaylists,
 _:_minLength,
-a$:listArtistTags,
-a1:getTweaksEnabled,
-a2:literal,
-a6:detectPageKind,
-a8:readDynamicCollectionMark,
-a9:isFullUpdatesQuery,
-aF:getAppearance,
-aG:applyAppearanceTheme,
-aH:getGridFavButtonsEnabled,
-aI:isFav,
-aM:isForeignFavoritesPage,
-aN:markVideoThumbs,
-aO:applyFeatureChrome,
-aP:getSeenPostId,
-aQ:featureBodyClass,
-aT:readPostIdFromSearch,
-aU:setPostSeenMark,
-aV:parsePlaylistQuery,
-aY:scheduleAfterFirstPaint,
-aa:isPartialUpdatesQuery,
-ab:findFeedGroupIndex,
-ac:normalizeArtistTag,
-ad:loadRecent,
-af:serialize,
-ag:getUpdatesGroupSize,
-ah:withoutSortRandom,
-aj:extractPostIdFromThumb,
-am:nullable,
-an:yieldToMain,
-ao:parseRdwHash,
-ap:isCollectionDetailPage,
-aq:mountGifMarks,
-ar:mountVideoMarks,
-as:mountFavoriteVideoMarks,
-b$:resolveVideoSize,
-b0:sameSearch,
-b1:showFeedCount,
-b2:readFeedCountCache,
-b3:writeFeedCountCache,
-b8:onThumbsAdded,
-bA:setSeenPostId,
-bB:isPlaylist,
-bC:isUnfilteredQuery,
-bD:queriesMatchIgnoringSortRandom,
-bE:setDynamicCover,
-bF:setDynamicPostCount,
-bG:setDynamicNewest,
-bH:notifyThumbsAdded,
-bI:parseVideoPlayerState,
-bK:rdwPageHash,
-bM:addFav,
-bN:save,
-bO:dynamicCollectionMarkHash,
-bP:deleteCollection,
-bQ:renameCollection,
-bR:updateDynamicQuery,
-bS:withSortRandom,
-bV:playlistsContaining,
-bW:buildSearchUrl,
-bX:parseTags,
-b_:featureChoiceBodyClass,
-bb:ensureThumbAnchor,
-bc:removeFav,
-bd:isFeatureMounted,
-be:readArtistsMirror,
-bf:writeArtistsMirror,
-bg:queryHasSortRandom,
-bh:rememberArtistSnapshot,
-bi:feedGroupQueries,
-bj:buildUpdatesSearchUrl,
-bk:rememberSearchToolsHeight,
-bl:extractPostIdFromThumbLink,
-bm:getPlaylistChunkSize,
-bn:listPlaylists,
-bo:buildPlaylistQueries,
-bp:ensureStyleElement,
-br:buildOwnPageCss,
-bu:createDynamicCollection,
-bv:buildFeedUrl,
-bw:rememberArtistLastPosts,
-by:stripUpdatesIdFilter,
-bz:reloadFromStorage,
-c1:applyTokenProperties,
-c2:resolveAppearancePalette,
-c5:extractPostIdFromCommentThumb,
-c6:buildVideoUrlFromThumbUrl,
-cA:clearChoiceBodyClasses,
-cB:ensureFeatureCss,
-cC:mountFeatureOnce,
-cD:getFeatureChoiceValue,
-cH:activePage,
-cJ:setActivePage,
-cL:setTweaksEnabled,
-cN:setGridFavButtonsEnabled,
+a$:parsePlaylistQuery,
+a0:extractPostIdFromFavoritesDeleteOnclick,
+a1:isSiteUrl,
+a2:removePostFromPlaylist,
+a3:createPlaylist,
+a5:addPostToCollection,
+a6:getTweaksEnabled,
+a7:literal,
+aK:getAppearance,
+aL:applyAppearanceTheme,
+aM:getGridFavButtonsEnabled,
+aN:isFav,
+aR:isForeignFavoritesPage,
+aS:markVideoThumbs,
+aT:applyFeatureChrome,
+aU:getSeenPostId,
+aV:queryHasSortRandom,
+aW:featureBodyClass,
+aZ:readPostIdFromSearch,
+a_:setPostSeenMark,
+ab:detectPageKind,
+ad:readDynamicCollectionMark,
+ae:isFullUpdatesQuery,
+af:isPartialUpdatesQuery,
+ag:findFeedGroupIndex,
+ah:normalizeArtistTag,
+ai:loadRecent,
+ak:serialize,
+al:getUpdatesGroupSize,
+am:withoutSortRandom,
+ao:extractPostIdFromThumb,
+ar:nullable,
+as:yieldToMain,
+at:parseRdwHash,
+au:isCollectionDetailPage,
+av:mountGifMarks,
+aw:mountVideoMarks,
+ax:mountFavoriteVideoMarks,
+b$:parseTags,
+b2:scheduleAfterFirstPaint,
+b5:listArtistTags,
+b6:sameSearch,
+b7:showFeedCount,
+b8:readFeedCountCache,
+b9:writeFeedCountCache,
+bA:reloadFromStorage,
+bB:buildFeedUrl,
+bC:rememberArtistLastPosts,
+bE:stripUpdatesIdFilter,
+bF:setSeenPostId,
+bG:isPlaylist,
+bH:isUnfilteredQuery,
+bI:queriesMatchIgnoringSortRandom,
+bJ:setDynamicCover,
+bK:setDynamicPostCount,
+bL:setDynamicNewest,
+bM:notifyThumbsAdded,
+bN:parseVideoPlayerState,
+bP:rdwPageHash,
+bR:addFav,
+bS:save,
+bT:dynamicCollectionMarkHash,
+bU:deleteCollection,
+bV:updateDynamicQuery,
+bW:isRenameTaken,
+bX:renameCollection,
+b_:buildSearchUrl,
+be:onThumbsAdded,
+bh:ensureThumbAnchor,
+bi:removeFav,
+bj:isFeatureMounted,
+bk:readArtistsMirror,
+bl:writeArtistsMirror,
+bm:rememberArtistSnapshot,
+bn:feedGroupQueries,
+bo:buildUpdatesSearchUrl,
+bp:withSortRandom,
+bq:rememberSearchToolsHeight,
+br:extractPostIdFromThumbLink,
+bs:getPlaylistChunkSize,
+bt:buildPlaylistQueries,
+bu:ensureStyleElement,
+bw:buildOwnPageCss,
+bz:createDynamicCollection,
+c2:featureChoiceBodyClass,
+c3:resolveVideoSize,
+c5:applyTokenProperties,
+c6:resolveAppearancePalette,
+c9:extractPostIdFromCommentThumb,
+cB:clearChoiceBodyClasses,
+cC:ensureFeatureCss,
+cD:mountFeatureOnce,
+cE:getFeatureChoiceValue,
+cI:activePage,
+cK:setActivePage,
+cM:setTweaksEnabled,
+cO:setGridFavButtonsEnabled,
 cP:setPlaylistChunkSize,
-cQ:setFeatureEnabled,
+cR:setFeatureEnabled,
 cS:setUpdatesGroupSize,
-cX:applyStickyHeader,
-cf:removePostFromPlaylist,
-cg:createPlaylist,
-ch:addPostToCollection,
-ci:menuRouteForPage,
-cj:getSiteSkinCss,
-cl:deriveThumbUrlFromMedia,
-cn:followKindOf,
-co:lastFavoritesSyncAt,
-cs:getCollectionOrder,
-ct:collectionDetailHash,
-cx:titleSaysVideo,
-cy:addPostsToCollection,
-d1:clampBackgroundDim,
-d2:featurePanelLabel,
-d4:clearFeatureState,
-d6:setFeatureChoiceValue,
-d7:createDefaultCustomTheme,
-d9:prepareBackgroundImageFile,
-dA:readCountMirror,
-dB:listFollowGroups,
-dG:deleteFollowGroup,
-dH:renameFollowGroup,
-dI:setFollowGroup,
-dJ:createFollowGroup,
-dK:removeArtist,
-dL:removeArtists,
-dM:addArtists,
-dN:shuffleCollection,
-dO:resetCollectionOrder,
-dP:removePostsFromCollection,
-dQ:movePostInCollection,
-dS:restorePosts,
-dT:collectionQueueHash,
-da:createDefaultStorage,
-db:clearStorageCache,
-dc:clearFavsCache,
-dd:setAppearance,
-dh:stripLegacyPanelWindowSize,
-di:migrateMarksFavToFavs,
-dk:createDefaultFavs,
-dl:parseFavsStrict,
-dn:extractFavIdsFromMarks,
-dr:getScreenPixelSize,
-ds:listCollectionGroups,
-dt:deleteCollectionGroup,
-du:renameCollectionGroup,
-dv:setCollectionGroup,
-dw:createCollectionGroup,
-dx:resolveCollectionKind,
-dy:dynamicHasNew,
-dz:readCoverMirror,
+cY:applyStickyHeader,
+ca:buildVideoUrlFromThumbUrl,
+cj:menuRouteForPage,
+ck:getSiteSkinCss,
+cl:lastFavoritesSyncAt,
+cn:deriveThumbUrlFromMedia,
+cp:followKindOf,
+ct:getCollectionOrder,
+cu:collectionDetailHash,
+cy:titleSaysVideo,
+cz:addPostsToCollection,
+d2:clampBackgroundDim,
+d3:featurePanelLabel,
+d5:clearFeatureState,
+d7:setFeatureChoiceValue,
+d8:createDefaultCustomTheme,
+dA:resolveCollectionKind,
+dB:dynamicHasNew,
+dC:readCoverMirror,
+dD:readCountMirror,
+dE:listFollowGroups,
+dJ:deleteFollowGroup,
+dK:renameFollowGroup,
+dL:setFollowGroup,
+dM:createFollowGroup,
+dN:removeArtist,
+dO:removeArtists,
+dP:addArtists,
+dQ:shuffleCollection,
+dR:resetCollectionOrder,
+dS:removePostsFromCollection,
+dT:movePostInCollection,
+dV:restorePosts,
+dW:collectionQueueHash,
+da:prepareBackgroundImageFile,
+db:createDefaultStorage,
+dc:clearStorageCache,
+dd:clearFavsCache,
+de:setAppearance,
+di:stripLegacyPanelWindowSize,
+dj:migrateMarksFavToFavs,
+dl:createDefaultFavs,
+dm:parseFavsStrict,
+dp:extractFavIdsFromMarks,
+dq:removeCoverMirror,
+dr:removeCountMirror,
+du:getScreenPixelSize,
+dv:listCollectionGroups,
+dw:deleteCollectionGroup,
+dx:renameCollectionGroup,
+dy:setCollectionGroup,
+dz:createCollectionGroup,
 g:optional,
 h:boolean,
 i:int,
@@ -1321,54 +1324,54 @@ u:unknown,
 v:markFavoritesCurrent,
 z:getSyncState
 });var STORAGE_KEY = "ruledesk-web.storage";
-var STORAGE_BACKUP_KEY = exports("dm","ruledesk-web.storage.backup");
-var FAVS_STORAGE_KEY = exports("dj","ruledesk-web.favs");
-var APPEARANCE_BACKGROUND_KEY = exports("bL","ruledesk-web.appearance.background");
-var APPEARANCE_BACKGROUND_MAX_BYTES = exports("cI",1572864);
-var APPEARANCE_BACKGROUND_TOO_LARGE = exports("cG","Background image is too large (max 1.5 MB).");
+var STORAGE_BACKUP_KEY = exports("dn","ruledesk-web.storage.backup");
+var FAVS_STORAGE_KEY = exports("dk","ruledesk-web.favs");
+var APPEARANCE_BACKGROUND_KEY = exports("bQ","ruledesk-web.appearance.background");
+var APPEARANCE_BACKGROUND_MAX_BYTES = exports("cJ",1572864);
+var APPEARANCE_BACKGROUND_TOO_LARGE = exports("cH","Background image is too large (max 1.5 MB).");
 var TOKEN_STYLE_ID = "ruledesk-web-tokens";
 var SITE_SKIN_STYLE_ID = "ruledesk-web-site-skin";
-var RDW_SKIN_CLASS = exports("aR","rdw-skin");
+var RDW_SKIN_CLASS = exports("aX","rdw-skin");
 var RDW_THEME_ATTR = exports("R","data-rdw-theme");
 var APPEARANCE_THEME_SITE = exports("A","site");
 var APPEARANCE_THEME_SITE_DARK = exports("a","site-dark");
-var APPEARANCE_THEME_LIGHT = exports("cZ","light");
-var APPEARANCE_THEME_DARK = exports("c_","dark");
-var APPEARANCE_THEME_CUSTOM = exports("cY","custom");
+var APPEARANCE_THEME_LIGHT = exports("c_","light");
+var APPEARANCE_THEME_DARK = exports("c$","dark");
+var APPEARANCE_THEME_CUSTOM = exports("cZ","custom");
 var DEFAULT_APPEARANCE_THEME = APPEARANCE_THEME_LIGHT;
-var SITE_ORIGIN = exports("al","https://rule34.xxx");
+var SITE_ORIGIN = exports("aq","https://rule34.xxx");
 var SEARCH_PATH = exports("T","/index.php");
-var SEARCH_PAGE = exports("cE","post");
-var SEARCH_SECTION = exports("cu","list");
-var SEARCH_SECTION_VIEW = exports("cF","view");
+var SEARCH_PAGE = exports("cF","post");
+var SEARCH_SECTION = exports("cv","list");
+var SEARCH_SECTION_VIEW = exports("cG","view");
 var SEARCH_PARAM_PAGE = exports("O","page");
-var SEARCH_PARAM_TAGS = exports("ak","tags");
+var SEARCH_PARAM_TAGS = exports("ap","tags");
 var FAVORITES_PAGE = exports("P","favorites");
 var FAVORITES_SECTION_VIEW = exports("Q","view");
-var FAVORITES_SECTION_DELETE = exports("bY","delete");
-var FAVORITES_PARAM_RETURN_PID = exports("bZ","return_pid");
-var ADDFAV_PATH = exports("c4","/public/addfav.php");
-var VOTE_PATH = exports("ce","/index.php");
-var VOTE_PARAM_PAGE = exports("ca","page");
-var VOTE_PARAM_TYPE = exports("cd","type");
-var VOTE_PAGE = exports("cb","post");
-var VOTE_SECTION = exports("cc","vote");
-var FETCH_CREDENTIALS = exports("a0","same-origin");
-var TAG_TYPE_INCLUDE = exports("cv","include");
+var FAVORITES_SECTION_DELETE = exports("c0","delete");
+var FAVORITES_PARAM_RETURN_PID = exports("c1","return_pid");
+var ADDFAV_PATH = exports("c8","/public/addfav.php");
+var VOTE_PATH = exports("ci","/index.php");
+var VOTE_PARAM_PAGE = exports("ce","page");
+var VOTE_PARAM_TYPE = exports("ch","type");
+var VOTE_PAGE = exports("cf","post");
+var VOTE_SECTION = exports("cg","vote");
+var FETCH_CREDENTIALS = exports("a4","same-origin");
+var TAG_TYPE_INCLUDE = exports("cw","include");
 var TAG_TYPE_EXCLUDE = "exclude";
-var UPDATES_ID_PREFIX = exports("bU","id:>");
-var IMPORT_SCHEMA_ERROR_PREFIX = exports("dg","File is not a RuleDesk Web export");
-var COLLECTION_KIND_SEARCH = exports("ae","search");
-var COLLECTION_KIND_POSTS = exports("cw","posts");
-var DOCUMENT_STYLE_ID = exports("b9","ruledesk-web-document-style");
-var UPDATES_BAR_ID = exports("bx","ruledesk-web-updates-bar");
+var UPDATES_ID_PREFIX = exports("bZ","id:>");
+var IMPORT_SCHEMA_ERROR_PREFIX = exports("dh","File is not a RuleDesk Web export");
+var COLLECTION_KIND_SEARCH = exports("aj","search");
+var COLLECTION_KIND_POSTS = exports("cx","posts");
+var DOCUMENT_STYLE_ID = exports("bf","ruledesk-web-document-style");
+var UPDATES_BAR_ID = exports("bD","ruledesk-web-updates-bar");
 var SITE_THEME_COOKIE_NAME = "theme";
 var SITE_THEME_COOKIE_VALUE_DARK = "dark";
-var SITE_BLACKLIST_COOKIE_NAME = exports("bT","tag_blacklist");
+var SITE_BLACKLIST_COOKIE_NAME = exports("bY","tag_blacklist");
 var SITE_THEME_STYLESHEET_DIR = "/css/";
 var SITE_THEME_STYLESHEET_LIGHT = "desktop.css";
 var SITE_THEME_STYLESHEET_DARK = "desktop-dark.css";
-var UI_TEXT = exports("bt",{
+var UI_TEXT = exports("by",{
 	nameLabel: "Name",
 	save: "Save",
 	cancel: "Cancel",
@@ -1400,7 +1403,7 @@ var UI_TEXT = exports("bt",{
 	updatesPartialHint: "This search covers only part of your artists. Marking as seen works when all artists are in one search (set “Artists per search” to 0).",
 	updatesBarMissingHost: "updates empty host not found; updates bar not mounted"
 });
-var CSS_CLASS = exports("ba",{
+var CSS_CLASS = exports("bg",{
 	section: "rdw-section",
 	list: "rdw-list",
 	listItem: "rdw-list-item",
@@ -1426,10 +1429,10 @@ var CSS_CLASS = exports("ba",{
 	updatesBarActions: "rdw-updates-bar-actions"
 });
 /** The site's own switch for AI posts: `1` leaves them out of every list the server gives. */
-var SITE_AI_FILTER_COOKIE_NAME = exports("a5","filter_ai");
+var SITE_AI_FILTER_COOKIE_NAME = exports("aa","filter_ai");
 /** Hash routes and DOM ids for RuleDesk own pages (replaces floating panel). */
 var RDW_HASH_PREFIX = "#rdw/";
-var RDW_ROUTE_COLLECTIONS = exports("dR","collections");
+var RDW_ROUTE_COLLECTIONS = exports("dU","collections");
 var RDW_ROUTE_FOLLOWING = "following";
 var RDW_ROUTE_SETTINGS = "settings";
 var RDW_ROUTE_STATS = "stats";
@@ -1441,7 +1444,7 @@ var RDW_ROUTES = [
 ];
 /** Custom-collection detail under `#rdw/collections/<id>`. */
 var RDW_COLLECTION_DETAIL_KIND = "collection";
-var RDW_COLLECTION_QUEUE_HASH_PREFIX = exports("cz","#rdw-c=");
+var RDW_COLLECTION_QUEUE_HASH_PREFIX = exports("cA","#rdw-c=");
 /**
 * Mark on a results URL opened from a dynamic collection's card
 * (`/index.php?...#rdw-dc=<collectionId>`). Needed only for a collection whose
@@ -1456,14 +1459,14 @@ var RDW_HASH_STATS = exports("B",`${RDW_HASH_PREFIX}${RDW_ROUTE_STATS}`);
 * Key in `settings.features` for showing Statistics in the site menu.
 * It is a plain switch, not a page tweak with a module.
 */
-var STATS_MENU_SETTING_ID = exports("dp","stats-menu");
-var STATS_MENU_SETTING_LABEL = exports("cT","Statistics in site menu");
-var STATS_MENU_SWITCH_ID = exports("cU","rdw-stats-menu");
-var RDW_OWN_PAGE_CLASS = exports("bs","rdw-own-page");
-var RDW_PAGE_ROOT_ID = exports("bJ","rdw-page-root");
+var STATS_MENU_SETTING_ID = exports("ds","stats-menu");
+var STATS_MENU_SETTING_LABEL = exports("cU","Statistics in site menu");
+var STATS_MENU_SWITCH_ID = exports("cV","rdw-stats-menu");
+var RDW_OWN_PAGE_CLASS = exports("bx","rdw-own-page");
+var RDW_PAGE_ROOT_ID = exports("bO","rdw-page-root");
 /** The download manager's panel: stays visible over the script's own pages. */
-var RDW_DOWNLOADS_PANEL_ID = exports("a_","rdw-downloads");
-var RDW_OWN_PAGE_STYLE_ID = exports("bq","rdw-own-page-style");
+var RDW_DOWNLOADS_PANEL_ID = exports("b4","rdw-downloads");
+var RDW_OWN_PAGE_STYLE_ID = exports("bv","rdw-own-page-style");
 var HEADER_SELECTOR$1 = exports("H","div#header");
 var NAVBAR_SELECTOR = exports("N","div#header ul#navbar");
 var CURRENT_PAGE_CLASS = exports("J","current-page");
@@ -1485,7 +1488,7 @@ var MENU_LABEL = exports("x",{
 var MY_FAVORITES_CONTAINER_ID = exports("C","my-favorites-container");
 var FEED_MENU_ITEM_ID = exports("F","rdw-feed-menu");
 /** Shared class names for own-page section layouts (relocated from ui/panel). */
-var PANEL_UI_CLASS = exports("c7",{
+var PANEL_UI_CLASS = exports("cb",{
 	scrollRegion: "rdw-scroll-region",
 	settingsGroup: "rdw-settings-group",
 	settingsRow: "rdw-settings-row",
@@ -1494,16 +1497,16 @@ var PANEL_UI_CLASS = exports("c7",{
 	settingsCaption: "rdw-settings-caption",
 	pageCard: "rdw-page-card"
 });
-var ARTISTS_EMPTY_TITLE = exports("dD","No followed artists yet");
-var ARTISTS_EMPTY_HINT = exports("dC","Follow artists with the Follow button next to their name in the tag list.");
-var ARTIST_FILTER_LABEL = exports("dE","Filter artists (several: space or comma)");
-var FEATURE_CHECKBOX_ID_PREFIX = exports("d3","rdw-feature-");
-var FEATURE_CHOICE_ID_PREFIX = exports("d5","rdw-feature-choice-");
-var UPDATES_GROUP_SIZE_ID = exports("cR","rdw-updates-group-size");
-var PLAYLIST_CHUNK_SIZE_ID = exports("cO","rdw-playlist-chunk-size");
-var ARTIST_FILTER_ID = exports("dF","rdw-artist-filter");
-var GRID_FAV_CHECKBOX_ID = exports("cM","rdw-grid-fav-buttons");
-var TWEAKS_SWITCH_ID = exports("cK","rdw-tweaks-enabled");
+var ARTISTS_EMPTY_TITLE = exports("dG","No followed artists yet");
+var ARTISTS_EMPTY_HINT = exports("dF","Follow artists with the Follow button next to their name in the tag list.");
+var ARTIST_FILTER_LABEL = exports("dH","Filter artists (several: space or comma)");
+var FEATURE_CHECKBOX_ID_PREFIX = exports("d4","rdw-feature-");
+var FEATURE_CHOICE_ID_PREFIX = exports("d6","rdw-feature-choice-");
+var UPDATES_GROUP_SIZE_ID = exports("cT","rdw-updates-group-size");
+var PLAYLIST_CHUNK_SIZE_ID = exports("cQ","rdw-playlist-chunk-size");
+var ARTIST_FILTER_ID = exports("dI","rdw-artist-filter");
+var GRID_FAV_CHECKBOX_ID = exports("cN","rdw-grid-fav-buttons");
+var TWEAKS_SWITCH_ID = exports("cL","rdw-tweaks-enabled");
 var TAG_GROUPS_PANEL_LABEL = "Collapse tags";
 var TAG_WIKI_FEATURE_ID = "tag-wiki";
 /** Short in the settings; the caption under it says where the "?" is. */
@@ -1599,22 +1602,22 @@ html.${RDW_OWN_PAGE_CLASS} ${HEADER_SELECTOR$1} {
 }
 `;
 }
-var THUMB_CLASS = exports("at","rdw-thumb");
+var THUMB_CLASS = exports("ay","rdw-thumb");
 /**
 * On <html> on the site's Favorites page, set before the first paint. The
 * skin rules for a favorites cell are held to it: the pool page has thumbs
 * of a similar shape, and their links carry an onclick too.
 */
-var FAVORITES_PAGE_CLASS = exports("b7","rdw-page-favorites");
-var THUMB_ANCHOR_NAME = exports("au","--rdw-img");
+var FAVORITES_PAGE_CLASS = exports("bd","rdw-page-favorites");
+var THUMB_ANCHOR_NAME = exports("az","--rdw-img");
 /**
 * Anchor of a favorites picture. Its scope is the whole cell and comes from
 * the stylesheet, so it is there from the first layout; the buttons of a
 * favorites thumb are placed by it.
 */
-var FAVORITE_IMAGE_ANCHOR_NAME = exports("aw","--rdw-fav-img");
+var FAVORITE_IMAGE_ANCHOR_NAME = exports("aB","--rdw-fav-img");
 var FEATURE_STYLE_ID_PREFIX = "rdw-feature-style-";
-var POST_ACTIONS_ID = exports("aW","rdw-post-actions");
+var POST_ACTIONS_ID = exports("b0","rdw-post-actions");
 function featureBodyClass(id) {
 	return `rdw-f-${id}`;
 }
@@ -1626,9 +1629,9 @@ function featureChoiceBodyClass(id, value) {
 * it there). Kept here, in a module that imports nothing, because both the
 * marking and the feature that draws the mark need it.
 */
-var VIDEO_THUMB_CLASS = exports("b5","rdw-video-thumb");
+var VIDEO_THUMB_CLASS = exports("bb","rdw-video-thumb");
 /** How a label on a thumb looks: "GIF", and the play sign of a video. */
-var THUMB_LABEL_RULES = exports("b6",`
+var THUMB_LABEL_RULES = exports("bc",`
   position: absolute;
   left: ${String(6)}px;
   bottom: ${String(6)}px;
@@ -1648,16 +1651,16 @@ var THUMB_LABEL_RULES = exports("b6",`
 * module that imports nothing, so that the start stays small.
 */
 /** On <body> while the script's own grid of favorites stands in place of the site's. */
-var FAVORITES_BROWSING_BODY_CLASS = exports("ck","rdw-fav-browsing");
+var FAVORITES_BROWSING_BODY_CLASS = exports("cm","rdw-fav-browsing");
 /** On the script's own grid of favorites. */
-var FAVORITES_RESULTS_CLASS = exports("cr","rdw-fav-results");
+var FAVORITES_RESULTS_CLASS = exports("cs","rdw-fav-results");
 /** Feature state: how Favorites is paged. */
-var FAVORITES_VIEW_STATE_ID = exports("cq","favorites-view");
-var FAVORITES_VIEW_SCROLL = exports("cp","scroll");
+var FAVORITES_VIEW_STATE_ID = exports("cr","favorites-view");
+var FAVORITES_VIEW_SCROLL = exports("cq","scroll");
 /** Feature state: AI posts shown or hidden, by the part of the site. */
-var AI_STATE_ID = exports("a3","ai-posts");
-var AI_STATE_HIDE = exports("a7","hide");
-var AI_SCOPE_FAVORITES = exports("a4","favorites");
+var AI_STATE_ID = exports("a8","ai-posts");
+var AI_STATE_HIDE = exports("ac","hide");
+var AI_SCOPE_FAVORITES = exports("a9","favorites");
 /**
 * What the script writes to the console: only what went wrong, a warning or
 * an error, always under the script's name. There is no chatter and no switch
@@ -1672,7 +1675,7 @@ var log = exports("l",{
 		console.error(`[ruledesk-web] ${message}`, ...details);
 	}
 });
-var SITE_SELECTORS = exports("ai",{
+var SITE_SELECTORS = exports("an",{
 	thumb: "span.thumb",
 	thumbLink: "a[href*=\"s=view\"]",
 	previewImage: "img.preview",
@@ -1756,7 +1759,7 @@ function extractPostIdFromFavoritesDeleteOnclick(onclick) {
 * Design tokens for RuleDesk Web UI and site skin.
 * Light values match docs/design/mock-components.html.
 */
-var TOKEN_VAR = exports("c8",{
+var TOKEN_VAR = exports("cc",{
 	bg: "--rdw-bg",
 	surface: "--rdw-surface",
 	surface2: "--rdw-surface-2",
@@ -1896,7 +1899,7 @@ var CONTRAST_OFFSET$1 = .05;
 * Hex equivalents of `docs/design/site-desktop.css` light `* { --c-* }`.
 * Script-page Site default chrome; keep in sync with skin/theme site palette.
 */
-var SITE_LIGHT_C_BG = exports("c9","#aae5a4");
+var SITE_LIGHT_C_BG = exports("cd","#aae5a4");
 var SITE_LIGHT_C_BG_ALT = exports("d","#89cf81");
 var SITE_LIGHT_C_BG_OVERLAY = "#98d491";
 var SITE_LIGHT_C_TEXT = "#000000";
@@ -3674,9 +3677,9 @@ var CollectionSchema = /* @__PURE__ */ object({
 * What a followed tag is. The list began as artists only, so an entry without
 * a kind is an artist.
 */
-var FOLLOW_KIND_ARTIST = exports("aJ","artist");
-var FOLLOW_KIND_CHARACTER = exports("aK","character");
-var FOLLOW_KIND_COPYRIGHT = exports("aL","copyright");
+var FOLLOW_KIND_ARTIST = exports("aO","artist");
+var FOLLOW_KIND_CHARACTER = exports("aP","character");
+var FOLLOW_KIND_COPYRIGHT = exports("aQ","copyright");
 var FollowKindSchema = /* @__PURE__ */ _enum([
 	FOLLOW_KIND_ARTIST,
 	FOLLOW_KIND_CHARACTER,
@@ -3703,15 +3706,15 @@ var MarkFlagsSchema = /* @__PURE__ */ object({
 	fav: /* @__PURE__ */ optional(/* @__PURE__ */ boolean()),
 	seen: /* @__PURE__ */ optional(/* @__PURE__ */ boolean())
 });
-var AppearanceThemeSchema = exports("d8",/* @__PURE__ */ _enum([
+var AppearanceThemeSchema = exports("d9",/* @__PURE__ */ _enum([
 	APPEARANCE_THEME_SITE,
 	APPEARANCE_THEME_SITE_DARK,
 	APPEARANCE_THEME_LIGHT,
 	APPEARANCE_THEME_DARK,
 	APPEARANCE_THEME_CUSTOM
 ]));
-var APPEARANCE_CUSTOM_BASE_LIGHT = exports("c$","light");
-var APPEARANCE_CUSTOM_BASE_DARK = exports("d0","dark");
+var APPEARANCE_CUSTOM_BASE_LIGHT = exports("d0","light");
+var APPEARANCE_CUSTOM_BASE_DARK = exports("d1","dark");
 var AppearanceCustomBaseSchema = /* @__PURE__ */ _enum([APPEARANCE_CUSTOM_BASE_LIGHT, APPEARANCE_CUSTOM_BASE_DARK]);
 /** Canonical custom theme: Light/Dark base + optional background image/dim. */
 var AppearanceCustomSchema = /* @__PURE__ */ object({
@@ -3744,12 +3747,12 @@ var AppearanceStoredSchema = /* @__PURE__ */ object({
 * Package B: module toggle id for «Video player tweaks»
 * (`settings.features[VIDEO_PLAYER_FEATURE_ID]`).
 */
-var VIDEO_PLAYER_FEATURE_ID = exports("aC","video-player");
+var VIDEO_PLAYER_FEATURE_ID = exports("aH","video-player");
 /** Package B: `settings.featureChoice[VIDEO_PLAYER_FEATURE_ID]` values. */
-var VIDEO_SIZE_FIT_HEIGHT = exports("az","fit-height");
-var VIDEO_SIZE_FIT_WIDTH = exports("aA","fit-width");
-var VIDEO_SIZE_ORIGINAL = exports("aB","original");
-var DEFAULT_VIDEO_SIZE = exports("ay",VIDEO_SIZE_FIT_HEIGHT);
+var VIDEO_SIZE_FIT_HEIGHT = exports("aE","fit-height");
+var VIDEO_SIZE_FIT_WIDTH = exports("aF","fit-width");
+var VIDEO_SIZE_ORIGINAL = exports("aG","original");
+var DEFAULT_VIDEO_SIZE = exports("aD",VIDEO_SIZE_FIT_HEIGHT);
 var VideoSizeSchema = /* @__PURE__ */ _enum([
 	VIDEO_SIZE_FIT_HEIGHT,
 	VIDEO_SIZE_FIT_WIDTH,
@@ -3775,7 +3778,7 @@ var SettingsSchema = /* @__PURE__ */ object({
 	appearance: /* @__PURE__ */ optional(AppearanceStoredSchema)
 });
 var UpdatesSchema = /* @__PURE__ */ object({ seenPostId: int().check(/* @__PURE__ */ _nonnegative()) });
-var StorageSchema = exports("de",/* @__PURE__ */ object({
+var StorageSchema = exports("df",/* @__PURE__ */ object({
 	version: /* @__PURE__ */ literal(1),
 	collections: /* @__PURE__ */ array(CollectionSchema),
 	artists: /* @__PURE__ */ array(ArtistEntrySchema),
@@ -3817,7 +3820,7 @@ var FavsSyncSchema = /* @__PURE__ */ object({
 	*/
 	whole: /* @__PURE__ */ optional(/* @__PURE__ */ boolean())
 });
-var FavsSchema = exports("df",/* @__PURE__ */ object({
+var FavsSchema = exports("dg",/* @__PURE__ */ object({
 	version: /* @__PURE__ */ literal(1),
 	ids: /* @__PURE__ */ array(int()),
 	sync: /* @__PURE__ */ optional(FavsSyncSchema)
@@ -4938,6 +4941,19 @@ function save(data) {
 	setStorageCache(reparsed.data);
 	syncArtistsMirror(reparsed.data);
 }
+function foldCollectionName(name) {
+	return name.trim().toLowerCase();
+}
+/**
+* True when a collection cannot be renamed to `name` because another one has
+* it, in any case. Its own name in another case is free to it, also when an
+* older version already let two collections share that name.
+*/
+function isRenameTaken(id, name) {
+	const key = foldCollectionName(name);
+	const same = reloadFromStorage().collections.filter((item) => foldCollectionName(item.name) === key);
+	return same.length > 0 && !same.some((item) => item.id === id);
+}
 function renameCollection(id, name) {
 	const data = reloadFromStorage();
 	const target = data.collections.find((item) => item.id === id);
@@ -5184,6 +5200,7 @@ function restorePosts(snapshot) {
 	const target = findPlaylist(data, snapshot.collectionId);
 	if (target === null) return null;
 	if (snapshot.posts.length === 0) return target;
+	const shown = collectionDisplayOrder(target);
 	const postIds = [...target.postIds ?? []];
 	const thumbs = { ...target.thumbs ?? {} };
 	const byInsertion = [...snapshot.posts].sort((left, right) => left.insertionIndex - right.insertionIndex);
@@ -5199,7 +5216,7 @@ function restorePosts(snapshot) {
 	target.postIds = postIds;
 	target.thumbs = thumbs;
 	if (target.shuffledOrder !== void 0 && target.shuffledOrder !== null) {
-		const order = [...target.shuffledOrder];
+		const order = shown;
 		const byDisplay = [...snapshot.posts].sort((left, right) => left.displayIndex - right.displayIndex);
 		for (const post of byDisplay) {
 			const normalized = normalizePostId(post.postId);
@@ -5868,7 +5885,7 @@ function isSiteUrl(address) {
 	}
 	return url.protocol === HTTPS_PROTOCOL$1 && (url.hostname === SITE_DOMAIN || url.hostname.endsWith(`.${SITE_DOMAIN}`));
 }
-var BASE_GRID_CSS = exports("aZ",`
+var BASE_GRID_CSS = exports("b3",`
 .${THUMB_CLASS} {
   position: relative;
   anchor-scope: ${THUMB_ANCHOR_NAME};
@@ -5964,7 +5981,7 @@ function deriveThumbUrlFromMedia(mediaUrl, postId) {
 	return `https://${THUMB_IMAGE_HOST}/${THUMB_DIRECTORY}/${media.dir}/${THUMB_FILE_PREFIX}${media.hash}.${THUMB_FILE_EXT}?${String(normalizedId)}`;
 }
 /** The preview image of a thumb, whatever classes the page gave it. */
-var THUMB_IMAGE_SELECTOR = exports("c0",":scope > a > img");
+var THUMB_IMAGE_SELECTOR = exports("c4",":scope > a > img");
 /** The class the site itself puts on the preview image of a video on a search page. */
 var SITE_VIDEO_IMAGE_CLASS = "webm-thumb";
 var VIDEO_TAG = "video";
@@ -9613,7 +9630,7 @@ function gapCss() {
 		`}`
 	].join("\n");
 }
-var gridDensityFeature = exports("ax",{
+var gridDensityFeature = exports("aC",{
 	id: FEATURE_ID$1,
 	label: "Grid size",
 	pages: ["list", "favorites"],
@@ -9749,14 +9766,14 @@ ${appearRule(MOTION_BODY)}
 * The same for the script's own pages. They live in a shadow root, where a
 * class on <body> is reached only through `:host-context`.
 */
-var MOTION_PAGE_CSS = exports("c3",`
+var MOTION_PAGE_CSS = exports("c7",`
 @media (prefers-reduced-motion: no-preference) {
 ${APPEAR_KEYFRAMES}
 ${transitionRule(`:host-context(${MOTION_BODY})`)}
 ${appearRule(`:host-context(${MOTION_BODY})`)}
 }
 `.trim());
-var sidebarRightFeature = exports("aD",{
+var sidebarRightFeature = exports("aI",{
 	id: SIDEBAR_RIGHT_FEATURE_ID,
 	label: "Sidebar on the right",
 	pages: ["list", "post"],
@@ -9765,7 +9782,7 @@ var sidebarRightFeature = exports("aD",{
 	css: SIDEBAR_RIGHT_CSS,
 	mount: () => void 0
 });
-var motionFeature = exports("aE",{
+var motionFeature = exports("aJ",{
 	id: MOTION_FEATURE_ID,
 	label: "Motion",
 	pages: [
@@ -9835,7 +9852,7 @@ function mountMenuCleanup(_ctx) {
 		listItem.classList.add(HIDDEN_CLASS);
 	}
 }
-var menuCleanupFeature = exports("av",{
+var menuCleanupFeature = exports("aA",{
 	id: FEATURE_ID,
 	label: FEATURE_LABEL,
 	pages: [...FEATURE_PAGES],
@@ -10008,7 +10025,7 @@ function yieldToMain() {
 * imported there: the feature asks the site, this file only reads what the
 * feature left in the site's localStorage.
 */
-var FEED_COUNT_CLASS = exports("b4","rdw-feed-count");
+var FEED_COUNT_CLASS = exports("ba","rdw-feed-count");
 var FEED_COUNT_CACHE_KEY = "ruledesk-web.feed-count";
 /** Every post of the page is new: there are more behind it. */
 var MORE_MARK = "+";
@@ -10089,14 +10106,14 @@ function showFeedCount(link, value) {
 *
 * No imports: used before the first paint as well as from settings.
 */
-var STICKY_HEADER_SETTING_ID = exports("dq","sticky-header");
-var STICKY_HEADER_SETTING_LABEL = exports("cV","Keep the header and the sidebar in place while scrolling");
-var STICKY_HEADER_SWITCH_ID = exports("cW","rdw-sticky-header");
+var STICKY_HEADER_SETTING_ID = exports("dt","sticky-header");
+var STICKY_HEADER_SETTING_LABEL = exports("cW","Keep the header and the sidebar in place while scrolling");
+var STICKY_HEADER_SWITCH_ID = exports("cX","rdw-sticky-header");
 var STICKY_HEADER_CLASS = "rdw-sticky-header";
 /** Height of the sticky header; absent while the header is not sticky. */
 var HEADER_HEIGHT_VAR = "--rdw-header-h";
 /** Where a bar that sticks to the top of the window goes. */
-var STICKY_TOP = exports("aX",`var(${HEADER_HEIGHT_VAR}, 0px)`);
+var STICKY_TOP = exports("b1",`var(${HEADER_HEIGHT_VAR}, 0px)`);
 var HEADER_SELECTOR = "div#header";
 var HEADER_Z_INDEX = 25;
 /** The class of the skin on <html>; the same as RDW_SKIN_CLASS (no imports here). */
@@ -10807,9 +10824,9 @@ var SEARCH_TOOLS_HEIGHT_KEY = "ruledesk-web.search-tools-height";
 * otherwise the site's row shows for a moment under the panel on every load
 * and the page shifts when it goes away.
 */
-var SEARCH_TOOLS_AI_ROW_BODY_CLASS = exports("cm","rdw-search-tools-ai-posts");
+var SEARCH_TOOLS_AI_ROW_BODY_CLASS = exports("co","rdw-search-tools-ai-posts");
 /** On the panel root once the panel is rendered: the reserve is dropped. */
-var SEARCH_TOOLS_MOUNTED_CLASS = exports("aS","rdw-search-tools--mounted");
+var SEARCH_TOOLS_MOUNTED_CLASS = exports("aY","rdw-search-tools--mounted");
 /** The height the panel had the last time it was shown, or the default. */
 function readSearchToolsReserveHeight() {
 	let raw = null;
@@ -11013,12 +11030,12 @@ startEarlyLayout();
 whenDomReady(() => {
 	applyLayoutBeforePaint();
 	scheduleAfterFirstPaint(() => {
-		module.import('./app-CIDWcvjN-BVux0Y96.js').then(function(n){return n.aW}).then(({ startApp }) => startApp()).catch((error) => {
+		module.import('./app-9gUk_NLp-8Ib4-ygK.js').then(function(n){return n.aX}).then(({ startApp }) => startApp()).catch((error) => {
 			log.error("start failed", error);
 		});
 	});
 });})}}));
-System.register("./app-CIDWcvjN-BVux0Y96.js", ['./___monkey.entry.js'],(function(exports,module){'use strict';var resolveSwitchThumbOn,
+System.register("./app-9gUk_NLp-8Ib4-ygK.js", ['./___monkey.entry.js'],(function(exports,module){'use strict';var resolveSwitchThumbOn,
 RDW_THEME_ATTR,
 APPEARANCE_THEME_SITE,
 SITE_DEFAULT_SWITCH_ON,
@@ -11070,9 +11087,14 @@ union,
 reloadFavs,
 isFavoritesListWhole,
 addFavs,
+listPlaylists,
+playlistsContaining,
 extractPostIdFromFavoritesDeleteOnclick,
 isSiteUrl,
+removePostFromPlaylist,
+createPlaylist,
 FETCH_CREDENTIALS,
+addPostToCollection,
 getTweaksEnabled,
 literal,
 AI_STATE_ID,
@@ -11124,6 +11146,7 @@ isForeignFavoritesPage,
 markVideoThumbs,
 applyFeatureChrome,
 getSeenPostId,
+queryHasSortRandom,
 featureBodyClass,
 RDW_SKIN_CLASS,
 SEARCH_TOOLS_MOUNTED_CLASS,
@@ -11152,14 +11175,13 @@ removeFav,
 isFeatureMounted,
 readArtistsMirror,
 writeArtistsMirror,
-queryHasSortRandom,
 rememberArtistSnapshot,
 feedGroupQueries,
 buildUpdatesSearchUrl,
+withSortRandom,
 rememberSearchToolsHeight,
 extractPostIdFromThumbLink,
 getPlaylistChunkSize,
-listPlaylists,
 buildPlaylistQueries,
 ensureStyleElement,
 RDW_OWN_PAGE_STYLE_ID,
@@ -11167,11 +11189,11 @@ buildOwnPageCss,
 RDW_OWN_PAGE_CLASS,
 UI_TEXT,
 createDynamicCollection,
+reloadFromStorage,
 buildFeedUrl,
 rememberArtistLastPosts,
 UPDATES_BAR_ID,
 stripUpdatesIdFilter,
-reloadFromStorage,
 setSeenPostId,
 isPlaylist,
 isUnfilteredQuery,
@@ -11188,12 +11210,11 @@ addFav,
 save,
 dynamicCollectionMarkHash,
 deleteCollection,
-renameCollection,
 updateDynamicQuery,
-withSortRandom,
+isRenameTaken,
+renameCollection,
 SITE_BLACKLIST_COOKIE_NAME,
 UPDATES_ID_PREFIX,
-playlistsContaining,
 buildSearchUrl,
 parseTags,
 FAVORITES_SECTION_DELETE,
@@ -11215,16 +11236,13 @@ VOTE_PAGE,
 VOTE_SECTION,
 VOTE_PARAM_TYPE,
 VOTE_PATH,
-removePostFromPlaylist,
-createPlaylist,
-addPostToCollection,
 menuRouteForPage,
 getSiteSkinCss,
+lastFavoritesSyncAt,
 FAVORITES_BROWSING_BODY_CLASS,
 deriveThumbUrlFromMedia,
 SEARCH_TOOLS_AI_ROW_BODY_CLASS,
 followKindOf,
-lastFavoritesSyncAt,
 FAVORITES_VIEW_SCROLL,
 FAVORITES_VIEW_STATE_ID,
 FAVORITES_RESULTS_CLASS,
@@ -11298,182 +11316,183 @@ union=module.V;
 reloadFavs=module.W;
 isFavoritesListWhole=module.X;
 addFavs=module.Y;
-extractPostIdFromFavoritesDeleteOnclick=module.Z;
-isSiteUrl=module.$;
-FETCH_CREDENTIALS=module.a0;
-getTweaksEnabled=module.a1;
-literal=module.a2;
-AI_STATE_ID=module.a3;
-AI_SCOPE_FAVORITES=module.a4;
-SITE_AI_FILTER_COOKIE_NAME=module.a5;
-detectPageKind=module.a6;
-AI_STATE_HIDE=module.a7;
-readDynamicCollectionMark=module.a8;
-isFullUpdatesQuery=module.a9;
-isPartialUpdatesQuery=module.aa;
-findFeedGroupIndex=module.ab;
-normalizeArtistTag=module.ac;
-loadRecent=module.ad;
-COLLECTION_KIND_SEARCH=module.ae;
-serialize=module.af;
-getUpdatesGroupSize=module.ag;
-withoutSortRandom=module.ah;
-SITE_SELECTORS=module.ai;
-extractPostIdFromThumb=module.aj;
-SEARCH_PARAM_TAGS=module.ak;
-SITE_ORIGIN=module.al;
-nullable=module.am;
-yieldToMain=module.an;
-parseRdwHash=module.ao;
-isCollectionDetailPage=module.ap;
-mountGifMarks=module.aq;
-mountVideoMarks=module.ar;
-mountFavoriteVideoMarks=module.as;
-THUMB_CLASS=module.at;
-THUMB_ANCHOR_NAME=module.au;
-menuCleanupFeature=module.av;
-FAVORITE_IMAGE_ANCHOR_NAME=module.aw;
-gridDensityFeature=module.ax;
-DEFAULT_VIDEO_SIZE=module.ay;
-VIDEO_SIZE_FIT_HEIGHT=module.az;
-VIDEO_SIZE_FIT_WIDTH=module.aA;
-VIDEO_SIZE_ORIGINAL=module.aB;
-VIDEO_PLAYER_FEATURE_ID=module.aC;
-sidebarRightFeature=module.aD;
-motionFeature=module.aE;
-getAppearance=module.aF;
-applyAppearanceTheme=module.aG;
-getGridFavButtonsEnabled=module.aH;
-isFav=module.aI;
-FOLLOW_KIND_ARTIST=module.aJ;
-FOLLOW_KIND_CHARACTER=module.aK;
-FOLLOW_KIND_COPYRIGHT=module.aL;
-isForeignFavoritesPage=module.aM;
-markVideoThumbs=module.aN;
-applyFeatureChrome=module.aO;
-getSeenPostId=module.aP;
-featureBodyClass=module.aQ;
-RDW_SKIN_CLASS=module.aR;
-SEARCH_TOOLS_MOUNTED_CLASS=module.aS;
-readPostIdFromSearch=module.aT;
-setPostSeenMark=module.aU;
-parsePlaylistQuery=module.aV;
-POST_ACTIONS_ID=module.aW;
-STICKY_TOP=module.aX;
-scheduleAfterFirstPaint=module.aY;
-BASE_GRID_CSS=module.aZ;
-RDW_DOWNLOADS_PANEL_ID=module.a_;
-listArtistTags=module.a$;
-sameSearch=module.b0;
-showFeedCount=module.b1;
-readFeedCountCache=module.b2;
-writeFeedCountCache=module.b3;
-FEED_COUNT_CLASS=module.b4;
-VIDEO_THUMB_CLASS$1=module.b5;
-THUMB_LABEL_RULES=module.b6;
-FAVORITES_PAGE_CLASS=module.b7;
-onThumbsAdded=module.b8;
-DOCUMENT_STYLE_ID=module.b9;
-CSS_CLASS=module.ba;
-ensureThumbAnchor=module.bb;
-removeFav=module.bc;
-isFeatureMounted=module.bd;
-readArtistsMirror=module.be;
-writeArtistsMirror=module.bf;
-queryHasSortRandom=module.bg;
-rememberArtistSnapshot=module.bh;
-feedGroupQueries=module.bi;
-buildUpdatesSearchUrl=module.bj;
-rememberSearchToolsHeight=module.bk;
-extractPostIdFromThumbLink=module.bl;
-getPlaylistChunkSize=module.bm;
-listPlaylists=module.bn;
-buildPlaylistQueries=module.bo;
-ensureStyleElement=module.bp;
-RDW_OWN_PAGE_STYLE_ID=module.bq;
-buildOwnPageCss=module.br;
-RDW_OWN_PAGE_CLASS=module.bs;
-UI_TEXT=module.bt;
-createDynamicCollection=module.bu;
-buildFeedUrl=module.bv;
-rememberArtistLastPosts=module.bw;
-UPDATES_BAR_ID=module.bx;
-stripUpdatesIdFilter=module.by;
-reloadFromStorage=module.bz;
-setSeenPostId=module.bA;
-isPlaylist=module.bB;
-isUnfilteredQuery=module.bC;
-queriesMatchIgnoringSortRandom=module.bD;
-setDynamicCover=module.bE;
-setDynamicPostCount=module.bF;
-setDynamicNewest=module.bG;
-notifyThumbsAdded=module.bH;
-parseVideoPlayerState=module.bI;
-RDW_PAGE_ROOT_ID=module.bJ;
-rdwPageHash=module.bK;
-APPEARANCE_BACKGROUND_KEY=module.bL;
-addFav=module.bM;
-save=module.bN;
-dynamicCollectionMarkHash=module.bO;
-deleteCollection=module.bP;
-renameCollection=module.bQ;
-updateDynamicQuery=module.bR;
-withSortRandom=module.bS;
-SITE_BLACKLIST_COOKIE_NAME=module.bT;
-UPDATES_ID_PREFIX=module.bU;
-playlistsContaining=module.bV;
-buildSearchUrl=module.bW;
-parseTags=module.bX;
-FAVORITES_SECTION_DELETE=module.bY;
-FAVORITES_PARAM_RETURN_PID=module.bZ;
-featureChoiceBodyClass=module.b_;
-resolveVideoSize=module.b$;
-THUMB_IMAGE_SELECTOR=module.c0;
-applyTokenProperties=module.c1;
-resolveAppearancePalette=module.c2;
-MOTION_PAGE_CSS=module.c3;
-ADDFAV_PATH=module.c4;
-extractPostIdFromCommentThumb=module.c5;
-buildVideoUrlFromThumbUrl=module.c6;
-PANEL_UI_CLASS=module.c7;
-TOKEN_VAR=module.c8;
-SITE_LIGHT_C_BG=module.c9;
-VOTE_PARAM_PAGE=module.ca;
-VOTE_PAGE=module.cb;
-VOTE_SECTION=module.cc;
-VOTE_PARAM_TYPE=module.cd;
-VOTE_PATH=module.ce;
-removePostFromPlaylist=module.cf;
-createPlaylist=module.cg;
-addPostToCollection=module.ch;
-menuRouteForPage=module.ci;
-getSiteSkinCss=module.cj;
-FAVORITES_BROWSING_BODY_CLASS=module.ck;
-deriveThumbUrlFromMedia=module.cl;
-SEARCH_TOOLS_AI_ROW_BODY_CLASS=module.cm;
-followKindOf=module.cn;
-lastFavoritesSyncAt=module.co;
-FAVORITES_VIEW_SCROLL=module.cp;
-FAVORITES_VIEW_STATE_ID=module.cq;
-FAVORITES_RESULTS_CLASS=module.cr;
-getCollectionOrder=module.cs;
-collectionDetailHash=module.ct;
-SEARCH_SECTION=module.cu;
-TAG_TYPE_INCLUDE=module.cv;
-COLLECTION_KIND_POSTS=module.cw;
-titleSaysVideo=module.cx;
-addPostsToCollection=module.cy;
-RDW_COLLECTION_QUEUE_HASH_PREFIX=module.cz;
-clearChoiceBodyClasses=module.cA;
-ensureFeatureCss=module.cB;
-mountFeatureOnce=module.cC;
-getFeatureChoiceValue=module.cD;
-SEARCH_PAGE=module.cE;
-SEARCH_SECTION_VIEW=module.cF;
-APPEARANCE_BACKGROUND_TOO_LARGE=module.cG;
-activePage=module.cH;
-APPEARANCE_BACKGROUND_MAX_BYTES=module.cI;
-setActivePage=module.cJ;
+listPlaylists=module.Z;
+playlistsContaining=module.$;
+extractPostIdFromFavoritesDeleteOnclick=module.a0;
+isSiteUrl=module.a1;
+removePostFromPlaylist=module.a2;
+createPlaylist=module.a3;
+FETCH_CREDENTIALS=module.a4;
+addPostToCollection=module.a5;
+getTweaksEnabled=module.a6;
+literal=module.a7;
+AI_STATE_ID=module.a8;
+AI_SCOPE_FAVORITES=module.a9;
+SITE_AI_FILTER_COOKIE_NAME=module.aa;
+detectPageKind=module.ab;
+AI_STATE_HIDE=module.ac;
+readDynamicCollectionMark=module.ad;
+isFullUpdatesQuery=module.ae;
+isPartialUpdatesQuery=module.af;
+findFeedGroupIndex=module.ag;
+normalizeArtistTag=module.ah;
+loadRecent=module.ai;
+COLLECTION_KIND_SEARCH=module.aj;
+serialize=module.ak;
+getUpdatesGroupSize=module.al;
+withoutSortRandom=module.am;
+SITE_SELECTORS=module.an;
+extractPostIdFromThumb=module.ao;
+SEARCH_PARAM_TAGS=module.ap;
+SITE_ORIGIN=module.aq;
+nullable=module.ar;
+yieldToMain=module.as;
+parseRdwHash=module.at;
+isCollectionDetailPage=module.au;
+mountGifMarks=module.av;
+mountVideoMarks=module.aw;
+mountFavoriteVideoMarks=module.ax;
+THUMB_CLASS=module.ay;
+THUMB_ANCHOR_NAME=module.az;
+menuCleanupFeature=module.aA;
+FAVORITE_IMAGE_ANCHOR_NAME=module.aB;
+gridDensityFeature=module.aC;
+DEFAULT_VIDEO_SIZE=module.aD;
+VIDEO_SIZE_FIT_HEIGHT=module.aE;
+VIDEO_SIZE_FIT_WIDTH=module.aF;
+VIDEO_SIZE_ORIGINAL=module.aG;
+VIDEO_PLAYER_FEATURE_ID=module.aH;
+sidebarRightFeature=module.aI;
+motionFeature=module.aJ;
+getAppearance=module.aK;
+applyAppearanceTheme=module.aL;
+getGridFavButtonsEnabled=module.aM;
+isFav=module.aN;
+FOLLOW_KIND_ARTIST=module.aO;
+FOLLOW_KIND_CHARACTER=module.aP;
+FOLLOW_KIND_COPYRIGHT=module.aQ;
+isForeignFavoritesPage=module.aR;
+markVideoThumbs=module.aS;
+applyFeatureChrome=module.aT;
+getSeenPostId=module.aU;
+queryHasSortRandom=module.aV;
+featureBodyClass=module.aW;
+RDW_SKIN_CLASS=module.aX;
+SEARCH_TOOLS_MOUNTED_CLASS=module.aY;
+readPostIdFromSearch=module.aZ;
+setPostSeenMark=module.a_;
+parsePlaylistQuery=module.a$;
+POST_ACTIONS_ID=module.b0;
+STICKY_TOP=module.b1;
+scheduleAfterFirstPaint=module.b2;
+BASE_GRID_CSS=module.b3;
+RDW_DOWNLOADS_PANEL_ID=module.b4;
+listArtistTags=module.b5;
+sameSearch=module.b6;
+showFeedCount=module.b7;
+readFeedCountCache=module.b8;
+writeFeedCountCache=module.b9;
+FEED_COUNT_CLASS=module.ba;
+VIDEO_THUMB_CLASS$1=module.bb;
+THUMB_LABEL_RULES=module.bc;
+FAVORITES_PAGE_CLASS=module.bd;
+onThumbsAdded=module.be;
+DOCUMENT_STYLE_ID=module.bf;
+CSS_CLASS=module.bg;
+ensureThumbAnchor=module.bh;
+removeFav=module.bi;
+isFeatureMounted=module.bj;
+readArtistsMirror=module.bk;
+writeArtistsMirror=module.bl;
+rememberArtistSnapshot=module.bm;
+feedGroupQueries=module.bn;
+buildUpdatesSearchUrl=module.bo;
+withSortRandom=module.bp;
+rememberSearchToolsHeight=module.bq;
+extractPostIdFromThumbLink=module.br;
+getPlaylistChunkSize=module.bs;
+buildPlaylistQueries=module.bt;
+ensureStyleElement=module.bu;
+RDW_OWN_PAGE_STYLE_ID=module.bv;
+buildOwnPageCss=module.bw;
+RDW_OWN_PAGE_CLASS=module.bx;
+UI_TEXT=module.by;
+createDynamicCollection=module.bz;
+reloadFromStorage=module.bA;
+buildFeedUrl=module.bB;
+rememberArtistLastPosts=module.bC;
+UPDATES_BAR_ID=module.bD;
+stripUpdatesIdFilter=module.bE;
+setSeenPostId=module.bF;
+isPlaylist=module.bG;
+isUnfilteredQuery=module.bH;
+queriesMatchIgnoringSortRandom=module.bI;
+setDynamicCover=module.bJ;
+setDynamicPostCount=module.bK;
+setDynamicNewest=module.bL;
+notifyThumbsAdded=module.bM;
+parseVideoPlayerState=module.bN;
+RDW_PAGE_ROOT_ID=module.bO;
+rdwPageHash=module.bP;
+APPEARANCE_BACKGROUND_KEY=module.bQ;
+addFav=module.bR;
+save=module.bS;
+dynamicCollectionMarkHash=module.bT;
+deleteCollection=module.bU;
+updateDynamicQuery=module.bV;
+isRenameTaken=module.bW;
+renameCollection=module.bX;
+SITE_BLACKLIST_COOKIE_NAME=module.bY;
+UPDATES_ID_PREFIX=module.bZ;
+buildSearchUrl=module.b_;
+parseTags=module.b$;
+FAVORITES_SECTION_DELETE=module.c0;
+FAVORITES_PARAM_RETURN_PID=module.c1;
+featureChoiceBodyClass=module.c2;
+resolveVideoSize=module.c3;
+THUMB_IMAGE_SELECTOR=module.c4;
+applyTokenProperties=module.c5;
+resolveAppearancePalette=module.c6;
+MOTION_PAGE_CSS=module.c7;
+ADDFAV_PATH=module.c8;
+extractPostIdFromCommentThumb=module.c9;
+buildVideoUrlFromThumbUrl=module.ca;
+PANEL_UI_CLASS=module.cb;
+TOKEN_VAR=module.cc;
+SITE_LIGHT_C_BG=module.cd;
+VOTE_PARAM_PAGE=module.ce;
+VOTE_PAGE=module.cf;
+VOTE_SECTION=module.cg;
+VOTE_PARAM_TYPE=module.ch;
+VOTE_PATH=module.ci;
+menuRouteForPage=module.cj;
+getSiteSkinCss=module.ck;
+lastFavoritesSyncAt=module.cl;
+FAVORITES_BROWSING_BODY_CLASS=module.cm;
+deriveThumbUrlFromMedia=module.cn;
+SEARCH_TOOLS_AI_ROW_BODY_CLASS=module.co;
+followKindOf=module.cp;
+FAVORITES_VIEW_SCROLL=module.cq;
+FAVORITES_VIEW_STATE_ID=module.cr;
+FAVORITES_RESULTS_CLASS=module.cs;
+getCollectionOrder=module.ct;
+collectionDetailHash=module.cu;
+SEARCH_SECTION=module.cv;
+TAG_TYPE_INCLUDE=module.cw;
+COLLECTION_KIND_POSTS=module.cx;
+titleSaysVideo=module.cy;
+addPostsToCollection=module.cz;
+RDW_COLLECTION_QUEUE_HASH_PREFIX=module.cA;
+clearChoiceBodyClasses=module.cB;
+ensureFeatureCss=module.cC;
+mountFeatureOnce=module.cD;
+getFeatureChoiceValue=module.cE;
+SEARCH_PAGE=module.cF;
+SEARCH_SECTION_VIEW=module.cG;
+APPEARANCE_BACKGROUND_TOO_LARGE=module.cH;
+activePage=module.cI;
+APPEARANCE_BACKGROUND_MAX_BYTES=module.cJ;
+setActivePage=module.cK;
 }],execute:(function(){exports({
 $:setApiCredentials,
 B:Button,
@@ -11486,14 +11505,14 @@ I:IconButton,
 J:createAutocompleteQuerier,
 L:useTagKindLookup,
 M:useCallback,
-N:NumberField,
-O:readSiteBlacklist,
+N:readSiteBlacklist,
+O:AutocompleteField,
 P:ProgressBar,
 Q:QueryField,
-R:AutocompleteField,
+R:Chip,
 T:TextField,
-U:Chip,
-V:chipKindOfTag,
+U:chipKindOfTag,
+V:NumberField,
 W:clearBackground,
 X:saveBackground,
 Y:runFavoritesSync,
@@ -11524,7 +11543,7 @@ aR:downloadsAvailable,
 aS:Toast,
 aT:isDownloadBusy,
 aU:startDownload,
-aV:navigateToRdwRoute,
+aW:navigateToRdwRoute,
 aa:currentBackupStatus,
 ab:readLastBackup,
 ac:markBackupDue,
@@ -13100,12 +13119,13 @@ function AutocompleteField(props) {
 	const rootRef = useRef(null);
 	const [open, setOpen] = useState(false);
 	const [activeIndex, setActiveIndex] = useState(NO_ACTIVE_INDEX);
+	const leftRef = useRef(false);
 	const suggestions = props.suggestions;
 	const hasSuggestions = suggestions.length > 0;
 	const listOpen = open && hasSuggestions && props.disabled !== true;
 	useEffect(() => {
 		setActiveIndex(NO_ACTIVE_INDEX);
-		if (hasSuggestions) setOpen(true);
+		if (hasSuggestions && !leftRef.current) setOpen(true);
 		else setOpen(false);
 	}, [suggestions, hasSuggestions]);
 	useEffect(() => {
@@ -13134,6 +13154,16 @@ function AutocompleteField(props) {
 	return /* @__PURE__ */ createVNode(Fragment, { children: [/* @__PURE__ */ createVNode(KitStyle, { css: AUTOCOMPLETE_FIELD_CSS }), /* @__PURE__ */ createVNode("div", {
 		className,
 		ref: rootRef,
+		onFocusIn: () => {
+			leftRef.current = false;
+		},
+		onFocusOut: (event) => {
+			const next = event.relatedTarget;
+			if (next instanceof Node && event.currentTarget.contains(next)) return;
+			leftRef.current = true;
+			setOpen(false);
+			setActiveIndex(NO_ACTIVE_INDEX);
+		},
 		children: [
 			props.label !== void 0 ? /* @__PURE__ */ createVNode("label", {
 				className: "rdw-ac__label",
@@ -14095,10 +14125,16 @@ function listFocusable(root) {
 	const result = [];
 	for (const node of nodes) {
 		if (!(node instanceof HTMLElement)) continue;
-		if (node.closest("[hidden]") !== null) continue;
+		if (node.tabIndex < 0 || node.closest("[hidden]") !== null) continue;
 		result.push(node);
 	}
 	return result;
+}
+/** The element with the focus: `document` names only the host of a shadow root. */
+function deepActiveElement() {
+	let active = document.activeElement;
+	for (let inner = active?.shadowRoot?.activeElement; inner; inner = inner.shadowRoot?.activeElement) active = inner;
+	return active;
 }
 function pathIncludesNode$1(path, node) {
 	if (node === null) return false;
@@ -14192,6 +14228,10 @@ function Dialog(props) {
 	const titleId = useId();
 	const hasTitle = props.title !== void 0 && props.title.length > 0;
 	const inPlace = useContext(OverlayInPlace);
+	const onCloseRef = useRef(props.onClose);
+	onCloseRef.current = props.onClose;
+	const initialFocusRef = useRef(props.initialFocusRef);
+	initialFocusRef.current = props.initialFocusRef;
 	useEffect(() => {
 		if (!props.open) {
 			if (wasOpenRef.current) {
@@ -14203,13 +14243,13 @@ function Dialog(props) {
 			return;
 		}
 		if (!wasOpenRef.current) {
-			const active = document.activeElement;
+			const active = deepActiveElement();
 			restoreFocusRef.current = active instanceof HTMLElement ? active : null;
 			wasOpenRef.current = true;
 		}
 		const panel = panelRef.current;
 		if (panel !== null) {
-			const initial = props.initialFocusRef?.current ?? null;
+			const initial = initialFocusRef.current?.current ?? null;
 			if (initial !== null && typeof initial.focus === "function") initial.focus();
 			else {
 				const first = listFocusable(panel)[0];
@@ -14222,7 +14262,7 @@ function Dialog(props) {
 				if (isOpenCombobox(event)) return;
 				event.preventDefault();
 				event.stopPropagation();
-				props.onClose();
+				onCloseRef.current();
 				return;
 			}
 			if (event.key !== KEY_TAB$1) return;
@@ -14237,15 +14277,16 @@ function Dialog(props) {
 			const first = focusable[0];
 			const last = focusable[focusable.length - 1];
 			if (first === void 0 || last === void 0) return;
-			const active = document.activeElement;
+			const active = deepActiveElement();
+			const outside = !currentPanel.contains(active);
 			if (event.shiftKey) {
-				if (active === first || !currentPanel.contains(active)) {
+				if (active === first || active === currentPanel || outside) {
 					event.preventDefault();
 					last.focus();
 				}
 				return;
 			}
-			if (active === last) {
+			if (active === last || outside) {
 				event.preventDefault();
 				first.focus();
 			}
@@ -14254,7 +14295,7 @@ function Dialog(props) {
 			const currentPanel = panelRef.current;
 			if (currentPanel === null) return;
 			if (pathIncludesNode$1(event.composedPath(), currentPanel)) return;
-			props.onClose();
+			onCloseRef.current();
 		};
 		document.addEventListener(EVENT_KEYDOWN$2$1, onKeyDown, true);
 		document.addEventListener(EVENT_MOUSEDOWN$1, onPointerDown, true);
@@ -14262,11 +14303,7 @@ function Dialog(props) {
 			document.removeEventListener(EVENT_KEYDOWN$2$1, onKeyDown, true);
 			document.removeEventListener(EVENT_MOUSEDOWN$1, onPointerDown, true);
 		};
-	}, [
-		props.open,
-		props.onClose,
-		props.initialFocusRef
-	]);
+	}, [props.open]);
 	if (!props.open) return null;
 	const className = ["rdw-dialog", props.className].filter((part) => part !== void 0 && part.length > 0).join(" ");
 	const body = /* @__PURE__ */ createVNode(Fragment, { children: [/* @__PURE__ */ createVNode(KitStyle, { css: DIALOG_CSS }), /* @__PURE__ */ createVNode("div", {
@@ -15228,7 +15265,7 @@ var SELECTION_CANCEL = "Cancel";
 var SELECTED_SUFFIX = " selected";
 /** In the hint of the button of select all: the key that does the same (Kaze, 18.11.2026). */
 var SELECT_ALL_KEY_HINT = " (Ctrl+A)";
-var EVENT_KEYDOWN$3 = "keydown";
+var EVENT_KEYDOWN$4 = "keydown";
 var SELECT_ALL_KEY_CODE = "KeyA";
 /** Where Ctrl+A selects the text of a field or belongs to what is open. */
 var OWN_SELECT_ALL_SELECTOR = "input, textarea, select, [contenteditable], [role=\"dialog\"]";
@@ -15324,9 +15361,9 @@ function SelectionBar(props) {
 			event.preventDefault();
 			latestSelectAll.current();
 		};
-		document.addEventListener(EVENT_KEYDOWN$3, onKeyDown);
+		document.addEventListener(EVENT_KEYDOWN$4, onKeyDown);
 		return () => {
-			document.removeEventListener(EVENT_KEYDOWN$3, onKeyDown);
+			document.removeEventListener(EVENT_KEYDOWN$4, onKeyDown);
 		};
 	}, []);
 	const count = /* @__PURE__ */ createVNode("span", {
@@ -16665,7 +16702,7 @@ var DEFAULT_SCOPE = "all";
 var WORK_LOCK = "ruledesk-web.downloads";
 /** A page just left gives its lock up a moment after the next one starts. */
 var LOCK_RETRY_MS = 1e3;
-var EVENT_VISIBILITY = "visibilitychange";
+var EVENT_VISIBILITY$1 = "visibilitychange";
 var IDLE = {
 	phase: "idle",
 	label: "",
@@ -17071,7 +17108,7 @@ function onVisibility() {
 function restoreDownloads() {
 	if (!watching) {
 		watching = true;
-		document.addEventListener(EVENT_VISIBILITY, onVisibility);
+		document.addEventListener(EVENT_VISIBILITY$1, onVisibility);
 	}
 	if (state.phase !== "idle") return;
 	const stored = takeStored();
@@ -17082,6 +17119,250 @@ function restoreDownloads() {
 	}
 	emit(progress("paused", stored.reason));
 	refreshWaiting();
+}
+var COLLECTION_PICKER_CLASS = "rdw-collection-picker";
+var COLLECTION_PICKER_ITEM_CLASS = "rdw-collection-picker-item";
+var COLLECTION_PICKER_COUNT_CLASS = "rdw-collection-picker-count";
+var COLLECTION_PICKER_NEW_CLASS = "rdw-collection-picker-new";
+var CLASS_LIST = "rdw-collection-picker-list";
+var CLASS_CHECK = "rdw-collection-picker-check";
+var CLASS_NAME$1 = "rdw-collection-picker-name";
+var CLASS_EMPTY = "rdw-collection-picker-empty";
+var CLASS_NEW_FIELD = "rdw-collection-picker-new-field";
+var CLASS_ERROR$1 = "rdw-collection-picker-error";
+var COLLECTION_PICKER_TEXT = exports("aV",{
+	create: "Create",
+	newName: "New collection name",
+	filter: "Filter collections…",
+	empty: "No collections yet",
+	noMatch: "No matching collections",
+	togglePrefix: "Toggle collection",
+	nameTaken: "A collection with this name already exists.",
+	gone: "This collection was deleted in another tab.",
+	list: "Custom collections"
+});
+var MEMBER_ROLE = "menuitemcheckbox";
+var CHECK_ICON_PX = 12;
+var CHECK_BOX_PX = 15;
+var ROW_GAP_PX = 8;
+var STACK_GAP_PX = 6;
+var COLLECTION_PICKER_CSS = `
+.${COLLECTION_PICKER_CLASS} {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: ${String(STACK_GAP_PX)}px;
+  min-width: 0;
+  color: var(--rdw-text);
+  font: 12px/1.35 var(--rdw-font);
+}
+.${CLASS_LIST} {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  max-height: ${String(232)}px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+button.${COLLECTION_PICKER_ITEM_CLASS} {
+  display: flex;
+  align-items: center;
+  gap: ${String(ROW_GAP_PX)}px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: ${String(28)}px;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--rdw-radius-s);
+  background: transparent;
+  color: var(--rdw-text);
+  font: inherit;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+button.${COLLECTION_PICKER_ITEM_CLASS}:hover,
+button.${COLLECTION_PICKER_ITEM_CLASS}:focus-visible {
+  background: var(--rdw-surface-2);
+}
+button.${COLLECTION_PICKER_ITEM_CLASS}:focus-visible {
+  outline: 2px solid var(--rdw-accent);
+  outline-offset: -2px;
+}
+.${CLASS_CHECK} {
+  flex: 0 0 ${String(CHECK_BOX_PX)}px;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: ${String(CHECK_BOX_PX)}px;
+  height: ${String(CHECK_BOX_PX)}px;
+  border: 1px solid var(--rdw-border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--rdw-surface);
+}
+.${COLLECTION_PICKER_ITEM_CLASS}[aria-checked="true"] .${CLASS_CHECK} {
+  background: var(--rdw-accent);
+  border-color: var(--rdw-accent);
+}
+.${CLASS_NAME$1} {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.${COLLECTION_PICKER_COUNT_CLASS} {
+  flex: 0 0 auto;
+  color: var(--rdw-muted);
+  font-variant-numeric: tabular-nums;
+}
+.${CLASS_EMPTY} {
+  margin: 0;
+  padding: 4px 6px;
+  color: var(--rdw-muted);
+}
+form.${COLLECTION_PICKER_NEW_CLASS} {
+  display: flex;
+  align-items: center;
+  gap: ${String(STACK_GAP_PX)}px;
+  margin: 0;
+  padding-top: ${String(STACK_GAP_PX)}px;
+  border-top: 1px solid var(--rdw-border);
+}
+.${CLASS_ERROR$1} {
+  margin: 0;
+  color: var(--rdw-danger);
+}
+.${COLLECTION_PICKER_NEW_CLASS} .${CLASS_NEW_FIELD} {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+`.trim();
+function foldName$1(name) {
+	return name.trim().toLowerCase();
+}
+function matchesFilter(collection, filter) {
+	const needle = foldName$1(filter);
+	return needle.length === 0 || collection.name.toLowerCase().includes(needle);
+}
+/** Null when the collection is not there any more. */
+function addPost(collectionId, postId, readThumbUrl) {
+	return addPostToCollection(collectionId, postId, readThumbUrl() ?? void 0);
+}
+/**
+* Custom collections of one post: a checkbox row per collection with its post
+* count, and a "name + Create" row. Used by the post panel and the grid "+" menu.
+* A new name that any collection already has (custom or dynamic, ignoring
+* case) is refused, as on the Collections page.
+*/
+function CollectionPicker(props) {
+	const [filter, setFilter] = useState("");
+	const [newName, setNewName] = useState("");
+	const [error, setError] = useState("");
+	const [, setRevision] = useState(0);
+	const collections = listPlaylists();
+	const memberIds = new Set(playlistsContaining(props.postId).map((item) => item.id));
+	const filterShown = collections.length > 8;
+	const visible = filterShown ? collections.filter((item) => matchesFilter(item, filter)) : collections;
+	const changed = () => {
+		setRevision((value) => value + 1);
+		props.onChange?.();
+	};
+	const toggle = (collectionId) => {
+		const result = memberIds.has(collectionId) ? removePostFromPlaylist(collectionId, props.postId) : addPost(collectionId, props.postId, props.readThumbUrl);
+		setError(result === null ? COLLECTION_PICKER_TEXT.gone : "");
+		changed();
+	};
+	const createFromName = () => {
+		const name = newName.trim();
+		if (name.length === 0) return;
+		if (load$1().collections.some((item) => foldName$1(item.name) === foldName$1(name))) {
+			setError(COLLECTION_PICKER_TEXT.nameTaken);
+			return;
+		}
+		addPost(createPlaylist(name).id, props.postId, props.readThumbUrl);
+		setNewName("");
+		changed();
+	};
+	const emptyText = collections.length === 0 ? COLLECTION_PICKER_TEXT.empty : COLLECTION_PICKER_TEXT.noMatch;
+	return /* @__PURE__ */ createVNode("div", {
+		className: COLLECTION_PICKER_CLASS,
+		children: [
+			/* @__PURE__ */ createVNode("style", { children: COLLECTION_PICKER_CSS }),
+			filterShown ? /* @__PURE__ */ createVNode(TextField, {
+				value: filter,
+				onChange: setFilter,
+				placeholder: COLLECTION_PICKER_TEXT.filter,
+				"aria-label": COLLECTION_PICKER_TEXT.filter
+			}) : null,
+			visible.length === 0 ? /* @__PURE__ */ createVNode("p", {
+				className: CLASS_EMPTY,
+				children: emptyText
+			}) : /* @__PURE__ */ createVNode("div", {
+				className: CLASS_LIST,
+				role: "group",
+				"aria-label": COLLECTION_PICKER_TEXT.list,
+				children: visible.map((collection) => /* @__PURE__ */ createVNode("button", {
+					type: "button",
+					className: COLLECTION_PICKER_ITEM_CLASS,
+					role: MEMBER_ROLE,
+					"aria-checked": memberIds.has(collection.id),
+					"aria-label": `${COLLECTION_PICKER_TEXT.togglePrefix} ${collection.name}`,
+					onClick: (event) => {
+						event.preventDefault();
+						event.stopPropagation();
+						toggle(collection.id);
+					},
+					children: [
+						/* @__PURE__ */ createVNode("span", {
+							className: CLASS_CHECK,
+							"aria-hidden": "true",
+							children: memberIds.has(collection.id) ? /* @__PURE__ */ createVNode(IconCheck, { size: CHECK_ICON_PX }) : null
+						}),
+						/* @__PURE__ */ createVNode("span", {
+							className: CLASS_NAME$1,
+							children: collection.name
+						}),
+						/* @__PURE__ */ createVNode("span", {
+							className: COLLECTION_PICKER_COUNT_CLASS,
+							children: String(collection.postIds?.length ?? 0)
+						})
+					]
+				}, collection.id))
+			}),
+			/* @__PURE__ */ createVNode("form", {
+				className: COLLECTION_PICKER_NEW_CLASS,
+				onSubmit: (event) => {
+					event.preventDefault();
+					event.stopPropagation();
+					createFromName();
+				},
+				children: [/* @__PURE__ */ createVNode(TextField, {
+					className: CLASS_NEW_FIELD,
+					value: newName,
+					onChange: (value) => {
+						setNewName(value);
+						setError("");
+					},
+					placeholder: COLLECTION_PICKER_TEXT.newName,
+					"aria-label": COLLECTION_PICKER_TEXT.newName
+				}), /* @__PURE__ */ createVNode(Button, {
+					type: "submit",
+					variant: "primary",
+					size: "s",
+					disabled: newName.trim().length === 0,
+					children: COLLECTION_PICKER_TEXT.create
+				})]
+			}),
+			error.length > 0 ? /* @__PURE__ */ createVNode("p", {
+				className: CLASS_ERROR$1,
+				role: "alert",
+				children: error
+			}) : null
+		]
+	});
 }
 /**
 * Reads the index entries of one favorites page of the site.
@@ -17596,6 +17877,31 @@ async function walkFavorites(options) {
 	}
 }
 /**
+* The site's own keys on a post page: `document.onkeydown` takes Left and
+* Right for the previous and the next post (docs/site.md). It leaves the
+* fields and the buttons of the page alone, but a key pressed inside a shadow
+* root reaches it as pressed on the host, a `div`: an arrow in a text field of
+* the settings opened over a post left that post.
+*
+* While something of the script covers the post, the two keys are stopped at
+* `<html>`, on the way up: after everything of the script's own that is under
+* the caret has had them, one step before `document`. The default action (the
+* caret, a slider) is not touched.
+*/
+var EVENT_KEYDOWN$3 = "keydown";
+var SITE_POST_KEYS = /* @__PURE__ */ new Set(["ArrowLeft", "ArrowRight"]);
+var holders = /* @__PURE__ */ new Set();
+function stopAtRoot(event) {
+	if (SITE_POST_KEYS.has(event.key)) event.stopPropagation();
+}
+/** Keeps the arrows from the site while any holder, named by the caller, has them. */
+function holdPostArrowKeys(holder, held) {
+	if (held) holders.add(holder);
+	else holders.delete(holder);
+	if (holders.size > 0) document.documentElement.addEventListener(EVENT_KEYDOWN$3, stopAtRoot);
+	else document.documentElement.removeEventListener(EVENT_KEYDOWN$3, stopAtRoot);
+}
+/**
 * Two small records kept with the settings:
 *
 * - a point a day of how much the script holds (favorites, followed tags,
@@ -17870,6 +18176,31 @@ function clearOwnPageCurrentHighlight() {
 	siteCurrentCaptured = false;
 	const navbar = findNavbar();
 	if (navbar !== null) markFavoritesCurrent(navbar);
+}var META_SEPARATOR$1 = ":";
+/**
+* The names of the site's metatags. Only these make a token a filter: a colon
+* alone does not, tags such as `re:zero` have it too.
+*/
+var META_NAMES = /* @__PURE__ */ new Set([
+	"sort",
+	"user",
+	"md5",
+	"rating",
+	"parent",
+	"width",
+	"height",
+	"score",
+	"aspectratio",
+	"aspectratiof",
+	"sourcedomains",
+	"source",
+	"id"
+]);
+/** `sort:random`, `score:>=10`, `-rating:safe`: a filter of the search, not a tag. */
+function isMetatag(token) {
+	const bare = token.startsWith("-") ? token.slice(1) : token;
+	const at = bare.indexOf(META_SEPARATOR$1);
+	return at > 0 && META_NAMES.has(bare.slice(0, at).toLowerCase());
 }/**
 * The settings page is opened at one of its sections. A section has an
 * address of its own, "#rdw/settings/video" (the designer, 19.11.2026), and
@@ -18281,12 +18612,12 @@ function setAiHiddenIn(scope, hide) {
 function aiModeIn(scope) {
 	return aiHiddenIn(scope) ? AI_MODE_HIDE : AI_MODE_SHOW;
 }
-var SORT_PREFIX$1 = "sort:";
+var SORT_PREFIX = "sort:";
 var SCORE_PREFIX = "score:";
 var MEDIA_TOKENS = /* @__PURE__ */ new Set(["video", "-video"]);
 /** The query without what the controls of the sidebar add to it: order, least score, type. */
 function withoutToolTokens(tagsParam) {
-	return tagsParam.trim().toLowerCase().split(/\s+/).filter((token) => token.length > 0 && !token.startsWith(SORT_PREFIX$1) && !token.startsWith(SCORE_PREFIX) && !MEDIA_TOKENS.has(token));
+	return tagsParam.trim().toLowerCase().split(/\s+/).filter((token) => token.length > 0 && !token.startsWith(SORT_PREFIX) && !token.startsWith(SCORE_PREFIX) && !MEDIA_TOKENS.has(token));
 }
 function sameTokens(left, right) {
 	if (left.length !== right.length) return false;
@@ -18466,6 +18797,28 @@ function AiPostsToggle(props) {
 		everywhere ? /* @__PURE__ */ createVNode(AiEverywhereNote, { inline: true }) : null
 	] });
 }
+var NUMERIC_ENTITY = /&#(\d+);/g;
+/** The last code a character can have; a larger number is no character. */
+var MAX_CODE_POINT = 1114111;
+var NAMED_ENTITIES = {
+	"&amp;": "&",
+	"&quot;": "\"",
+	"&lt;": "<",
+	"&gt;": ">"
+};
+var NAMED_ENTITY = /&(?:amp|quot|lt|gt);/g;
+/**
+* The site writes an apostrophe of a tag into the address of its link as the
+* text "&#039;", escaped once more than a link needs: read back from the
+* address, the tag was "baldur&#039;s_gate" (Kaze, 19.11.2026). The codes are
+* turned into the characters they stand for.
+*/
+function decodeTagEntities(tag) {
+	return tag.replace(NUMERIC_ENTITY, (match, digits) => {
+		const code = Number(digits);
+		return code > MAX_CODE_POINT ? match : String.fromCodePoint(code);
+	}).replace(NAMED_ENTITY, (match) => NAMED_ENTITIES[match] ?? match);
+}
 /**
 * Readers for a results page (`page=post&s=list`): the live document or one
 * parsed from a fetched page. They only read; nothing here makes a request.
@@ -18473,7 +18826,6 @@ function AiPostsToggle(props) {
 var QUERY_MARK$1 = "?";
 var PID_PATTERN = /^\d+$/;
 var EXCLUDE_MARK$1 = "-";
-var FILTER_MARK$1$1 = ":";
 var OR_MARKS = [
 	"(",
 	")",
@@ -18528,13 +18880,16 @@ function readPidFromLink(link) {
 	if (raw === null || !PID_PATTERN.test(raw)) return null;
 	return Number(raw);
 }
-/** The tag of a search that is exactly one plain tag, else null. */
+/**
+* The tag of a search that is exactly one plain tag, else null. A page opened
+* from the site's tag list has the tag in its address with entities in it.
+*/
 function readSingleTag(tagsParam) {
 	const tokens = withoutSortRandom(tagsParam).split(" ");
 	const tag = tokens[0];
 	if (tokens.length !== 1 || tag === void 0 || tag.length === 0) return null;
-	if (tag.startsWith(EXCLUDE_MARK$1) || tag.includes(FILTER_MARK$1$1) || OR_MARKS.includes(tag)) return null;
-	return tag.toLowerCase();
+	if (tag.startsWith(EXCLUDE_MARK$1) || isMetatag(tag) || OR_MARKS.includes(tag)) return null;
+	return decodeTagEntities(tag).toLowerCase();
 }
 function rowLinksToTag(row, tag) {
 	for (const link of row.querySelectorAll("a[href]")) {
@@ -18542,7 +18897,7 @@ function rowLinksToTag(row, tag) {
 		const mark = href.indexOf(QUERY_MARK$1);
 		if (mark < 0) continue;
 		const linked = new URLSearchParams(href.slice(mark + 1)).get(SEARCH_PARAM_TAGS);
-		if (linked !== null && linked.trim().toLowerCase() === tag) return true;
+		if (linked !== null && decodeTagEntities(linked.trim()).toLowerCase() === tag) return true;
 	}
 	return false;
 }
@@ -18599,7 +18954,6 @@ function readResultCount(root, tagsParam) {
 	};
 }
 /** `sort:random`, `score:>=10`, `id:>5`: a filter, not a tag name. */
-var FILTER_MARK$2 = ":";
 var TRAILING_SPACE = /\s$/;
 var LAST_TOKEN = /(\S+)$/;
 var SYNTAX_TOKENS = [
@@ -18617,7 +18971,7 @@ function readLastQueryToken(query) {
 	const match = LAST_TOKEN.exec(query);
 	const token = match?.[1];
 	if (match === null || token === void 0) return null;
-	if (SYNTAX_TOKENS.includes(token) || token.includes(FILTER_MARK$2)) return null;
+	if (SYNTAX_TOKENS.includes(token) || isMetatag(token)) return null;
 	const prefix = token.startsWith("-") && token.length > 1 ? "-" : "";
 	const stem = token.slice(prefix.length);
 	if (stem === "-") return null;
@@ -18687,6 +19041,11 @@ var RATING_ENTRY_PREFIX = "rating:";
 var MS_PER_DAY$1 = 864e5;
 var DAYS_PER_YEAR = 365;
 var BLACKLIST_TAG_SEPARATOR = " ";
+/** What a browser keeps in one cookie, its name and value together; a larger one is dropped without a word. */
+var COOKIE_MAX_BYTES = 4096;
+var BLACKLIST_SAVED = "saved";
+var BLACKLIST_TOO_LONG = "too-long";
+var BLACKLIST_REFUSED = "refused";
 var changeListeners = /* @__PURE__ */ new Set();
 /** Subscribe to writes of the site `tag_blacklist` cookie. */
 function onSiteBlacklistChange(cb) {
@@ -18751,12 +19110,17 @@ function readSiteBlacklist() {
 /**
 * Writes the site `tag_blacklist` cookie (browser cookie only; account list untouched).
 * Value encoding matches the live site: encodeURIComponent twice over space-joined tags.
+* A browser refuses a cookie without an error, so the cookie is read back: when
+* it did not take, the old list is still in it and no listener is called.
 */
 function writeSiteBlacklist(tags) {
 	const normalized = normalizeBlacklistTags(tags);
 	const expires = new Date(Date.now() + 5 * DAYS_PER_YEAR * MS_PER_DAY$1);
-	writeBlacklistCookie(encodeBlacklistCookieValue(normalized), expires);
+	const value = encodeBlacklistCookieValue(normalized);
+	writeBlacklistCookie(value, expires);
+	if ((readCookieValue("tag_blacklist") ?? "") !== value) return 13 + value.length > COOKIE_MAX_BYTES ? BLACKLIST_TOO_LONG : BLACKLIST_REFUSED;
 	for (const listener of changeListeners) listener(normalized);
+	return BLACKLIST_SAVED;
 }
 /**
 * True when any blacklist entry matches a post tag or `rating:x`.
@@ -18847,16 +19211,471 @@ var blacklistHideFeature = {
 	css: FEATURE_CSS$17,
 	mount: mountBlacklistHide
 };
+/** Read-only helpers for native post-page markup used by the side panel. */
+var LINK_LIST_SELECTOR = "div.link-list ul";
+var STATS_SELECTOR = "div#stats";
+var FLEXI_SELECTOR = "#fit-to-screen div.flexi, div#right-col div.flexi, div.flexi";
+var IMAGE_ID = "image";
+var HEADER_SELECTOR = "div#header";
+var POST_COMMENTS_ID = "post-comments";
+var COMMENT_LIST_ID = "comment-list";
+var MORE_LINK_TEXTS = [
+	"Edit",
+	"Resize image",
+	"Report to moderation",
+	"Add Note"
+];
+var SCORE_SPAN_ID_PREFIX = "psc";
+var STAT_PREFIX_RE = /^(Id|Posted|Size|Source|Rating|Score)\s*:/i;
+var WHITESPACE_RE = /\s+/g;
+var BY_SPLIT_RE = /\bby\b/i;
+var DIGITS_ONLY_RE = /^\d+$/;
+var COUNTER_CANDIDATE_SELECTOR = "span, b, strong, em, small";
+var SOURCE_REL = "nofollow noreferrer";
+function isMoreLinkText(value) {
+	for (const entry of MORE_LINK_TEXTS) if (entry === value) return true;
+	return false;
+}
+function normalizeSpace(value) {
+	return value.replace(WHITESPACE_RE, " ").trim();
+}
+function liPrefixLabel(li) {
+	const full = normalizeSpace(li.textContent ?? "");
+	const match = STAT_PREFIX_RE.exec(full);
+	if (match === null) return null;
+	const raw = match[1];
+	if (raw === void 0) return null;
+	return raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
+}
+/**
+* The site's notice on the page of a deleted post (from Kaze, 19.11.2026):
+* `div.status-notice` with the text "This post was deleted. Reason: tos /
+* MD5: <hash>". The page has no picture then.
+*
+* Its parent was reported as "status-notices" by a line that gave the id or,
+* failing that, the class: which of the two it is, is not known. Taken for a
+* class, the notice was not found on the site (0.70.0). The notice is looked
+* for by its own class and its words, wherever it stands.
+*/
+var DELETED_NOTICE_SELECTOR = "div.status-notice";
+var DELETED_PREFIX = "This post was deleted";
+var DELETED_REASON = /Reason:\s*(.*?)\s*(?:\/\s*MD5:|$)/;
+var DELETED_MD5 = /MD5:\s*([0-9a-f]+)/i;
+function findDeletedNotice(root = document) {
+	for (const element of root.querySelectorAll(DELETED_NOTICE_SELECTOR)) {
+		const text = element.textContent?.trim() ?? "";
+		if (!(element instanceof HTMLElement) || !text.startsWith(DELETED_PREFIX)) continue;
+		return {
+			element,
+			reason: DELETED_REASON.exec(text)?.[1] ?? "",
+			md5: DELETED_MD5.exec(text)?.[1] ?? ""
+		};
+	}
+	return null;
+}
+function findFlexi() {
+	const node = document.querySelector(FLEXI_SELECTOR);
+	return node instanceof HTMLElement ? node : null;
+}
+/**
+* Media / player wrapper = flexi child that holds video or img#image
+* (never the panel host). Video posts have no img#image — use the player block.
+*/
+function findMediaWrapper(flexi, panelId) {
+	for (const child of flexi.children) {
+		if (!(child instanceof HTMLElement)) continue;
+		if (child.id === panelId) continue;
+		if (child.querySelector("video") !== null) return child;
+	}
+	for (const child of flexi.children) {
+		if (!(child instanceof HTMLElement)) continue;
+		if (child.id === panelId) continue;
+		if (child.querySelector(`#image`) !== null) return child;
+	}
+	for (const child of flexi.children) {
+		if (!(child instanceof HTMLElement)) continue;
+		if (child.id === panelId) continue;
+		return child;
+	}
+	return null;
+}
+function findOriginalAnchor() {
+	const list = document.querySelector(LINK_LIST_SELECTOR);
+	const roots = list !== null ? [list, document] : [document];
+	for (const root of roots) {
+		const links = root.querySelectorAll("a[href]");
+		for (const node of links) {
+			if (!(node instanceof HTMLAnchorElement)) continue;
+			if (node.textContent?.trim() !== "Original image") continue;
+			const href = node.getAttribute("href");
+			if (href === null || href.length === 0 || href === "#") continue;
+			return node;
+		}
+	}
+	return null;
+}
+function collectMoreLinks() {
+	const list = document.querySelector(LINK_LIST_SELECTOR);
+	if (list === null) return [];
+	const result = [];
+	const links = list.querySelectorAll("a[href]");
+	for (const node of links) {
+		if (!(node instanceof HTMLAnchorElement)) continue;
+		const text = node.textContent?.trim() ?? "";
+		if (!isMoreLinkText(text)) continue;
+		result.push({
+			text,
+			anchor: node
+		});
+	}
+	return result;
+}
+function scoreSpanId(postId) {
+	return `${SCORE_SPAN_ID_PREFIX}${postId}`;
+}
+function findScoreSpan(postId) {
+	const span = document.getElementById(scoreSpanId(postId));
+	return span instanceof HTMLElement ? span : null;
+}
+function readScoreText(postId) {
+	const span = findScoreSpan(postId);
+	if (span === null) return null;
+	const text = span.textContent?.trim() ?? "";
+	return text.length > 0 ? text : null;
+}
+function writeScoreText(postId, score) {
+	const span = findScoreSpan(postId);
+	if (span !== null) span.textContent = String(score);
+}
+/** Keep panel score in sync when the site mutates span#psc{ID}. */
+function observeScoreSpan(postId, onChange) {
+	const span = findScoreSpan(postId);
+	if (span === null) return () => {};
+	const emit = () => {
+		onChange(span.textContent?.trim() ?? "");
+	};
+	const observer = new MutationObserver(emit);
+	observer.observe(span, {
+		characterData: true,
+		childList: true,
+		subtree: true
+	});
+	return () => {
+		observer.disconnect();
+	};
+}
+function parsePostedRows(li) {
+	const rows = [];
+	const authorLink = li.querySelector("a[href]");
+	let authorName = null;
+	let authorHref = null;
+	if (authorLink instanceof HTMLAnchorElement) {
+		const href = authorLink.getAttribute("href");
+		const name = authorLink.textContent?.trim() ?? "";
+		if (href !== null && href.length > 0 && name.length > 0) {
+			authorName = name;
+			authorHref = href;
+		}
+	}
+	const clone = li.cloneNode(true);
+	if (!(clone instanceof HTMLElement)) return rows;
+	for (const node of clone.querySelectorAll("a")) node.remove();
+	for (const node of clone.querySelectorAll("br")) node.replaceWith(" ");
+	let dateText = normalizeSpace(clone.textContent ?? "");
+	dateText = dateText.replace(/^Posted\s*:\s*/i, "");
+	dateText = dateText.replace(BY_SPLIT_RE, "").trim();
+	dateText = normalizeSpace(dateText);
+	if (dateText.length > 0) rows.push({
+		label: "Posted",
+		value: dateText,
+		href: null
+	});
+	if (authorName !== null && authorHref !== null) rows.push({
+		label: "By",
+		value: authorName,
+		href: authorHref
+	});
+	return rows;
+}
+var SOURCE_PREFIX_RE = /^\s*Source\s*:\s*/i;
+var HTTP_RE = /^https?:/i;
+/**
+* The Source line as parts. A post may have more than one source: each
+* link of the web is a part, and text between them is a part too, so that
+* nothing the site shows is lost. A link that is no `http(s)` is text.
+*/
+function readSourceParts(li) {
+	const parts = [];
+	let text = "";
+	const flushText = () => {
+		const value = normalizeSpace(text);
+		text = "";
+		if (value.length > 0) parts.push({
+			text: value,
+			href: null
+		});
+	};
+	for (const node of li.childNodes) {
+		if (node instanceof HTMLAnchorElement) {
+			const href = node.getAttribute("href") ?? "";
+			const label = normalizeSpace(node.textContent ?? "");
+			if (href.length > 0 && href !== "#" && HTTP_RE.test(node.href)) {
+				flushText();
+				parts.push({
+					text: label.length > 0 ? label : href,
+					href
+				});
+			} else text += ` ${label} `;
+			continue;
+		}
+		if (node instanceof HTMLBRElement) {
+			flushText();
+			continue;
+		}
+		text += node.textContent ?? "";
+		if (parts.length === 0) text = text.replace(SOURCE_PREFIX_RE, "");
+	}
+	flushText();
+	return parts;
+}
+function parseSourceRow(li) {
+	const sources = readSourceParts(li);
+	if (sources.length === 0) return null;
+	return {
+		label: "Source",
+		value: sources.map((part) => part.text).join(" "),
+		href: sources.find((part) => part.href !== null)?.href ?? null,
+		sources
+	};
+}
+function parseSimpleRow(li, label) {
+	const full = normalizeSpace(li.textContent ?? "");
+	const prefix = `${label}:`;
+	const lower = full.toLowerCase();
+	const prefixLower = prefix.toLowerCase();
+	if (!lower.startsWith(prefixLower)) return null;
+	const value = full.slice(prefix.length).trim();
+	if (value.length === 0) return null;
+	return {
+		label,
+		value,
+		href: null
+	};
+}
+/**
+* Parse statistics lis by prefix before colon.
+* Posted → date + By (author link) as separate rows. Score is not a stats row.
+*/
+function readStatRows() {
+	const stats = document.querySelector(STATS_SELECTOR);
+	if (stats === null) return [];
+	const rows = [];
+	const seen = /* @__PURE__ */ new Set();
+	const items = stats.querySelectorAll("li");
+	for (const node of items) {
+		if (!(node instanceof HTMLElement)) continue;
+		const prefix = liPrefixLabel(node);
+		if (prefix === null || prefix === "Score") continue;
+		if (prefix === "Posted") {
+			for (const row of parsePostedRows(node)) if (!seen.has(row.label)) {
+				seen.add(row.label);
+				rows.push(row);
+			}
+			continue;
+		}
+		if (prefix === "Source") {
+			if (seen.has("Source")) continue;
+			const row = parseSourceRow(node);
+			if (row !== null) {
+				seen.add("Source");
+				rows.push(row);
+			}
+			continue;
+		}
+		if (prefix === "Id" || prefix === "Size" || prefix === "Rating") {
+			if (seen.has(prefix)) continue;
+			const row = parseSimpleRow(node, prefix);
+			if (row !== null) {
+				seen.add(prefix);
+				rows.push(row);
+			}
+		}
+	}
+	return rows;
+}
+var POST_SIZE_RE = /^(\d+)\s*x\s*(\d+)$/i;
+/** The size of the post's file as the statistics give it, "1290x1018"; null when they do not. */
+function readPostSize() {
+	const row = readStatRows().find((entry) => entry.label === "Size");
+	return row === void 0 ? null : parsePostSize(row.value);
+}
+/** "1290x1018" as numbers; null for anything else. */
+function parsePostSize(text) {
+	const match = POST_SIZE_RE.exec(text.trim());
+	if (match === null) return null;
+	const width = Number(match[1]);
+	const height = Number(match[2]);
+	return width > 0 && height > 0 ? {
+		width,
+		height
+	} : null;
+}
+var SOURCE_LINK_REL = SOURCE_REL;
+function readDigitsCandidate(node) {
+	const text = normalizeSpace(node.textContent ?? "");
+	if (DIGITS_ONLY_RE.test(text)) return text;
+	return null;
+}
+function readCountInElement(root) {
+	for (const node of root.querySelectorAll(COUNTER_CANDIDATE_SELECTOR)) {
+		const digits = readDigitsCandidate(node);
+		if (digits !== null) return digits;
+	}
+	const own = readDigitsCandidate(root);
+	if (own !== null) return own;
+	return null;
+}
+/**
+* Look for a numeric counter in the same li or immediate neighbor lis/elements.
+* Does not scan the whole stats ul (would false-match span#psc{ID}).
+* No known site counter element → returns null (report «нужна разметка»).
+*/
+function findICameCount(anchor) {
+	const li = anchor.closest("li");
+	if (li !== null) {
+		for (const node of li.querySelectorAll(COUNTER_CANDIDATE_SELECTOR)) {
+			if (anchor.contains(node)) continue;
+			const digits = readDigitsCandidate(node);
+			if (digits !== null) return digits;
+		}
+		for (const child of li.childNodes) {
+			if (child.nodeType !== Node.TEXT_NODE) continue;
+			const digits = normalizeSpace(child.textContent ?? "");
+			if (DIGITS_ONLY_RE.test(digits)) return digits;
+		}
+		const neighborLis = [li.previousElementSibling, li.nextElementSibling];
+		for (const neighbor of neighborLis) {
+			if (!(neighbor instanceof HTMLElement)) continue;
+			if (neighbor.querySelector("a[onclick^=\"iCame(\"]") !== null) continue;
+			if (liPrefixLabel(neighbor) !== null) continue;
+			const digits = readCountInElement(neighbor);
+			if (digits !== null) return digits;
+		}
+	}
+	const sibling = anchor.nextElementSibling;
+	if (sibling !== null) {
+		const digits = readCountInElement(sibling);
+		if (digits !== null) return digits;
+	}
+	return null;
+}
+function findICameTarget() {
+	const scoped = document.querySelector("div#stats > ul")?.querySelector("a[onclick^=\"iCame(\"]") ?? document.querySelector("a[onclick^=\"iCame(\"]");
+	if (!(scoped instanceof HTMLAnchorElement)) return null;
+	return {
+		anchor: scoped,
+		count: findICameCount(scoped)
+	};
+}
+function measureHeaderOffsetPx(gapPx) {
+	const header = document.querySelector(HEADER_SELECTOR);
+	if (!(header instanceof HTMLElement)) return gapPx;
+	return header.getBoundingClientRect().height + gapPx;
+}
+/** Native comments block on the post page (moved into the panel, not cloned). */
+function findPostComments() {
+	const node = document.getElementById(POST_COMMENTS_ID);
+	return node instanceof HTMLElement ? node : null;
+}
+var COMMENT_COUNT_RE = /^(\d+)\s+comments?\b/i;
+/**
+* Parse leading «N comment(s)» from the first non-empty text node under
+* div#comment-list (not full textContent — child nodes glue into one word
+* and break the trailing word-boundary).
+* Returns null when the list is missing or the prefix is unparseable.
+*/
+function readCommentCount() {
+	const list = document.getElementById(COMMENT_LIST_ID);
+	if (list === null) return null;
+	for (const child of list.childNodes) {
+		if (child.nodeType !== Node.TEXT_NODE) continue;
+		const text = normalizeSpace(child.textContent ?? "");
+		if (text.length === 0) continue;
+		const match = COMMENT_COUNT_RE.exec(text);
+		if (match === null) return null;
+		const raw = match[1];
+		if (raw === void 0) return null;
+		const parsed = Number(raw);
+		if (!Number.isFinite(parsed)) return null;
+		return Math.trunc(parsed);
+	}
+	return null;
+}
+/**
+* A post that is an animated GIF moves on its page.
+*
+* The site puts a still, scaled-down copy on the page
+* (`/samples/…/sample_<hash>.jpg`) and keeps the GIF itself behind the
+* "Original image" link, so nothing moves until the original is opened. Here
+* the picture of the page is pointed at the original. The size the site gave
+* the picture stays, so the page does not jump.
+*
+* The one thing this asks the site for is the GIF itself, the file of the
+* post the user has opened.
+*/
+var FEATURE_ID$17 = "gif-post";
+var FEATURE_LABEL$19 = "Play GIFs on the post page";
+var GIF_PATH = /\.gif$/i;
+var GIF_PLAYING_ATTRIBUTE = "data-rdw-gif";
+function pathOf$1(url) {
+	try {
+		return new URL(url, window.location.href).pathname;
+	} catch {
+		return url;
+	}
+}
+/** True when the address ends in `.gif`, whatever follows the question mark. */
+function isGifUrl(url) {
+	return GIF_PATH.test(pathOf$1(url));
+}
+/**
+* Points the picture of the page at the original GIF. Returns true when it
+* did: the original is a GIF and the picture shows something else.
+*/
+function playGifOnPage(root = document, originalHref) {
+	const image = root.querySelector(`img#${IMAGE_ID}`);
+	const original = findOriginalAnchor()?.href ?? "";
+	if (!(image instanceof HTMLImageElement) || !isGifUrl(original)) return false;
+	if (isGifUrl(image.currentSrc || image.src)) return false;
+	image.setAttribute(GIF_PLAYING_ATTRIBUTE, "");
+	image.src = original;
+	return true;
+}
+function mountGifPost(_ctx) {
+	if (document.body.classList.contains(featureBodyClass(FEATURE_ID$17))) playGifOnPage();
+}
+var gifPostFeature = {
+	id: FEATURE_ID$17,
+	label: FEATURE_LABEL$19,
+	pages: ["post"],
+	defaultEnabled: true,
+	settingsCaption: "The site shows a still copy of a GIF until its original is opened. With this on, the original is loaded at once.",
+	css: "",
+	mount: mountGifPost
+};
 /**
 * When the image of a post fails to load, tries the same file on the site's
 * other image servers, one after another.
 *
 * The host list comes from the desktop RuleDesk, where it served API file
 * addresses. A retry happens only after a real load error, at most once per
-* host, and only for an address on one of these hosts.
+* host for each file, and only for an address on one of these hosts.
+*
+* A GIF that no server gives goes back to the still copy the site had put on
+* the page (gif-post.ts points the picture at the GIF).
 */
-var FEATURE_ID$17 = "cdn-fallback";
-var FEATURE_LABEL$19 = "Retry a failed post image on other servers";
+var FEATURE_ID$16 = "cdn-fallback";
+var FEATURE_LABEL$18 = "Retry a failed post image on other servers";
 var FEATURE_PAGES$12 = ["post"];
 var POST_IMAGE_SELECTOR$1 = "img#image";
 var EVENT_ERROR = "error";
@@ -18886,27 +19705,47 @@ function nextCdnUrl(current, tried) {
 	}
 	return null;
 }
-function hostOf(address) {
+/** The server and the file of an address; null when it is no address. */
+function partsOf(address) {
 	try {
-		return new URL(address, window.location.href).hostname;
+		const url = new URL(address, window.location.href);
+		return {
+			host: url.hostname,
+			path: url.pathname
+		};
 	} catch {
-		return "";
+		return null;
 	}
 }
 function mountCdnFallback(_ctx) {
 	const image = document.querySelector(POST_IMAGE_SELECTOR$1);
 	if (!(image instanceof HTMLImageElement)) return;
-	const tried = /* @__PURE__ */ new Set();
-	image.addEventListener(EVENT_ERROR, () => {
+	/** The servers tried, by file: the still copy and the GIF are two files. */
+	const triedByPath = /* @__PURE__ */ new Map();
+	const first = image.getAttribute("src") ?? "";
+	let still = first.length > 0 && !isGifUrl(first) ? first : null;
+	const tryNext = () => {
 		const current = image.getAttribute("src") ?? "";
-		tried.add(hostOf(current));
+		const parts = partsOf(current);
+		if (parts === null) return;
+		const tried = triedByPath.get(parts.path) ?? /* @__PURE__ */ new Set();
+		tried.add(parts.host);
+		triedByPath.set(parts.path, tried);
 		const next = nextCdnUrl(current, tried);
-		if (next !== null) image.setAttribute("src", next);
-	});
+		if (next !== null) {
+			if (!isGifUrl(next)) still = next;
+			image.setAttribute("src", next);
+		} else if (isGifUrl(current) && still !== null) {
+			image.removeAttribute(GIF_PLAYING_ATTRIBUTE);
+			image.setAttribute("src", still);
+		}
+	};
+	image.addEventListener(EVENT_ERROR, tryNext);
+	if (first.length > 0 && image.complete && image.naturalWidth === 0) tryNext();
 }
 var cdnFallbackFeature = {
-	id: FEATURE_ID$17,
-	label: FEATURE_LABEL$19,
+	id: FEATURE_ID$16,
+	label: FEATURE_LABEL$18,
 	pages: [...FEATURE_PAGES$12],
 	defaultEnabled: true,
 	css: "",
@@ -19108,8 +19947,8 @@ function stopGridSelect() {
 * and Cancel. It can be minimised into a chip with the percent, so that it
 * does not lie over the last column of a grid for the whole of a long job.
 */
-var FEATURE_ID$16 = DOWNLOADS_FEATURE_ID;
-var FEATURE_LABEL$18 = "Download manager";
+var FEATURE_ID$15 = DOWNLOADS_FEATURE_ID;
+var FEATURE_LABEL$17 = "Download manager";
 var FEATURE_PAGES$11 = [
 	"list",
 	"post",
@@ -19392,8 +20231,8 @@ function mountDownloads(_ctx) {
 	restoreDownloads();
 }
 var downloadsFeature = {
-	id: FEATURE_ID$16,
-	label: FEATURE_LABEL$18,
+	id: FEATURE_ID$15,
+	label: FEATURE_LABEL$17,
 	pages: [...FEATURE_PAGES$11],
 	defaultEnabled: true,
 	css: `${FEATURE_CSS$16}
@@ -19417,7 +20256,6 @@ var TAG_KIND_LOOKUP_PAUSE_MS = 1100;
 /** What a tag is taken for when the site names no kind, or does not list it. */
 var KIND_GENERAL = "general";
 /** `rating:safe`, `score:>=10`: not a tag. */
-var FILTER_MARK$1 = ":";
 /** `cat*`: a pattern, not a tag. */
 var WILDCARD$2 = "*";
 var queue = [];
@@ -19463,7 +20301,7 @@ function lookUpTagKinds(tags) {
 	}
 	for (const tag of tags) {
 		const key = tagKey(tag);
-		if (key.length < 2 || key.includes(FILTER_MARK$1) || key.includes(WILDCARD$2) || asked.has(key) || tagSeen(key) || askedOnPage >= 30) continue;
+		if (key.length < 2 || isMetatag(key) || key.includes(WILDCARD$2) || asked.has(key) || tagSeen(key) || askedOnPage >= 30) continue;
 		asked.add(key);
 		askedOnPage += 1;
 		queue.push(key);
@@ -19477,7 +20315,7 @@ function lookUpTagKinds(tags) {
 */
 function chipKindOfTag(tag) {
 	const key = tagKey(tag);
-	if (key.length === 0 || key.includes(":")) return "default";
+	if (key.length === 0 || isMetatag(key)) return "default";
 	const seen = tagKindOf(key);
 	if (seen !== null) return seen;
 	try {
@@ -19622,6 +20460,139 @@ async function removeFavorite(postId, options = {}) {
 		log.warn("remove favorite request failed", postId, error);
 		return { status: "error" };
 	}
+}
+var removeClickBound = false;
+var POST_LINK_ID_PREFIX = "p";
+/**
+* Resolve a favorites-page thumb's post id from Remove onclick, thumb id, or a#p{ID}.
+*/
+function resolveFavoriteThumbPostId(thumb) {
+	const removeLinks = thumb.querySelectorAll(SITE_SELECTORS.favoritesDeleteLink);
+	for (const link of removeLinks) {
+		if (!(link instanceof HTMLAnchorElement)) continue;
+		const onclick = link.getAttribute("onclick");
+		if (onclick === null) continue;
+		const fromOnclick = extractPostIdFromFavoritesDeleteOnclick(onclick);
+		if (fromOnclick !== null) return fromOnclick;
+	}
+	const fromThumbId = extractPostIdFromThumb(thumb);
+	if (fromThumbId !== null) return fromThumbId;
+	const postLinks = thumb.querySelectorAll(`a[id^="${POST_LINK_ID_PREFIX}"]`);
+	for (const link of postLinks) {
+		if (!(link instanceof HTMLAnchorElement)) continue;
+		const id = link.id;
+		if (!id.startsWith(POST_LINK_ID_PREFIX)) continue;
+		const postId = id.slice(1);
+		if (/^\d+$/.test(postId)) return postId;
+	}
+	return null;
+}
+/** Current-page favorite thumbs that have a resolvable post id. */
+function listFavoriteThumbEntries(root = document) {
+	const entries = [];
+	const seen = /* @__PURE__ */ new Set();
+	const thumbs = root.querySelectorAll(SITE_SELECTORS.thumb);
+	for (const node of thumbs) {
+		if (!(node instanceof HTMLElement)) continue;
+		const postId = resolveFavoriteThumbPostId(node);
+		if (postId === null || seen.has(postId)) continue;
+		seen.add(postId);
+		entries.push({
+			thumb: node,
+			postId
+		});
+	}
+	return entries;
+}
+var CELL_SEPARATOR_TAGS = /* @__PURE__ */ new Set([
+	"BR",
+	"HR",
+	"WBR"
+]);
+var CELL_SEPARATOR_TEXT_PATTERN = /^[|\u00b7•·,\s]*$/;
+/**
+* True for Remove links / light separators that belong to a favorites cell.
+* Stops adjacency walks before paginator, scripts, and other page chrome.
+*/
+function isFavoriteCellResidue(node, postId) {
+	if (node.nodeType === Node.TEXT_NODE) {
+		const text = node.textContent ?? "";
+		return CELL_SEPARATOR_TEXT_PATTERN.test(text);
+	}
+	if (!(node instanceof HTMLElement)) return false;
+	if (CELL_SEPARATOR_TAGS.has(node.tagName)) return true;
+	if (!(node instanceof HTMLAnchorElement)) return false;
+	const onclick = node.getAttribute("onclick");
+	if (onclick === null) return false;
+	const removeId = extractPostIdFromFavoritesDeleteOnclick(onclick);
+	if (removeId === null) return false;
+	return postId === null || removeId === postId;
+}
+/**
+* Remove a favorites cell from the DOM: the thumb and, when Remove / separators
+* sit between this thumb and the next `span.thumb`, those siblings too.
+* Never injects into `a#p{ID}`; never deletes paginator/other non-cell nodes.
+*/
+function removeFavoriteCell(thumb) {
+	const postId = resolveFavoriteThumbPostId(thumb);
+	const nodesToRemove = [thumb];
+	let sibling = thumb.nextSibling;
+	while (sibling !== null) {
+		if (sibling instanceof HTMLElement && sibling.matches(SITE_SELECTORS.thumb)) break;
+		if (!isFavoriteCellResidue(sibling, postId)) break;
+		nodesToRemove.push(sibling);
+		sibling = sibling.nextSibling;
+	}
+	for (const node of nodesToRemove) node.remove();
+}
+function collectFavoritePostIds(root) {
+	const ids = [];
+	const seen = /* @__PURE__ */ new Set();
+	const links = root.querySelectorAll(SITE_SELECTORS.favoritesDeleteLink);
+	for (const link of links) {
+		if (!(link instanceof HTMLAnchorElement)) continue;
+		const onclick = link.getAttribute("onclick");
+		if (onclick === null) continue;
+		const postId = extractPostIdFromFavoritesDeleteOnclick(onclick);
+		if (postId === null || seen.has(postId)) continue;
+		seen.add(postId);
+		ids.push(postId);
+	}
+	return ids;
+}
+/**
+* The site's own Remove link leaves the page, and its answer is never seen
+* here: the click is all there is to go by, so the post leaves the local list
+* on it. Listened to as the click bubbles, not on its way down: where the bin
+* removes in place (features/favorites-browser.tsx) or a press only selects,
+* the click is stopped before it gets here, and the list is changed there,
+* once the site has said yes.
+*/
+function bindSiteRemoveClick() {
+	if (removeClickBound) return;
+	removeClickBound = true;
+	document.addEventListener("click", (event) => {
+		const target = event.target;
+		if (!(target instanceof Element)) return;
+		const link = target.closest("a");
+		if (!(link instanceof HTMLAnchorElement)) return;
+		const onclick = link.getAttribute("onclick");
+		if (onclick === null) return;
+		const postId = extractPostIdFromFavoritesDeleteOnclick(onclick);
+		if (postId === null) return;
+		removeFav(postId);
+	});
+}
+function syncFavoritesPage(root = document, search = window.location.search) {
+	if (detectPageKind(search) !== "favorites" || isForeignFavoritesPage(search, root)) return;
+	const ids = collectFavoritePostIds(root);
+	const numericIds = [];
+	for (const postId of ids) {
+		const parsed = Number(postId);
+		if (Number.isFinite(parsed)) numericIds.push(Math.trunc(parsed));
+	}
+	addFavs(numericIds);
+	bindSiteRemoveClick();
 }
 /**
 * The tags of the favorites index, put right as far as they can be.
@@ -19770,31 +20741,10 @@ var GROUP_OPEN$1 = "(";
 var GROUP_CLOSE$1 = ")";
 var GROUP_OR$1 = "~";
 var FUZZY_SUFFIX = "~";
-var META_SEPARATOR$1 = ":";
-var SORT_PREFIX = "sort";
 var SORTS = /* @__PURE__ */ new Map([
 	["sort:id:asc", SORT_ID_ASC],
 	["sort:id:desc", SORT_ID_DESC],
 	["sort:id", SORT_ID_DESC]
-]);
-/**
-* The names of the site's metatags. Only these are taken for metatags: a
-* colon alone does not make one, tags such as `re:zero` have it too.
-*/
-var META_NAMES = /* @__PURE__ */ new Set([
-	SORT_PREFIX,
-	"user",
-	"md5",
-	"rating",
-	"parent",
-	"width",
-	"height",
-	"score",
-	"aspectratio",
-	"aspectratiof",
-	"sourcedomains",
-	"source",
-	"id"
 ]);
 var REGEXP_SPECIAL = /[.+?^${}()|[\]\\]/g;
 function wholeTag(term) {
@@ -19815,10 +20765,6 @@ function termPattern(term) {
 }
 function isFavoritesMedia(value) {
 	return value === "all" || value === "images" || value === "videos";
-}
-function isMetatag(term) {
-	const at = term.indexOf(META_SEPARATOR$1);
-	return at > 0 && META_NAMES.has(term.slice(0, at));
 }
 /** Parses what was typed. Case does not matter: the site's tags are lower case. */
 function parseFavoritesQuery(text) {
@@ -20340,6 +21286,8 @@ function isFavoritesOrder(value) {
 var MORE_LABEL = "Show more";
 var LOCALE$2 = "en-US";
 var NO_INDEX_STATUS = "No index yet: run Full resync in RuleDesk → Favorites to search and scroll here.";
+/** Stands for the time of the last sync while there has been none. */
+var NEVER_SYNCED = "";
 var REMOVE_FAILED_STATUS = "Could not remove the favorite. Try again.";
 var MEDIA_OPTIONS$1 = [
 	{
@@ -20727,6 +21675,7 @@ function buildFavoriteCell(entry) {
 }
 var grid = null;
 var onRemoveFailed = null;
+var onRemoved = null;
 function appendChunk(target) {
 	const next = target.results.slice(target.shown, target.shown + 100);
 	const cells = [];
@@ -20738,6 +21687,32 @@ function appendChunk(target) {
 	target.shown += next.length;
 	target.more.hidden = target.shown >= target.results.length;
 	if (next.length > 0) notifyThumbsAdded(target.container, cells);
+}
+/** Takes the cells of a post off the page: off the results and off the site's grid under them. */
+function removeCellsOf(postId) {
+	for (const list of document.querySelectorAll(SITE_SELECTORS.imageList)) {
+		const thumb = list.querySelector(`a[id="p${postId}"]`)?.closest(SITE_SELECTORS.thumb);
+		if (!(thumb instanceof HTMLElement)) continue;
+		if (thumb.parentElement === list) removeFavoriteCell(thumb);
+		else thumb.parentElement?.remove();
+	}
+}
+/**
+* A favorite the site has removed: out of the local list, off the page, and
+* out of the results, which the count and the download are taken from.
+*/
+function dropRemovedFavorite(postId) {
+	removeFav(postId);
+	removeCellsOf(postId);
+	if (grid !== null) {
+		const at = grid.results.findIndex((entry) => String(entry.id) === postId);
+		if (at >= 0) {
+			grid.results = grid.results.filter((_entry, index) => index !== at);
+			if (at < grid.shown) grid.shown -= 1;
+			grid.more.hidden = grid.shown >= grid.results.length;
+		}
+	}
+	onRemoved?.();
 }
 /**
 * The bin of a cell removes the favorite in place, on the site's own grid as
@@ -20753,10 +21728,9 @@ function onGridClick(event) {
 	if (postId === null) return;
 	event.preventDefault();
 	event.stopPropagation();
-	const cell = link.parentElement;
 	removeFavorite(postId).then((result) => {
 		if (result.status === "removed") {
-			cell?.remove();
+			dropRemovedFavorite(postId);
 			return;
 		}
 		onRemoveFailed?.();
@@ -20966,7 +21940,8 @@ function FavoritesBrowser(props = {}) {
 	const [index, setIndex] = useState(null);
 	const [status, setStatus] = useState("");
 	const [found, setFound] = useState(null);
-	const loadingRef = useRef(false);
+	const [emptied, setEmptied] = useState(0);
+	const readAfterRef = useRef(null);
 	const rowRef = useRef(null);
 	const actionsSlotRef = useRef(null);
 	const [shuffleSeed, setShuffleSeed] = useState(null);
@@ -20978,6 +21953,7 @@ function FavoritesBrowser(props = {}) {
 	useEffect(() => {
 		const check = () => {
 			setSynced(favoritesSynced());
+			if (readAfterRef.current !== null) loadIndex();
 		};
 		window.addEventListener("hashchange", check);
 		return () => {
@@ -21004,13 +21980,15 @@ function FavoritesBrowser(props = {}) {
 		aiHidden
 	]);
 	const loadIndex = () => {
-		if (loadingRef.current) return;
-		loadingRef.current = true;
+		const syncedAt = lastFavoritesSyncAt() ?? NEVER_SYNCED;
+		const readAfter = readAfterRef.current;
+		if (readAfter !== null && (syncedAt === NEVER_SYNCED || syncedAt === readAfter)) return;
+		readAfterRef.current = syncedAt;
 		readFavoriteIndex().then((entries) => {
-			setIndex(entries);
+			if (readAfterRef.current === syncedAt) setIndex(entries);
 		}).catch((error) => {
 			log.warn("favorites-browser: index read failed", error);
-			setIndex([]);
+			if (readAfterRef.current === syncedAt) setIndex([]);
 		});
 	};
 	useEffect(() => {
@@ -21059,8 +22037,14 @@ function FavoritesBrowser(props = {}) {
 		onRemoveFailed = () => {
 			setStatus(REMOVE_FAILED_STATUS);
 		};
+		onRemoved = () => {
+			const left = shownFavoriteIds()?.length ?? 0;
+			if (left > 0) setFound(left);
+			else setEmptied((times) => times + 1);
+		};
 		return () => {
 			onRemoveFailed = null;
+			onRemoved = null;
 		};
 	}, []);
 	useEffect(() => {
@@ -21122,7 +22106,8 @@ function FavoritesBrowser(props = {}) {
 		order,
 		tagCounts,
 		collection,
-		aiHidden
+		aiHidden,
+		emptied
 	]);
 	const warning = unsupportedNotice(query.unsupported);
 	const notices = [shuffleSeed !== null && query.sort !== null ? SHUFFLE_OVER_SORT_NOTICE : "", status].filter((line) => line.length > 0);
@@ -21397,253 +22382,6 @@ function FavoritesBrowser(props = {}) {
 		})
 	] });
 }
-var COLLECTION_PICKER_CLASS = "rdw-collection-picker";
-var COLLECTION_PICKER_ITEM_CLASS = "rdw-collection-picker-item";
-var COLLECTION_PICKER_COUNT_CLASS = "rdw-collection-picker-count";
-var COLLECTION_PICKER_NEW_CLASS = "rdw-collection-picker-new";
-var CLASS_LIST = "rdw-collection-picker-list";
-var CLASS_CHECK = "rdw-collection-picker-check";
-var CLASS_NAME$1 = "rdw-collection-picker-name";
-var CLASS_EMPTY = "rdw-collection-picker-empty";
-var CLASS_NEW_FIELD = "rdw-collection-picker-new-field";
-var CLASS_ERROR$1 = "rdw-collection-picker-error";
-var COLLECTION_PICKER_TEXT = {
-	create: "Create",
-	newName: "New collection name",
-	filter: "Filter collections…",
-	empty: "No collections yet",
-	noMatch: "No matching collections",
-	togglePrefix: "Toggle collection",
-	nameTaken: "A collection with this name already exists.",
-	list: "Custom collections"
-};
-var MEMBER_ROLE = "menuitemcheckbox";
-var CHECK_ICON_PX = 12;
-var CHECK_BOX_PX = 15;
-var ROW_GAP_PX = 8;
-var STACK_GAP_PX = 6;
-var COLLECTION_PICKER_CSS = `
-.${COLLECTION_PICKER_CLASS} {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: ${String(STACK_GAP_PX)}px;
-  min-width: 0;
-  color: var(--rdw-text);
-  font: 12px/1.35 var(--rdw-font);
-}
-.${CLASS_LIST} {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2px;
-  max-height: ${String(232)}px;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-button.${COLLECTION_PICKER_ITEM_CLASS} {
-  display: flex;
-  align-items: center;
-  gap: ${String(ROW_GAP_PX)}px;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: ${String(28)}px;
-  margin: 0;
-  padding: 0 6px;
-  border: 0;
-  border-radius: var(--rdw-radius-s);
-  background: transparent;
-  color: var(--rdw-text);
-  font: inherit;
-  font-weight: 400;
-  text-align: left;
-  cursor: pointer;
-}
-button.${COLLECTION_PICKER_ITEM_CLASS}:hover,
-button.${COLLECTION_PICKER_ITEM_CLASS}:focus-visible {
-  background: var(--rdw-surface-2);
-}
-button.${COLLECTION_PICKER_ITEM_CLASS}:focus-visible {
-  outline: 2px solid var(--rdw-accent);
-  outline-offset: -2px;
-}
-.${CLASS_CHECK} {
-  flex: 0 0 ${String(CHECK_BOX_PX)}px;
-  display: inline-grid;
-  place-items: center;
-  box-sizing: border-box;
-  width: ${String(CHECK_BOX_PX)}px;
-  height: ${String(CHECK_BOX_PX)}px;
-  border: 1px solid var(--rdw-border);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--rdw-surface);
-}
-.${COLLECTION_PICKER_ITEM_CLASS}[aria-checked="true"] .${CLASS_CHECK} {
-  background: var(--rdw-accent);
-  border-color: var(--rdw-accent);
-}
-.${CLASS_NAME$1} {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.${COLLECTION_PICKER_COUNT_CLASS} {
-  flex: 0 0 auto;
-  color: var(--rdw-muted);
-  font-variant-numeric: tabular-nums;
-}
-.${CLASS_EMPTY} {
-  margin: 0;
-  padding: 4px 6px;
-  color: var(--rdw-muted);
-}
-form.${COLLECTION_PICKER_NEW_CLASS} {
-  display: flex;
-  align-items: center;
-  gap: ${String(STACK_GAP_PX)}px;
-  margin: 0;
-  padding-top: ${String(STACK_GAP_PX)}px;
-  border-top: 1px solid var(--rdw-border);
-}
-.${CLASS_ERROR$1} {
-  margin: 0;
-  color: var(--rdw-danger);
-}
-.${COLLECTION_PICKER_NEW_CLASS} .${CLASS_NEW_FIELD} {
-  flex: 1 1 auto;
-  min-width: 0;
-  margin: 0;
-}
-`.trim();
-function foldName$1(name) {
-	return name.trim().toLowerCase();
-}
-function matchesFilter(collection, filter) {
-	const needle = foldName$1(filter);
-	return needle.length === 0 || collection.name.toLowerCase().includes(needle);
-}
-function addPost(collectionId, postId, readThumbUrl) {
-	const thumbUrl = readThumbUrl();
-	if (thumbUrl === null) {
-		addPostToCollection(collectionId, postId);
-		return;
-	}
-	addPostToCollection(collectionId, postId, thumbUrl);
-}
-/**
-* Custom collections of one post: a checkbox row per collection with its post
-* count, and a "name + Create" row. Used by the post panel and the grid "+" menu.
-* A new name that any collection already has (custom or dynamic, ignoring
-* case) is refused, as on the Collections page.
-*/
-function CollectionPicker(props) {
-	const [filter, setFilter] = useState("");
-	const [newName, setNewName] = useState("");
-	const [error, setError] = useState("");
-	const [, setRevision] = useState(0);
-	const collections = listPlaylists();
-	const memberIds = new Set(playlistsContaining(props.postId).map((item) => item.id));
-	const filterShown = collections.length > 8;
-	const visible = filterShown ? collections.filter((item) => matchesFilter(item, filter)) : collections;
-	const changed = () => {
-		setRevision((value) => value + 1);
-		props.onChange?.();
-	};
-	const toggle = (collectionId) => {
-		if (memberIds.has(collectionId)) removePostFromPlaylist(collectionId, props.postId);
-		else addPost(collectionId, props.postId, props.readThumbUrl);
-		changed();
-	};
-	const createFromName = () => {
-		const name = newName.trim();
-		if (name.length === 0) return;
-		if (load$1().collections.some((item) => foldName$1(item.name) === foldName$1(name))) {
-			setError(COLLECTION_PICKER_TEXT.nameTaken);
-			return;
-		}
-		addPost(createPlaylist(name).id, props.postId, props.readThumbUrl);
-		setNewName("");
-		changed();
-	};
-	const emptyText = collections.length === 0 ? COLLECTION_PICKER_TEXT.empty : COLLECTION_PICKER_TEXT.noMatch;
-	return /* @__PURE__ */ createVNode("div", {
-		className: COLLECTION_PICKER_CLASS,
-		children: [
-			/* @__PURE__ */ createVNode("style", { children: COLLECTION_PICKER_CSS }),
-			filterShown ? /* @__PURE__ */ createVNode(TextField, {
-				value: filter,
-				onChange: setFilter,
-				placeholder: COLLECTION_PICKER_TEXT.filter,
-				"aria-label": COLLECTION_PICKER_TEXT.filter
-			}) : null,
-			visible.length === 0 ? /* @__PURE__ */ createVNode("p", {
-				className: CLASS_EMPTY,
-				children: emptyText
-			}) : /* @__PURE__ */ createVNode("div", {
-				className: CLASS_LIST,
-				role: "group",
-				"aria-label": COLLECTION_PICKER_TEXT.list,
-				children: visible.map((collection) => /* @__PURE__ */ createVNode("button", {
-					type: "button",
-					className: COLLECTION_PICKER_ITEM_CLASS,
-					role: MEMBER_ROLE,
-					"aria-checked": memberIds.has(collection.id),
-					"aria-label": `${COLLECTION_PICKER_TEXT.togglePrefix} ${collection.name}`,
-					onClick: (event) => {
-						event.preventDefault();
-						event.stopPropagation();
-						toggle(collection.id);
-					},
-					children: [
-						/* @__PURE__ */ createVNode("span", {
-							className: CLASS_CHECK,
-							"aria-hidden": "true",
-							children: memberIds.has(collection.id) ? /* @__PURE__ */ createVNode(IconCheck, { size: CHECK_ICON_PX }) : null
-						}),
-						/* @__PURE__ */ createVNode("span", {
-							className: CLASS_NAME$1,
-							children: collection.name
-						}),
-						/* @__PURE__ */ createVNode("span", {
-							className: COLLECTION_PICKER_COUNT_CLASS,
-							children: String(collection.postIds?.length ?? 0)
-						})
-					]
-				}, collection.id))
-			}),
-			/* @__PURE__ */ createVNode("form", {
-				className: COLLECTION_PICKER_NEW_CLASS,
-				onSubmit: (event) => {
-					event.preventDefault();
-					event.stopPropagation();
-					createFromName();
-				},
-				children: [/* @__PURE__ */ createVNode(TextField, {
-					className: CLASS_NEW_FIELD,
-					value: newName,
-					onChange: (value) => {
-						setNewName(value);
-						setError("");
-					},
-					placeholder: COLLECTION_PICKER_TEXT.newName,
-					"aria-label": COLLECTION_PICKER_TEXT.newName
-				}), /* @__PURE__ */ createVNode(Button, {
-					type: "submit",
-					variant: "primary",
-					size: "s",
-					disabled: newName.trim().length === 0,
-					children: COLLECTION_PICKER_TEXT.create
-				})]
-			}),
-			error.length > 0 ? /* @__PURE__ */ createVNode("p", {
-				className: CLASS_ERROR$1,
-				role: "alert",
-				children: error
-			}) : null
-		]
-	});
-}
 /**
 * Puts a post into the favorites search index at the moment it is made a
 * favorite, from what the page already shows. Without this a new favorite
@@ -21791,8 +22529,8 @@ async function handleFavToggleClick(button, postId) {
 	applyFavButtonState(button, "error", postId, UI_TEXT.cardFavErrorRequest);
 	log.warn("Favorite failed", postId, result);
 }
-var FEATURE_ID$15 = "playlist-menu";
-var FEATURE_LABEL$17 = "Add to collection button";
+var FEATURE_ID$14 = "playlist-menu";
+var FEATURE_LABEL$16 = "Add to collection button";
 var FEATURE_PAGES$10 = [
 	"list",
 	"post",
@@ -21821,7 +22559,7 @@ var FOCUS_OUTLINE_OFFSET = "2px";
 var EVENT_KEYDOWN$2 = "keydown";
 var EVENT_POINTERDOWN = "pointerdown";
 var KEY_ESCAPE$1 = "Escape";
-var BODY_SELECTOR$5 = `body.${featureBodyClass(FEATURE_ID$15)}`;
+var BODY_SELECTOR$5 = `body.${featureBodyClass(FEATURE_ID$14)}`;
 var FEATURE_CSS$15 = `
 ${BODY_SELECTOR$5} .${CLASS_ADD} {
   position: absolute;
@@ -22118,8 +22856,8 @@ function mountPlaylistMenu(ctx) {
 	ensureListSubscriptions$1();
 }
 var playlistMenuFeature = {
-	id: FEATURE_ID$15,
-	label: FEATURE_LABEL$17,
+	id: FEATURE_ID$14,
+	label: FEATURE_LABEL$16,
 	settingsCaption: "A “+” on each thumbnail and on the post page: it opens the list of custom collections.",
 	pages: [...FEATURE_PAGES$10],
 	defaultEnabled: true,
@@ -22153,7 +22891,8 @@ var TEXT = {
 	noMatch: "No matching collections",
 	newName: "New collection name",
 	create: "Create and add",
-	nameTaken: "A collection with this name already exists."
+	nameTaken: "A collection with this name already exists.",
+	gone: "This collection was deleted in another tab. Pick another one."
 };
 var BULK_COLLECTION_CSS = `
 .${BULK_COLLECTION_CLASS} {
@@ -22272,7 +23011,10 @@ function BulkCollectionDialog(props) {
 	};
 	const addTo = (collectionId) => {
 		const result = addPostsToCollection(collectionId, props.posts);
-		if (result === null) return;
+		if (result === null) {
+			setError(TEXT.gone);
+			return;
+		}
 		const done = {
 			name: result.collection.name,
 			added: result.added,
@@ -22368,131 +23110,6 @@ function BulkCollectionDialog(props) {
 		]
 	});
 }
-var removeClickBound = false;
-var POST_LINK_ID_PREFIX = "p";
-/**
-* Resolve a favorites-page thumb's post id from Remove onclick, thumb id, or a#p{ID}.
-*/
-function resolveFavoriteThumbPostId(thumb) {
-	const removeLinks = thumb.querySelectorAll(SITE_SELECTORS.favoritesDeleteLink);
-	for (const link of removeLinks) {
-		if (!(link instanceof HTMLAnchorElement)) continue;
-		const onclick = link.getAttribute("onclick");
-		if (onclick === null) continue;
-		const fromOnclick = extractPostIdFromFavoritesDeleteOnclick(onclick);
-		if (fromOnclick !== null) return fromOnclick;
-	}
-	const fromThumbId = extractPostIdFromThumb(thumb);
-	if (fromThumbId !== null) return fromThumbId;
-	const postLinks = thumb.querySelectorAll(`a[id^="${POST_LINK_ID_PREFIX}"]`);
-	for (const link of postLinks) {
-		if (!(link instanceof HTMLAnchorElement)) continue;
-		const id = link.id;
-		if (!id.startsWith(POST_LINK_ID_PREFIX)) continue;
-		const postId = id.slice(1);
-		if (/^\d+$/.test(postId)) return postId;
-	}
-	return null;
-}
-/** Current-page favorite thumbs that have a resolvable post id. */
-function listFavoriteThumbEntries(root = document) {
-	const entries = [];
-	const seen = /* @__PURE__ */ new Set();
-	const thumbs = root.querySelectorAll(SITE_SELECTORS.thumb);
-	for (const node of thumbs) {
-		if (!(node instanceof HTMLElement)) continue;
-		const postId = resolveFavoriteThumbPostId(node);
-		if (postId === null || seen.has(postId)) continue;
-		seen.add(postId);
-		entries.push({
-			thumb: node,
-			postId
-		});
-	}
-	return entries;
-}
-var CELL_SEPARATOR_TAGS = /* @__PURE__ */ new Set([
-	"BR",
-	"HR",
-	"WBR"
-]);
-var CELL_SEPARATOR_TEXT_PATTERN = /^[|\u00b7•·,\s]*$/;
-/**
-* True for Remove links / light separators that belong to a favorites cell.
-* Stops adjacency walks before paginator, scripts, and other page chrome.
-*/
-function isFavoriteCellResidue(node, postId) {
-	if (node.nodeType === Node.TEXT_NODE) {
-		const text = node.textContent ?? "";
-		return CELL_SEPARATOR_TEXT_PATTERN.test(text);
-	}
-	if (!(node instanceof HTMLElement)) return false;
-	if (CELL_SEPARATOR_TAGS.has(node.tagName)) return true;
-	if (!(node instanceof HTMLAnchorElement)) return false;
-	const onclick = node.getAttribute("onclick");
-	if (onclick === null) return false;
-	const removeId = extractPostIdFromFavoritesDeleteOnclick(onclick);
-	if (removeId === null) return false;
-	return postId === null || removeId === postId;
-}
-/**
-* Remove a favorites cell from the DOM: the thumb and, when Remove / separators
-* sit between this thumb and the next `span.thumb`, those siblings too.
-* Never injects into `a#p{ID}`; never deletes paginator/other non-cell nodes.
-*/
-function removeFavoriteCell(thumb) {
-	const postId = resolveFavoriteThumbPostId(thumb);
-	const nodesToRemove = [thumb];
-	let sibling = thumb.nextSibling;
-	while (sibling !== null) {
-		if (sibling instanceof HTMLElement && sibling.matches(SITE_SELECTORS.thumb)) break;
-		if (!isFavoriteCellResidue(sibling, postId)) break;
-		nodesToRemove.push(sibling);
-		sibling = sibling.nextSibling;
-	}
-	for (const node of nodesToRemove) node.remove();
-}
-function collectFavoritePostIds(root) {
-	const ids = [];
-	const seen = /* @__PURE__ */ new Set();
-	const links = root.querySelectorAll(SITE_SELECTORS.favoritesDeleteLink);
-	for (const link of links) {
-		if (!(link instanceof HTMLAnchorElement)) continue;
-		const onclick = link.getAttribute("onclick");
-		if (onclick === null) continue;
-		const postId = extractPostIdFromFavoritesDeleteOnclick(onclick);
-		if (postId === null || seen.has(postId)) continue;
-		seen.add(postId);
-		ids.push(postId);
-	}
-	return ids;
-}
-function bindRemoveClickCapture() {
-	if (removeClickBound) return;
-	removeClickBound = true;
-	document.addEventListener("click", (event) => {
-		const target = event.target;
-		if (!(target instanceof Element)) return;
-		const link = target.closest("a");
-		if (!(link instanceof HTMLAnchorElement)) return;
-		const onclick = link.getAttribute("onclick");
-		if (onclick === null) return;
-		const postId = extractPostIdFromFavoritesDeleteOnclick(onclick);
-		if (postId === null) return;
-		removeFav(postId);
-	}, true);
-}
-function syncFavoritesPage(root = document, search = window.location.search) {
-	if (detectPageKind(search) !== "favorites" || isForeignFavoritesPage(search, root)) return;
-	const ids = collectFavoritePostIds(root);
-	const numericIds = [];
-	for (const postId of ids) {
-		const parsed = Number(postId);
-		if (Number.isFinite(parsed)) numericIds.push(Math.trunc(parsed));
-	}
-	addFavs(numericIds);
-	bindRemoveClickCapture();
-}
 var EVENT_KEYDOWN$1 = "keydown";
 var KEY_ESCAPE = "Escape";
 var ARIA_TRUE = "true";
@@ -22532,8 +23149,8 @@ function useEscape(active, onEscape) {
 		};
 	}, [active]);
 }
-var FEATURE_ID$14 = "favorites-bulk";
-var FEATURE_LABEL$16 = "Bulk remove favorites";
+var FEATURE_ID$13 = "favorites-bulk";
+var FEATURE_LABEL$15 = "Bulk remove favorites";
 var FEATURE_PAGES$9 = ["favorites"];
 var ROOT_ID$2 = "rdw-favorites-bulk";
 var ROOT_CLASS$3 = "rdw-favorites-bulk";
@@ -22617,7 +23234,7 @@ var CHECK_SIZE = "1.25rem";
 var CHECK_INSET = "0.25rem";
 var CHECK_Z_INDEX = 2;
 var CHECK_FONT_SIZE = "0.75rem";
-var BODY_CLASS$8 = featureBodyClass(FEATURE_ID$14);
+var BODY_CLASS$8 = featureBodyClass(FEATURE_ID$13);
 var BODY_SELECTING_CLASS = `${BODY_CLASS$8}-selecting`;
 var FEATURE_CSS$14 = `
 /* While posts are being selected a thumbnail does not lift under the pointer:
@@ -23272,7 +23889,7 @@ function FavoritesBulkBar(props) {
 					});
 					return;
 				}
-				removeFav(postId);
+				dropRemovedFavorite(postId);
 				removeDomCellForPost(postId);
 				done += 1;
 				setSelected((prev) => {
@@ -23512,8 +24129,8 @@ function mountFavoritesBulk(_ctx) {
 	}), root);
 }
 var favoritesBulkFeature = {
-	id: FEATURE_ID$14,
-	label: FEATURE_LABEL$16,
+	id: FEATURE_ID$13,
+	label: FEATURE_LABEL$15,
 	pages: [...FEATURE_PAGES$9],
 	ownFavoritesOnly: true,
 	defaultEnabled: true,
@@ -24155,7 +24772,8 @@ async function fetchNextPage(url) {
 * into groups and every group is its own search, newest post first. The feed
 * page is the first group's search. This module reads the other groups' result
 * pages (one request at a time, with a pause) and shows all groups as one list
-* ordered by post id, newest first.
+* ordered by post id, newest first. With `sort:random` every group is asked in
+* random order, and the groups take turns instead.
 */
 /** Set on body while the merged feed owns the grid; infinite scroll stays off. */
 var FEED_MERGE_BODY_CLASS = "rdw-feed-merged";
@@ -24251,6 +24869,34 @@ function drainMerged(sources, idOf, seen) {
 		}
 	}
 }
+/**
+* The same for groups in random order, where no post has a certain place: the
+* groups give one post each in turn, in the order the site sent them. A round
+* waits for a group that still has pages, so none falls behind the others.
+*/
+function drainInTurn(sources, idOf, seen) {
+	const emitted = [];
+	for (;;) {
+		const starving = sources.findIndex((source) => source.buffer.length === 0 && source.nextUrl !== null);
+		if (starving >= 0) return {
+			emitted,
+			starving
+		};
+		if (sources.every((source) => source.buffer.length === 0)) return {
+			emitted,
+			starving: null
+		};
+		for (const source of sources) {
+			const item = source.buffer.shift();
+			if (item === void 0) continue;
+			const id = idOf(item);
+			if (!seen.has(id)) {
+				seen.add(id);
+				emitted.push(item);
+			}
+		}
+	}
+}
 function thumbPostId(thumb) {
 	const raw = extractPostIdFromThumb(thumb);
 	const id = raw === null ? NaN : Number(raw);
@@ -24308,16 +24954,18 @@ function isMergedFeedPage(search, artistTags, groupSize) {
 function mountFeedMerge(options) {
 	const imageList = document.querySelector(SITE_SELECTORS.imageList);
 	if (imageList === null) return false;
+	const random = options.random === true;
 	const queries = feedGroupQueries(options.artistTags, options.groupSize);
+	const ordered = (thumbs) => random ? thumbs : thumbs.sort(byNewest);
 	document.body.classList.add(FEED_MERGE_BODY_CLASS);
 	const own = Array.from(imageList.querySelectorAll(SITE_SELECTORS.thumb));
 	for (const thumb of own) thumb.classList.add(PENDING_CLASS);
 	const sources = queries.map((query, index) => index === 0 ? {
-		buffer: own.sort(byNewest),
+		buffer: ordered(own),
 		nextUrl: readPagerNextUrl()
 	} : {
 		buffer: [],
-		nextUrl: buildUpdatesSearchUrl(query)
+		nextUrl: buildUpdatesSearchUrl(random ? withSortRandom(query) : query)
 	});
 	const sentinel = document.createElement("div");
 	sentinel.className = SENTINEL_CLASS;
@@ -24364,7 +25012,7 @@ function mountFeedMerge(options) {
 			applyBlacklist$1(node, blacklist);
 			fresh.push(node);
 		}
-		source.buffer.push(...fresh.sort(byNewest));
+		source.buffer.push(...ordered(fresh));
 		source.nextUrl = page.nextUrl;
 		status.textContent = "";
 	};
@@ -24387,7 +25035,7 @@ function mountFeedMerge(options) {
 		running = true;
 		try {
 			for (;;) {
-				const result = drainMerged(sources, thumbPostId, seen);
+				const result = random ? drainInTurn(sources, thumbPostId, seen) : drainMerged(sources, thumbPostId, seen);
 				show(result.emitted);
 				if (result.starving === null) {
 					status.textContent = TEXT_END$1;
@@ -24428,8 +25076,8 @@ function mountFeedMerge(options) {
 	pump();
 	return true;
 }
-var FEATURE_ID$13 = "feed";
-var FEATURE_LABEL$15 = "Feed in site menu";
+var FEATURE_ID$12 = "feed";
+var FEATURE_LABEL$14 = "Feed in site menu";
 var FEATURE_PAGES$8 = [
 	"list",
 	"post",
@@ -24465,7 +25113,7 @@ var NEW_PLAQUE_LEFT_PX = 6;
 var NEW_PLAQUE_TOP_PX = 6;
 var EVENT_PAGESHOW$1 = "pageshow";
 var EVENT_CLICK$4 = "click";
-var BODY_CLASS$7 = featureBodyClass(FEATURE_ID$13);
+var BODY_CLASS$7 = featureBodyClass(FEATURE_ID$12);
 var FEATURE_CSS$13 = `
 body.${BODY_CLASS$7} span.thumb.new.${THUMB_CLASS} {
   position: relative;
@@ -24624,14 +25272,15 @@ function mountFeed(ctx) {
 	if (merged) mountFeedMerge({
 		artistTags,
 		groupSize: getUpdatesGroupSize(),
+		random: queryHasSortRandom(new URLSearchParams(ctx.search).get("tags") ?? ""),
 		onChange: () => {
 			mountUpdatesBar(document, ctx.search, { merged });
 		}
 	});
 }
 var feedFeature = {
-	id: FEATURE_ID$13,
-	label: FEATURE_LABEL$15,
+	id: FEATURE_ID$12,
+	label: FEATURE_LABEL$14,
 	pages: [...FEATURE_PAGES$8],
 	defaultEnabled: true,
 	css: `${FEATURE_CSS$13}\n${FEED_MERGE_CSS}`,
@@ -24646,15 +25295,15 @@ var feedFeature = {
 * The answer is kept for a while, so going from page to page does not repeat
 * it. With several feed groups only the first is counted.
 */
-var FEATURE_ID$12 = "feed-counter";
-var FEATURE_LABEL$14 = "New posts counter beside Feed";
+var FEATURE_ID$11 = "feed-counter";
+var FEATURE_LABEL$13 = "New posts counter beside Feed";
 /**
 * The look of the number is in the menu's own stylesheet (boot/feed-count.ts),
 * which is in the page before the first paint. Here only: no number while the
 * feature is off.
 */
 var FEATURE_CSS$12 = `
-body:not(.${featureBodyClass(FEATURE_ID$12)}) .${FEED_COUNT_CLASS} {
+body:not(.${featureBodyClass(FEATURE_ID$11)}) .${FEED_COUNT_CLASS} {
   display: none;
 }
 `.trim();
@@ -24718,8 +25367,8 @@ function mountFeedCounter(_ctx) {
 	});
 }
 var feedCounterFeature = {
-	id: FEATURE_ID$12,
-	label: FEATURE_LABEL$14,
+	id: FEATURE_ID$11,
+	label: FEATURE_LABEL$13,
 	pages: [
 		"list",
 		"post",
@@ -24730,458 +25379,6 @@ var feedCounterFeature = {
 	settingsCaption: "Asks the site for the first page of the feed when a page loads, at most once in 15 minutes. Counts the first feed group only.",
 	css: FEATURE_CSS$12,
 	mount: mountFeedCounter
-};
-/** Read-only helpers for native post-page markup used by the side panel. */
-var LINK_LIST_SELECTOR = "div.link-list ul";
-var STATS_SELECTOR = "div#stats";
-var FLEXI_SELECTOR = "#fit-to-screen div.flexi, div#right-col div.flexi, div.flexi";
-var IMAGE_ID = "image";
-var HEADER_SELECTOR = "div#header";
-var POST_COMMENTS_ID = "post-comments";
-var COMMENT_LIST_ID = "comment-list";
-var MORE_LINK_TEXTS = [
-	"Edit",
-	"Resize image",
-	"Report to moderation",
-	"Add Note"
-];
-var SCORE_SPAN_ID_PREFIX = "psc";
-var STAT_PREFIX_RE = /^(Id|Posted|Size|Source|Rating|Score)\s*:/i;
-var WHITESPACE_RE = /\s+/g;
-var BY_SPLIT_RE = /\bby\b/i;
-var DIGITS_ONLY_RE = /^\d+$/;
-var COUNTER_CANDIDATE_SELECTOR = "span, b, strong, em, small";
-var SOURCE_REL = "nofollow noreferrer";
-function isMoreLinkText(value) {
-	for (const entry of MORE_LINK_TEXTS) if (entry === value) return true;
-	return false;
-}
-function normalizeSpace(value) {
-	return value.replace(WHITESPACE_RE, " ").trim();
-}
-function liPrefixLabel(li) {
-	const full = normalizeSpace(li.textContent ?? "");
-	const match = STAT_PREFIX_RE.exec(full);
-	if (match === null) return null;
-	const raw = match[1];
-	if (raw === void 0) return null;
-	return raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
-}
-/**
-* The site's notice on the page of a deleted post (from Kaze, 19.11.2026):
-* `div.status-notice` with the text "This post was deleted. Reason: tos /
-* MD5: <hash>". The page has no picture then.
-*
-* Its parent was reported as "status-notices" by a line that gave the id or,
-* failing that, the class: which of the two it is, is not known. Taken for a
-* class, the notice was not found on the site (0.70.0). The notice is looked
-* for by its own class and its words, wherever it stands.
-*/
-var DELETED_NOTICE_SELECTOR = "div.status-notice";
-var DELETED_PREFIX = "This post was deleted";
-var DELETED_REASON = /Reason:\s*(.*?)\s*(?:\/\s*MD5:|$)/;
-var DELETED_MD5 = /MD5:\s*([0-9a-f]+)/i;
-function findDeletedNotice(root = document) {
-	for (const element of root.querySelectorAll(DELETED_NOTICE_SELECTOR)) {
-		const text = element.textContent?.trim() ?? "";
-		if (!(element instanceof HTMLElement) || !text.startsWith(DELETED_PREFIX)) continue;
-		return {
-			element,
-			reason: DELETED_REASON.exec(text)?.[1] ?? "",
-			md5: DELETED_MD5.exec(text)?.[1] ?? ""
-		};
-	}
-	return null;
-}
-function findFlexi() {
-	const node = document.querySelector(FLEXI_SELECTOR);
-	return node instanceof HTMLElement ? node : null;
-}
-/**
-* Media / player wrapper = flexi child that holds video or img#image
-* (never the panel host). Video posts have no img#image — use the player block.
-*/
-function findMediaWrapper(flexi, panelId) {
-	for (const child of flexi.children) {
-		if (!(child instanceof HTMLElement)) continue;
-		if (child.id === panelId) continue;
-		if (child.querySelector("video") !== null) return child;
-	}
-	for (const child of flexi.children) {
-		if (!(child instanceof HTMLElement)) continue;
-		if (child.id === panelId) continue;
-		if (child.querySelector(`#image`) !== null) return child;
-	}
-	for (const child of flexi.children) {
-		if (!(child instanceof HTMLElement)) continue;
-		if (child.id === panelId) continue;
-		return child;
-	}
-	return null;
-}
-function findOriginalAnchor() {
-	const list = document.querySelector(LINK_LIST_SELECTOR);
-	const roots = list !== null ? [list, document] : [document];
-	for (const root of roots) {
-		const links = root.querySelectorAll("a[href]");
-		for (const node of links) {
-			if (!(node instanceof HTMLAnchorElement)) continue;
-			if (node.textContent?.trim() !== "Original image") continue;
-			const href = node.getAttribute("href");
-			if (href === null || href.length === 0 || href === "#") continue;
-			return node;
-		}
-	}
-	return null;
-}
-function collectMoreLinks() {
-	const list = document.querySelector(LINK_LIST_SELECTOR);
-	if (list === null) return [];
-	const result = [];
-	const links = list.querySelectorAll("a[href]");
-	for (const node of links) {
-		if (!(node instanceof HTMLAnchorElement)) continue;
-		const text = node.textContent?.trim() ?? "";
-		if (!isMoreLinkText(text)) continue;
-		result.push({
-			text,
-			anchor: node
-		});
-	}
-	return result;
-}
-function scoreSpanId(postId) {
-	return `${SCORE_SPAN_ID_PREFIX}${postId}`;
-}
-function findScoreSpan(postId) {
-	const span = document.getElementById(scoreSpanId(postId));
-	return span instanceof HTMLElement ? span : null;
-}
-function readScoreText(postId) {
-	const span = findScoreSpan(postId);
-	if (span === null) return null;
-	const text = span.textContent?.trim() ?? "";
-	return text.length > 0 ? text : null;
-}
-function writeScoreText(postId, score) {
-	const span = findScoreSpan(postId);
-	if (span !== null) span.textContent = String(score);
-}
-/** Keep panel score in sync when the site mutates span#psc{ID}. */
-function observeScoreSpan(postId, onChange) {
-	const span = findScoreSpan(postId);
-	if (span === null) return () => {};
-	const emit = () => {
-		onChange(span.textContent?.trim() ?? "");
-	};
-	const observer = new MutationObserver(emit);
-	observer.observe(span, {
-		characterData: true,
-		childList: true,
-		subtree: true
-	});
-	return () => {
-		observer.disconnect();
-	};
-}
-function parsePostedRows(li) {
-	const rows = [];
-	const authorLink = li.querySelector("a[href]");
-	let authorName = null;
-	let authorHref = null;
-	if (authorLink instanceof HTMLAnchorElement) {
-		const href = authorLink.getAttribute("href");
-		const name = authorLink.textContent?.trim() ?? "";
-		if (href !== null && href.length > 0 && name.length > 0) {
-			authorName = name;
-			authorHref = href;
-		}
-	}
-	const clone = li.cloneNode(true);
-	if (!(clone instanceof HTMLElement)) return rows;
-	for (const node of clone.querySelectorAll("a")) node.remove();
-	for (const node of clone.querySelectorAll("br")) node.replaceWith(" ");
-	let dateText = normalizeSpace(clone.textContent ?? "");
-	dateText = dateText.replace(/^Posted\s*:\s*/i, "");
-	dateText = dateText.replace(BY_SPLIT_RE, "").trim();
-	dateText = normalizeSpace(dateText);
-	if (dateText.length > 0) rows.push({
-		label: "Posted",
-		value: dateText,
-		href: null
-	});
-	if (authorName !== null && authorHref !== null) rows.push({
-		label: "By",
-		value: authorName,
-		href: authorHref
-	});
-	return rows;
-}
-var SOURCE_PREFIX_RE = /^\s*Source\s*:\s*/i;
-var HTTP_RE = /^https?:/i;
-/**
-* The Source line as parts. A post may have more than one source: each
-* link of the web is a part, and text between them is a part too, so that
-* nothing the site shows is lost. A link that is no `http(s)` is text.
-*/
-function readSourceParts(li) {
-	const parts = [];
-	let text = "";
-	const flushText = () => {
-		const value = normalizeSpace(text);
-		text = "";
-		if (value.length > 0) parts.push({
-			text: value,
-			href: null
-		});
-	};
-	for (const node of li.childNodes) {
-		if (node instanceof HTMLAnchorElement) {
-			const href = node.getAttribute("href") ?? "";
-			const label = normalizeSpace(node.textContent ?? "");
-			if (href.length > 0 && href !== "#" && HTTP_RE.test(node.href)) {
-				flushText();
-				parts.push({
-					text: label.length > 0 ? label : href,
-					href
-				});
-			} else text += ` ${label} `;
-			continue;
-		}
-		if (node instanceof HTMLBRElement) {
-			flushText();
-			continue;
-		}
-		text += node.textContent ?? "";
-		if (parts.length === 0) text = text.replace(SOURCE_PREFIX_RE, "");
-	}
-	flushText();
-	return parts;
-}
-function parseSourceRow(li) {
-	const sources = readSourceParts(li);
-	if (sources.length === 0) return null;
-	return {
-		label: "Source",
-		value: sources.map((part) => part.text).join(" "),
-		href: sources.find((part) => part.href !== null)?.href ?? null,
-		sources
-	};
-}
-function parseSimpleRow(li, label) {
-	const full = normalizeSpace(li.textContent ?? "");
-	const prefix = `${label}:`;
-	const lower = full.toLowerCase();
-	const prefixLower = prefix.toLowerCase();
-	if (!lower.startsWith(prefixLower)) return null;
-	const value = full.slice(prefix.length).trim();
-	if (value.length === 0) return null;
-	return {
-		label,
-		value,
-		href: null
-	};
-}
-/**
-* Parse statistics lis by prefix before colon.
-* Posted → date + By (author link) as separate rows. Score is not a stats row.
-*/
-function readStatRows() {
-	const stats = document.querySelector(STATS_SELECTOR);
-	if (stats === null) return [];
-	const rows = [];
-	const seen = /* @__PURE__ */ new Set();
-	const items = stats.querySelectorAll("li");
-	for (const node of items) {
-		if (!(node instanceof HTMLElement)) continue;
-		const prefix = liPrefixLabel(node);
-		if (prefix === null || prefix === "Score") continue;
-		if (prefix === "Posted") {
-			for (const row of parsePostedRows(node)) if (!seen.has(row.label)) {
-				seen.add(row.label);
-				rows.push(row);
-			}
-			continue;
-		}
-		if (prefix === "Source") {
-			if (seen.has("Source")) continue;
-			const row = parseSourceRow(node);
-			if (row !== null) {
-				seen.add("Source");
-				rows.push(row);
-			}
-			continue;
-		}
-		if (prefix === "Id" || prefix === "Size" || prefix === "Rating") {
-			if (seen.has(prefix)) continue;
-			const row = parseSimpleRow(node, prefix);
-			if (row !== null) {
-				seen.add(prefix);
-				rows.push(row);
-			}
-		}
-	}
-	return rows;
-}
-var POST_SIZE_RE = /^(\d+)\s*x\s*(\d+)$/i;
-/** The size of the post's file as the statistics give it, "1290x1018"; null when they do not. */
-function readPostSize() {
-	const row = readStatRows().find((entry) => entry.label === "Size");
-	return row === void 0 ? null : parsePostSize(row.value);
-}
-/** "1290x1018" as numbers; null for anything else. */
-function parsePostSize(text) {
-	const match = POST_SIZE_RE.exec(text.trim());
-	if (match === null) return null;
-	const width = Number(match[1]);
-	const height = Number(match[2]);
-	return width > 0 && height > 0 ? {
-		width,
-		height
-	} : null;
-}
-var SOURCE_LINK_REL = SOURCE_REL;
-function readDigitsCandidate(node) {
-	const text = normalizeSpace(node.textContent ?? "");
-	if (DIGITS_ONLY_RE.test(text)) return text;
-	return null;
-}
-function readCountInElement(root) {
-	for (const node of root.querySelectorAll(COUNTER_CANDIDATE_SELECTOR)) {
-		const digits = readDigitsCandidate(node);
-		if (digits !== null) return digits;
-	}
-	const own = readDigitsCandidate(root);
-	if (own !== null) return own;
-	return null;
-}
-/**
-* Look for a numeric counter in the same li or immediate neighbor lis/elements.
-* Does not scan the whole stats ul (would false-match span#psc{ID}).
-* No known site counter element → returns null (report «нужна разметка»).
-*/
-function findICameCount(anchor) {
-	const li = anchor.closest("li");
-	if (li !== null) {
-		for (const node of li.querySelectorAll(COUNTER_CANDIDATE_SELECTOR)) {
-			if (anchor.contains(node)) continue;
-			const digits = readDigitsCandidate(node);
-			if (digits !== null) return digits;
-		}
-		for (const child of li.childNodes) {
-			if (child.nodeType !== Node.TEXT_NODE) continue;
-			const digits = normalizeSpace(child.textContent ?? "");
-			if (DIGITS_ONLY_RE.test(digits)) return digits;
-		}
-		const neighborLis = [li.previousElementSibling, li.nextElementSibling];
-		for (const neighbor of neighborLis) {
-			if (!(neighbor instanceof HTMLElement)) continue;
-			if (neighbor.querySelector("a[onclick^=\"iCame(\"]") !== null) continue;
-			if (liPrefixLabel(neighbor) !== null) continue;
-			const digits = readCountInElement(neighbor);
-			if (digits !== null) return digits;
-		}
-	}
-	const sibling = anchor.nextElementSibling;
-	if (sibling !== null) {
-		const digits = readCountInElement(sibling);
-		if (digits !== null) return digits;
-	}
-	return null;
-}
-function findICameTarget() {
-	const scoped = document.querySelector("div#stats > ul")?.querySelector("a[onclick^=\"iCame(\"]") ?? document.querySelector("a[onclick^=\"iCame(\"]");
-	if (!(scoped instanceof HTMLAnchorElement)) return null;
-	return {
-		anchor: scoped,
-		count: findICameCount(scoped)
-	};
-}
-function measureHeaderOffsetPx(gapPx) {
-	const header = document.querySelector(HEADER_SELECTOR);
-	if (!(header instanceof HTMLElement)) return gapPx;
-	return header.getBoundingClientRect().height + gapPx;
-}
-/** Native comments block on the post page (moved into the panel, not cloned). */
-function findPostComments() {
-	const node = document.getElementById(POST_COMMENTS_ID);
-	return node instanceof HTMLElement ? node : null;
-}
-var COMMENT_COUNT_RE = /^(\d+)\s+comments?\b/i;
-/**
-* Parse leading «N comment(s)» from the first non-empty text node under
-* div#comment-list (not full textContent — child nodes glue into one word
-* and break the trailing word-boundary).
-* Returns null when the list is missing or the prefix is unparseable.
-*/
-function readCommentCount() {
-	const list = document.getElementById(COMMENT_LIST_ID);
-	if (list === null) return null;
-	for (const child of list.childNodes) {
-		if (child.nodeType !== Node.TEXT_NODE) continue;
-		const text = normalizeSpace(child.textContent ?? "");
-		if (text.length === 0) continue;
-		const match = COMMENT_COUNT_RE.exec(text);
-		if (match === null) return null;
-		const raw = match[1];
-		if (raw === void 0) return null;
-		const parsed = Number(raw);
-		if (!Number.isFinite(parsed)) return null;
-		return Math.trunc(parsed);
-	}
-	return null;
-}
-/**
-* A post that is an animated GIF moves on its page.
-*
-* The site puts a still, scaled-down copy on the page
-* (`/samples/…/sample_<hash>.jpg`) and keeps the GIF itself behind the
-* "Original image" link, so nothing moves until the original is opened. Here
-* the picture of the page is pointed at the original. The size the site gave
-* the picture stays, so the page does not jump.
-*
-* The one thing this asks the site for is the GIF itself, the file of the
-* post the user has opened.
-*/
-var FEATURE_ID$11 = "gif-post";
-var FEATURE_LABEL$13 = "Play GIFs on the post page";
-var GIF_PATH = /\.gif$/i;
-var GIF_PLAYING_ATTRIBUTE = "data-rdw-gif";
-function pathOf$1(url) {
-	try {
-		return new URL(url, window.location.href).pathname;
-	} catch {
-		return url;
-	}
-}
-/** True when the address ends in `.gif`, whatever follows the question mark. */
-function isGifUrl(url) {
-	return GIF_PATH.test(pathOf$1(url));
-}
-/**
-* Points the picture of the page at the original GIF. Returns true when it
-* did: the original is a GIF and the picture shows something else.
-*/
-function playGifOnPage(root = document, originalHref) {
-	const image = root.querySelector(`img#${IMAGE_ID}`);
-	const original = findOriginalAnchor()?.href ?? "";
-	if (!(image instanceof HTMLImageElement) || !isGifUrl(original)) return false;
-	if (isGifUrl(image.currentSrc || image.src)) return false;
-	image.setAttribute(GIF_PLAYING_ATTRIBUTE, "");
-	image.src = original;
-	return true;
-}
-function mountGifPost(_ctx) {
-	if (document.body.classList.contains(featureBodyClass(FEATURE_ID$11))) playGifOnPage();
-}
-var gifPostFeature = {
-	id: FEATURE_ID$11,
-	label: FEATURE_LABEL$13,
-	pages: ["post"],
-	defaultEnabled: true,
-	settingsCaption: "The site shows a still copy of a GIF until its original is opened. With this on, the original is loaded at once.",
-	css: "",
-	mount: mountGifPost
 };
 /**
 * The picture of a post in its full size (the designer's variant C,
@@ -25442,23 +25639,6 @@ function kindOfRow(row) {
 	}
 	return null;
 }
-var NUMERIC_ENTITY = /&#(\d+);/g;
-var NAMED_ENTITIES = {
-	"&amp;": "&",
-	"&quot;": "\"",
-	"&lt;": "<",
-	"&gt;": ">"
-};
-var NAMED_ENTITY = /&(?:amp|quot|lt|gt);/g;
-/**
-* The site writes an apostrophe of a tag into the address of its link as the
-* text "&#039;", escaped once more than a link needs: read back from the
-* address, the tag was "baldur&#039;s_gate" (Kaze, 19.11.2026). The codes are
-* turned into the characters they stand for.
-*/
-function decodeTagEntities(tag) {
-	return tag.replace(NUMERIC_ENTITY, (_match, code) => String.fromCodePoint(Number(code))).replace(NAMED_ENTITY, (match) => NAMED_ENTITIES[match] ?? match);
-}
 /** The tag a row of the tag list is of: its last link that searches for one tag. */
 function tagOfRow(row) {
 	const links = [...row.querySelectorAll("a[href]")].reverse();
@@ -25466,7 +25646,8 @@ function tagOfRow(row) {
 		const href = link.getAttribute("href") ?? "";
 		const mark = href.indexOf(QUERY_MARK);
 		if (mark < 0) continue;
-		const tag = decodeTagEntities(new URLSearchParams(href.slice(mark + 1)).get("tags")?.trim().toLowerCase() ?? "");
+		const tags = new URLSearchParams(href.slice(mark + 1)).get(SEARCH_PARAM_TAGS);
+		const tag = decodeTagEntities(tags?.trim().toLowerCase() ?? "");
 		if (tag.length > 0 && !tag.includes(TAG_SEPARATOR)) return tag;
 	}
 	return null;
@@ -25744,6 +25925,7 @@ var MORE_LIKE_THIS_STATE_ID = "more-like-this-source";
 /** Kaze's name for it (19.11.2026); the designer's was "More like this". */
 var MORE_LIKE_THIS_TAB_LABEL = "Related posts";
 var NONE_IN_FAVORITES = "None of your favorites share tags with this post.";
+var NO_SOURCE_TEXT = "The tags of this post are too few or too common to find related posts by.";
 var OFFLINE_TEXT = "Couldn't load: no connection.";
 var LIMITED_TEXT = "The site asked to slow down. Try again in a minute.";
 var FAILED_TEXT = "Couldn't load: the site did not answer as expected.";
@@ -26275,6 +26457,11 @@ function MoreLikeThis(props) {
 					})
 				]
 			}),
+			tagSources.length === 0 && pickedSource === void 0 ? /* @__PURE__ */ createVNode("p", {
+				className: "rdw-mlt-line",
+				role: "status",
+				children: NO_SOURCE_TEXT
+			}) : null,
 			pickedSource?.kind === "similar" && current?.state === "ready" ? /* @__PURE__ */ createVNode("div", {
 				className: "rdw-mlt-mix",
 				children: [/* @__PURE__ */ createVNode("p", {
@@ -26465,6 +26652,8 @@ var FIT_MARGIN_PX = 24;
 var ZOOM_STEP = 1.2;
 /** A press that moves less than this is a click, not a drag. */
 var DRAG_SLOP_PX = 4;
+/** The bit of the main button in `buttons` of a pointer event. */
+var MAIN_BUTTON_BIT = 1;
 var LABEL_VIEWER = "Picture viewer";
 var LABEL_ZOOM_IN = "Zoom in";
 var LABEL_ZOOM_OUT = "Zoom out";
@@ -26656,6 +26845,7 @@ function closeImageViewer() {
 	if (viewer === null) return;
 	const { root, opener } = viewer;
 	viewer = null;
+	holdPostArrowKeys(VIEWER_ID, false);
 	root.remove();
 	document.removeEventListener("keydown", onKeyDown$1, true);
 	window.removeEventListener("resize", onResize);
@@ -26773,6 +26963,10 @@ function openImageViewer(url, opener) {
 		zoomBy(created, event.deltaY < 0 ? ZOOM_STEP : 1 / ZOOM_STEP, px, py);
 	}, { passive: false });
 	let drag = null;
+	const endDrag = () => {
+		drag = null;
+		root.classList.remove(DRAGGING_CLASS);
+	};
 	root.addEventListener("pointerdown", (event) => {
 		if (event.button !== 0) return;
 		drag = {
@@ -26780,16 +26974,23 @@ function openImageViewer(url, opener) {
 			startY: event.clientY,
 			x: created.state.x,
 			y: created.state.y,
-			moved: false
+			moved: false,
+			onPicture: event.target === image
 		};
-		root.setPointerCapture?.(event.pointerId);
 	});
 	root.addEventListener("pointermove", (event) => {
 		if (drag === null) return;
+		if ((event.buttons & MAIN_BUTTON_BIT) === 0) {
+			endDrag();
+			return;
+		}
 		const dx = event.clientX - drag.startX;
 		const dy = event.clientY - drag.startY;
 		if (!drag.moved && Math.hypot(dx, dy) < DRAG_SLOP_PX) return;
-		drag.moved = true;
+		if (!drag.moved) {
+			drag.moved = true;
+			root.setPointerCapture?.(event.pointerId);
+		}
 		root.classList.add(DRAGGING_CLASS);
 		created.state = {
 			...created.state,
@@ -26798,11 +26999,11 @@ function openImageViewer(url, opener) {
 		};
 		render(created);
 	});
-	root.addEventListener("pointerup", (event) => {
+	root.addEventListener("pointercancel", endDrag);
+	root.addEventListener("pointerup", () => {
 		const ended = drag;
-		drag = null;
-		root.classList.remove(DRAGGING_CLASS);
-		if (ended !== null && !ended.moved && event.target !== image) closeImageViewer();
+		endDrag();
+		if (ended !== null && !ended.moved && !ended.onPicture) closeImageViewer();
 	});
 	root.addEventListener("dblclick", (event) => {
 		if (event.target !== image) return;
@@ -26814,6 +27015,7 @@ function openImageViewer(url, opener) {
 		}
 	});
 	viewer = created;
+	holdPostArrowKeys(VIEWER_ID, true);
 	document.body.append(root);
 	document.addEventListener("keydown", onKeyDown$1, true);
 	window.addEventListener("resize", onResize);
@@ -27196,6 +27398,10 @@ var PART_LINK_CLASS = "rdw-playlist-bar-part-link";
 var CAPTION_CLASS = "rdw-playlist-bar-caption";
 var DYNAMIC_ROOT_ID = "rdw-dynamic-collection-bar";
 var ACTIONS_CLASS = "rdw-dynamic-collection-actions";
+var RENAME_ERROR_CLASS = "rdw-dynamic-collection-error";
+/** The form of the kit's fields dialog, for the one that also shows an error. */
+var DIALOG_FORM_CLASS = "rdw-dialog__fields";
+var DIALOG_ACTIONS_CLASS = "rdw-dialog__actions";
 var TEXT_POSTS_SUFFIX = " posts";
 var TEXT_PART_PREFIX = "Part ";
 var TEXT_PART_OF = " of ";
@@ -27213,9 +27419,9 @@ var DIALOG_DELETE = "delete";
 var DIALOG_VARIANT_FIELDS = "fields";
 var DIALOG_VARIANT_CONFIRM = "confirm";
 var DIALOG_TONE_DANGER = "danger";
-var DIALOG_ONLY_NAME = "name";
 var DIALOG_ONLY_QUERY = "query";
 var BAR_BUTTON_VARIANT = "secondary";
+var DIALOG_SAVE_VARIANT = "primary";
 var BAR_DELETE_VARIANT = "danger-quiet";
 var BAR_BUTTON_SIZE = "s";
 /** Same heading size and button gap as the custom collection page. */
@@ -27294,6 +27500,10 @@ body.${BODY_CLASS$5} .${ACTIONS_CLASS} {
   align-items: center;
   gap: ${String(ACTIONS_GAP_PX)}px;
   max-width: 100%;
+}
+body.${BODY_CLASS$5} .${RENAME_ERROR_CLASS} {
+  margin: 0;
+  color: var(--rdw-danger);
 }
 `.trim();
 function readTagsParam(search) {
@@ -27494,6 +27704,7 @@ function DynamicCollectionBar(props) {
 		name: props.initialName,
 		query: props.storedQuery
 	});
+	const [renameError, setRenameError] = useState("");
 	const shuffled = queryHasSortRandom(props.pageQuery);
 	function closeDialog() {
 		setDialog(DIALOG_NONE);
@@ -27503,6 +27714,7 @@ function DynamicCollectionBar(props) {
 			name,
 			query
 		});
+		setRenameError("");
 		setDialog(kind);
 	}
 	function onShuffle() {
@@ -27526,6 +27738,10 @@ function DynamicCollectionBar(props) {
 	function onRenameSubmit() {
 		const trimmedName = fields.name.trim();
 		if (trimmedName.length === 0) return;
+		if (isRenameTaken(props.collectionId, trimmedName)) {
+			setRenameError(COLLECTION_PICKER_TEXT.nameTaken);
+			return;
+		}
 		const renamed = renameCollection(props.collectionId, trimmedName);
 		if (renamed === null) return;
 		setName(renamed.name);
@@ -27541,9 +27757,6 @@ function DynamicCollectionBar(props) {
 		root.remove();
 		render$1(null, root);
 	}
-	const fieldsOpen = dialog === DIALOG_EDIT_QUERY || dialog === DIALOG_RENAME;
-	const fieldsTitle = dialog === DIALOG_RENAME ? UI_TEXT.rename : TEXT_EDIT_QUERY;
-	const onFieldsSubmit = dialog === DIALOG_RENAME ? onRenameSubmit : onEditSubmit;
 	return createElement(Fragment, null, createElement("div", { className: TITLE_CLASS$1 }, createElement("a", {
 		className: BACK_CLASS,
 		href: RDW_HASH_COLLECTIONS
@@ -27573,19 +27786,51 @@ function DynamicCollectionBar(props) {
 		onClick: () => {
 			setDialog(DIALOG_DELETE);
 		}
-	}, UI_TEXT.delete)), fieldsOpen ? createElement(Dialog, {
+	}, UI_TEXT.delete)), dialog === DIALOG_RENAME ? createElement(Dialog, {
+		open: true,
+		title: UI_TEXT.rename,
+		onClose: closeDialog
+	}, createElement("form", {
+		className: DIALOG_FORM_CLASS,
+		onSubmit: (event) => {
+			event.preventDefault();
+			onRenameSubmit();
+		}
+	}, createElement(TextField, {
+		label: UI_TEXT.nameLabel,
+		value: fields.name,
+		onChange: (value) => {
+			setFields({
+				name: value,
+				query: fields.query
+			});
+			setRenameError("");
+		}
+	}), renameError.length > 0 ? createElement("p", {
+		className: RENAME_ERROR_CLASS,
+		role: "alert"
+	}, renameError) : null, createElement("div", { className: DIALOG_ACTIONS_CLASS }, createElement(Button, {
+		type: "button",
+		variant: BAR_BUTTON_VARIANT,
+		size: BAR_BUTTON_SIZE,
+		onClick: closeDialog
+	}, UI_TEXT.cancel), createElement(Button, {
+		type: "submit",
+		variant: DIALOG_SAVE_VARIANT,
+		size: BAR_BUTTON_SIZE
+	}, UI_TEXT.save)))) : null, dialog === DIALOG_EDIT_QUERY ? createElement(Dialog, {
 		variant: DIALOG_VARIANT_FIELDS,
 		open: true,
-		title: fieldsTitle,
+		title: TEXT_EDIT_QUERY,
 		fields,
 		onFieldsChange: setFields,
-		onSubmit: onFieldsSubmit,
+		onSubmit: onEditSubmit,
 		onClose: closeDialog,
 		submitLabel: UI_TEXT.save,
 		cancelLabel: UI_TEXT.cancel,
 		nameLabel: UI_TEXT.nameLabel,
 		queryLabel: TEXT_QUERY_LABEL,
-		only: dialog === DIALOG_RENAME ? DIALOG_ONLY_NAME : DIALOG_ONLY_QUERY,
+		only: DIALOG_ONLY_QUERY,
 		renderQueryField: (field) => createElement(QueryField, field)
 	}) : null, dialog === DIALOG_DELETE ? createElement(Dialog, {
 		variant: DIALOG_VARIANT_CONFIRM,
@@ -27640,7 +27885,7 @@ function mountDynamicBar(tagsParam, search) {
 function rememberDynamicCoverFromPage(collectionId, search) {
 	rememberDynamicCover(collectionId, readTagsParam(search), search);
 }
-var EVENT_HASHCHANGE$3 = "hashchange";
+var EVENT_HASHCHANGE$4 = "hashchange";
 var hashBound = false;
 /** The mark the bars were last drawn for; "" for none. */
 var drawnMark = "";
@@ -27655,7 +27900,7 @@ var drawnMark = "";
 function bindHashRedraw(ctx) {
 	if (hashBound) return;
 	hashBound = true;
-	window.addEventListener(EVENT_HASHCHANGE$3, () => {
+	window.addEventListener(EVENT_HASHCHANGE$4, () => {
 		if ((readDynamicCollectionMark(window.location.hash) ?? "") !== drawnMark) mountPlaylistBar({
 			...ctx,
 			search: window.location.search
@@ -27852,7 +28097,7 @@ var ARIA_QUEUE = "Collection queue";
 var POSITION_SEPARATOR = " / ";
 var INDEX_NOT_FOUND = -1;
 var POSITION_BASE = 1;
-var EVENT_HASHCHANGE$2 = "hashchange";
+var EVENT_HASHCHANGE$3 = "hashchange";
 var EVENT_CLICK$3 = "click";
 var MOUSE_BUTTON_PRIMARY = 0;
 var QUEUE_GAP_PX = 8;
@@ -28035,9 +28280,9 @@ function CollectionQueue(props) {
 		const onHashChange = () => {
 			setHash(readLocationHash());
 		};
-		window.addEventListener(EVENT_HASHCHANGE$2, onHashChange);
+		window.addEventListener(EVENT_HASHCHANGE$3, onHashChange);
 		return () => {
-			window.removeEventListener(EVENT_HASHCHANGE$2, onHashChange);
+			window.removeEventListener(EVENT_HASHCHANGE$3, onHashChange);
 		};
 	}, []);
 	const queue = readQueue(props.postId, hash);
@@ -29436,8 +29681,9 @@ function placePanel(panel, flexi) {
 	applyStickyTop(panel);
 	flexi.style.setProperty(STICKY_TOP_VAR, panel.style.getPropertyValue(STICKY_TOP_VAR));
 	const media = findMediaWrapper(flexi, POST_ACTIONS_ID);
-	if (media !== null) media.after(panel);
-	else flexi.append(panel);
+	if (media !== null) {
+		if (media.nextElementSibling !== panel) media.after(panel);
+	} else if (flexi.lastElementChild !== panel) flexi.append(panel);
 	markLargePicture(flexi);
 }
 function bindLayout(panel, flexi) {
@@ -29707,7 +29953,6 @@ var CLASS_ERROR = "rdw-search-tools-save-error";
 var CLASS_SAVED = "rdw-search-tools-saved";
 var SAVED_NOTE = "Saved to Collections";
 /** `sort:score:desc`, `score:>=10`: a filter, not a tag. */
-var FILTER_MARK = ":";
 var TOKEN_SPLIT = /\s+/;
 var NON_TAG_TOKENS = [
 	"(",
@@ -29744,7 +29989,7 @@ function storedQuery(collection) {
 function readSavableQuery(tags) {
 	const query = withoutSortRandom(tags);
 	if (isUnfilteredQuery(query)) return null;
-	if (!query.split(TOKEN_SPLIT).some((token) => !NON_TAG_TOKENS.includes(token) && !token.includes(FILTER_MARK))) return null;
+	if (!query.split(TOKEN_SPLIT).some((token) => !NON_TAG_TOKENS.includes(token) && !isMetatag(token))) return null;
 	if (parsePlaylistQuery(query) !== null) return null;
 	const artistTags = listArtistTags();
 	if (isFullUpdatesQuery(query, artistTags) || isPartialUpdatesQuery(query, artistTags) || findFeedGroupIndex(query, artistTags, getUpdatesGroupSize()) >= 0) return null;
@@ -30037,10 +30282,11 @@ var TOKEN_SPLIT_RE = /\s+/;
 var MULTI_SPACE_RE = /\s+/g;
 var POLL_INTERVAL_MS = 700;
 var NAV_DEBOUNCE_MS = 400;
-var META_SEP = ":";
 var SCORE_TOKEN_PREFIX = "score:>=";
 var SCORE_TOKEN_RE = /^score:>=(\d+)$/;
 var SORT_TOKEN_PREFIX = "sort:";
+/** The site's default order, spelled out. */
+var SORT_NEWEST_TOKEN = "sort:id:desc";
 var MEDIA_VIDEO = "video";
 var MEDIA_IMAGES = `-${MEDIA_VIDEO}`;
 var TAG_TYPE_CLASS_PREFIX = "tag-type-";
@@ -30119,7 +30365,7 @@ var SORT_OPTIONS = [
 		token: "sort:random"
 	}
 ];
-var SORT_TOKEN_TO_MODE = /* @__PURE__ */ new Map();
+var SORT_TOKEN_TO_MODE = /* @__PURE__ */ new Map([[SORT_NEWEST_TOKEN, "newest"]]);
 for (const option of SORT_OPTIONS) if (option.token !== null) SORT_TOKEN_TO_MODE.set(option.token, option.value);
 var SEARCH_ICON_MASK = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E\") center / contain no-repeat";
 /** The width the skin gives the sidebar (site-skin.ts); the panel is drawn for it. */
@@ -30265,63 +30511,84 @@ function bareTag(token) {
 	return token;
 }
 function normalizeTagKey(raw) {
-	return raw.trim().toLowerCase().replaceAll(" ", "_");
+	return decodeTagEntities(raw.trim()).toLowerCase().replaceAll(" ", "_");
 }
-function isMediaToken(token) {
-	return token === MEDIA_VIDEO || token === MEDIA_IMAGES;
+var CONTROL_MEDIA = "media";
+var CONTROL_SORT = "sort";
+var CONTROL_SCORE = "score";
+function scoreOfToken(token) {
+	const raw = SCORE_TOKEN_RE.exec(token)?.[1];
+	const value = raw === void 0 ? 0 : Number(raw);
+	return Number.isFinite(value) && value > 0 ? value : null;
 }
-function isSortToken(token) {
-	return bareTag(token).startsWith(SORT_TOKEN_PREFIX);
+/**
+* The control that can show exactly this token. Null for one that only looks
+* alike (`sort:width:desc`, `score:<5`, `-score:>=10`): a control that took it
+* for its own would drop it or turn its meaning over.
+*/
+function controlOfToken(token) {
+	if (token === MEDIA_VIDEO || token === MEDIA_IMAGES) return CONTROL_MEDIA;
+	if (SORT_TOKEN_TO_MODE.has(token)) return CONTROL_SORT;
+	return scoreOfToken(token) === null ? null : CONTROL_SCORE;
 }
-function isScoreToken(token) {
-	return SCORE_TOKEN_RE.test(bareTag(token));
+/** Places of the tokens between a "(" and its ")", the brackets included. */
+function placesInGroups(tokens) {
+	const inside = /* @__PURE__ */ new Set();
+	const opened = [];
+	tokens.forEach((token, index) => {
+		if (bareTag(token) === "(") opened.push(index);
+		else if (token === ")") {
+			const start = opened.pop();
+			for (let place = start ?? index + 1; place <= index; place += 1) inside.add(place);
+		}
+	});
+	return inside;
 }
-function isControlledToken(token) {
-	return isMediaToken(token) || isSortToken(token) || isScoreToken(token);
+/**
+* For every token the control it belongs to, or null. What stands in brackets
+* belongs to the user: `( video ~ 3d )` is no choice of Media.
+*/
+function readControls(tokens) {
+	const inGroups = placesInGroups(tokens);
+	return tokens.map((token, index) => inGroups.has(index) ? null : controlOfToken(token));
 }
-function isMetaToken(token) {
-	return bareTag(token).includes(META_SEP);
+function tokensOfControl(tokens, control) {
+	const controls = readControls(tokens);
+	return tokens.filter((_, index) => controls[index] === control);
 }
 function readMediaMode(tokens) {
-	let hasVideo = false;
-	let hasImages = false;
-	for (const token of tokens) if (token === MEDIA_VIDEO) hasVideo = true;
-	else if (token === MEDIA_IMAGES) hasImages = true;
-	if (hasVideo) return "videos";
-	if (hasImages) return "images";
-	return "all";
+	const own = tokensOfControl(tokens, CONTROL_MEDIA);
+	if (own.includes(MEDIA_VIDEO)) return "videos";
+	return own.length > 0 ? "images" : "all";
 }
 function readSortMode(tokens) {
-	for (const token of tokens) {
-		const mode = SORT_TOKEN_TO_MODE.get(bareTag(token));
-		if (mode !== void 0) return mode;
-	}
-	return "newest";
+	const own = tokensOfControl(tokens, CONTROL_SORT)[0];
+	return (own === void 0 ? void 0 : SORT_TOKEN_TO_MODE.get(own)) ?? "newest";
 }
 function readMinScore(tokens) {
-	for (const token of tokens) {
-		const match = SCORE_TOKEN_RE.exec(bareTag(token));
-		if (match === null) continue;
-		const raw = match[1];
-		if (raw === void 0) continue;
-		const value = Number(raw);
-		if (Number.isFinite(value) && value > 0) return value;
-	}
-	return null;
+	const own = tokensOfControl(tokens, CONTROL_SCORE)[0];
+	return own === void 0 ? null : scoreOfToken(own);
 }
-function freeTokens(tokens) {
-	return tokens.filter((token) => !isControlledToken(token));
+function mediaTokenForMode(mode) {
+	if (mode === "images") return MEDIA_IMAGES;
+	return mode === "videos" ? MEDIA_VIDEO : null;
 }
 function sortTokenForMode(mode) {
 	return SORT_OPTIONS.find((entry) => entry.value === mode)?.token ?? null;
 }
-function buildTokenSet(current, media, sort, minScore) {
-	const next = freeTokens(current);
-	if (media === "images") next.push(MEDIA_IMAGES);
-	else if (media === "videos") next.push(MEDIA_VIDEO);
-	const sortToken = sortTokenForMode(sort);
-	if (sortToken !== null) next.push(sortToken);
-	if (minScore !== null && minScore > 0) next.push(`${SCORE_TOKEN_PREFIX}${String(minScore)}`);
+/**
+* The search without any order of its own, one no option stands for included:
+* the chosen order takes its place, two of them make no sense.
+*/
+function withoutOrder(tokens) {
+	const inGroups = placesInGroups(tokens);
+	return tokens.filter((token, index) => inGroups.has(index) || !token.startsWith(SORT_TOKEN_PREFIX));
+}
+/** The search with the token of one control changed; all the rest stays as typed. */
+function replaceControl(tokens, control, nextToken) {
+	const controls = readControls(tokens);
+	const next = tokens.filter((_, index) => controls[index] !== control);
+	if (nextToken !== null) next.push(nextToken);
 	return next;
 }
 function navigateTokens(tokens) {
@@ -30511,12 +30778,13 @@ function chipsSignature(chips) {
 }
 function buildChipModels(tokens) {
 	const tagTypes = buildSidebarTagTypes();
+	const controls = readControls(tokens);
 	const chips = [];
 	let index = 0;
 	while (index < tokens.length) {
 		const token = tokens[index];
 		if (token === void 0) break;
-		if (isControlledToken(token)) {
+		if ((controls[index] ?? null) !== null) {
 			index += 1;
 			continue;
 		}
@@ -30559,7 +30827,7 @@ function buildChipModels(tokens) {
 			label: token,
 			excluded,
 			chipKind: tagType === null ? chipKindOfTag(bareTag(token)) : chipKindFromTagType(tagType),
-			title: isMetaToken(token) ? token : null
+			title: isMetatag(token) ? token : null
 		});
 		index += 1;
 	}
@@ -30595,7 +30863,7 @@ function SearchToolsPanel(props) {
 	const { input } = props;
 	const [view, setView] = useState(() => readPanelView(input.value));
 	const [scoreDraft, setScoreDraft] = useState(view.minScore);
-	useTagKindLookup(view.chips.flatMap((chip) => chip.kind === "tag" && !chip.excluded && chip.chipKind === "default" && !isMetaToken(chip.token) ? [bareTag(chip.token)] : []));
+	useTagKindLookup(view.chips.flatMap((chip) => chip.kind === "tag" && !chip.excluded && chip.chipKind === "default" && !isMetatag(chip.token) ? [bareTag(chip.token)] : []));
 	const [aiPosts, setAiPosts] = useState(() => {
 		const checkbox = findFilterAiCheckbox();
 		return checkbox === null ? null : readAiPostsMode();
@@ -30716,20 +30984,20 @@ function SearchToolsPanel(props) {
 		event.preventDefault();
 		const current = parseTokens(input.value);
 		const currentToken = current[start];
-		if (currentToken === void 0 || isMetaToken(currentToken)) return;
+		if (currentToken === void 0 || isMetatag(currentToken)) return;
 		writeTokens(replaceTokenAt(current, start, toggleExclude(currentToken)), { navigate: true });
 	};
 	const onMediaChange = (value) => {
 		const media = MEDIA_OPTIONS.find((entry) => entry.value === value)?.value;
 		if (media === void 0) return;
 		const tokens = parseTokens(input.value);
-		writeTokens(buildTokenSet(tokens, media, readSortMode(tokens), readMinScore(tokens)), { navigate: true });
+		writeTokens(replaceControl(tokens, CONTROL_MEDIA, mediaTokenForMode(media)), { navigate: true });
 	};
 	const onSortChange = (value) => {
 		const sort = SORT_OPTIONS.find((entry) => entry.value === value)?.value;
 		if (sort === void 0) return;
 		const tokens = parseTokens(input.value);
-		writeTokens(buildTokenSet(tokens, readMediaMode(tokens), sort, readMinScore(tokens)), { navigate: true });
+		writeTokens(replaceControl(withoutOrder(tokens), CONTROL_SORT, sortTokenForMode(sort)), { navigate: true });
 	};
 	const commitScore = () => {
 		const tokens = parseTokens(input.value);
@@ -30740,7 +31008,7 @@ function SearchToolsPanel(props) {
 			setScoreDraft(current);
 			return;
 		}
-		writeTokens(buildTokenSet(tokens, readMediaMode(tokens), readSortMode(tokens), minScore), { navigate: true });
+		writeTokens(replaceControl(tokens, CONTROL_SCORE, minScore === null ? null : `${SCORE_TOKEN_PREFIX}${String(minScore)}`), { navigate: true });
 	};
 	const onAiPostsChange = (value) => {
 		const mode = AI_POSTS_OPTIONS.find((entry) => entry.value === value)?.value;
@@ -30802,7 +31070,7 @@ function SearchToolsPanel(props) {
 									const variantClass = excluded ? "rdw-chip--exclude" : "rdw-chip--dot";
 									const chipKind = chip.chipKind === "default" ? chipKindOfTag(bareTag(chip.token)) : chip.chipKind;
 									const kindClass = !excluded && chipKind !== "default" ? `rdw-chip--${chipKind}` : "";
-									const toggleable = !isMetaToken(chip.token);
+									const toggleable = !isMetatag(chip.token);
 									return /* @__PURE__ */ createVNode("span", {
 										className: [
 											"rdw-chip",
@@ -31319,7 +31587,7 @@ function sidebarRowTag(row) {
 	if (href === null) return null;
 	try {
 		const tag = new URL(href, window.location.href).searchParams.get(SEARCH_PARAM_TAGS);
-		return tag === null || tag.trim().length === 0 ? null : tag.trim();
+		return tag === null || tag.trim().length === 0 ? null : decodeTagEntities(tag.trim());
 	} catch {
 		return null;
 	}
@@ -32444,35 +32712,35 @@ var followingFactory = null;
 var statsFactory = null;
 function getSettingsFactory() {
 	if (settingsFactory === null) settingsFactory = async () => {
-		const mod = await module.import('./settings-page-o6ScPMxm-CylGcJ0A.js');
+		const mod = await module.import('./settings-page-DU3rEebn-o9An_mN3.js');
 		return /* @__PURE__ */ createVNode(mod.SettingsPage, {});
 	};
 	return settingsFactory;
 }
 function getCollectionsFactory() {
 	if (collectionsFactory === null) collectionsFactory = async () => {
-		const mod = await module.import('./collections-page-zG0KPQHB-De-3t0t8.js');
+		const mod = await module.import('./collections-page-QttDh-Le-Bq93hr9C.js');
 		return /* @__PURE__ */ createVNode(mod.CollectionsPage, {});
 	};
 	return collectionsFactory;
 }
 function getFollowingFactory() {
 	if (followingFactory === null) followingFactory = async () => {
-		const mod = await module.import('./following-page-BWQPPyZ2-BHhoJhJ6.js');
+		const mod = await module.import('./following-page-TQ6l2G18-DhCli6ja.js');
 		return /* @__PURE__ */ createVNode(mod.FollowingPage, {});
 	};
 	return followingFactory;
 }
 function getStatsFactory() {
 	if (statsFactory === null) statsFactory = async () => {
-		const mod = await module.import('./stats-section-C5gVlMMi-CuLKHUZ-.js');
+		const mod = await module.import('./stats-section-DfGGh8oD-BwslwZ1K.js');
 		return /* @__PURE__ */ createVNode(mod.StatsPage, {});
 	};
 	return statsFactory;
 }
 function collectionDetailFactory(collectionId) {
 	return async () => {
-		const mod = await module.import('./collection-detail-page-hxTLnTcd-C0POBKYt.js');
+		const mod = await module.import('./collection-detail-page-CUd35PVl-p97r40lQ.js');
 		return /* @__PURE__ */ createVNode(mod.CollectionDetailPage, { collectionId }, collectionId);
 	};
 }
@@ -32552,10 +32820,12 @@ function hideRdwPage() {
 	const stray = document.getElementById(RDW_PAGE_ROOT_ID);
 	if (stray !== null) stray.remove();
 }
-var EVENT_HASHCHANGE$1 = "hashchange";
+var EVENT_HASHCHANGE$2 = "hashchange";
 var EVENT_POPSTATE = "popstate";
 var EVENT_CLICK$1 = "click";
 var HISTORY_STATE_TITLE = "";
+/** Who keeps the arrow keys from the site while a page of the script is shown. */
+var ARROW_KEYS_HOLDER = "own-page";
 var routerBound = false;
 var syncGeneration = 0;
 function ensureOwnPageStyle() {
@@ -32570,11 +32840,14 @@ async function enterRoute(route) {
 	const header = findHeader();
 	if (header === null) return;
 	document.documentElement.classList.add(RDW_OWN_PAGE_CLASS);
+	holdPostArrowKeys(ARROW_KEYS_HOLDER, true);
+	loadRecent();
 	await showRdwPage(route, header);
 	setOwnPageCurrentHighlight(menuRouteForPage(route));
 }
 function leaveRoute() {
 	document.documentElement.classList.remove(RDW_OWN_PAGE_CLASS);
+	holdPostArrowKeys(ARROW_KEYS_HOLDER, false);
 	hideRdwPage();
 	clearOwnPageCurrentHighlight();
 }
@@ -32650,7 +32923,7 @@ async function startRdwPages() {
 	installSiteMenu();
 	if (!routerBound) {
 		routerBound = true;
-		window.addEventListener(EVENT_HASHCHANGE$1, onHashChange);
+		window.addEventListener(EVENT_HASHCHANGE$2, onHashChange);
 		window.addEventListener(EVENT_POPSTATE, onPopState);
 		document.addEventListener(EVENT_CLICK$1, onDocumentClick);
 	}
@@ -32673,7 +32946,7 @@ function extractArtistTagFromLi(li) {
 		if (url.searchParams.get("s") !== "list") continue;
 		const tags = url.searchParams.get(SEARCH_PARAM_TAGS);
 		if (tags === null) continue;
-		return normalizeArtistTag(tags);
+		return normalizeArtistTag(decodeTagEntities(tags));
 	}
 	return null;
 }
@@ -32738,12 +33011,19 @@ var FOLLOW_ROWS = [
 	[SITE_SELECTORS.tagTypeCharacter, FOLLOW_KIND_CHARACTER],
 	[SITE_SELECTORS.tagTypeCopyright, FOLLOW_KIND_COPYRIGHT]
 ];
+/**
+* True when a stored tag is `tag`. Versions before the entities were decoded
+* stored "baldur&#039;s_gate": it is the same follow, not a second one.
+*/
+function isSameTag(stored, tag) {
+	return stored === tag || decodeTagEntities(stored) === tag;
+}
 function isFollowingResolved(tag) {
-	return readMergedArtistTags().includes(tag);
+	return readMergedArtistTags().some((entry) => isSameTag(entry, tag));
 }
 function followArtist(tag, kind) {
 	const current = readMergedArtistTags();
-	if (current.includes(tag)) {
+	if (current.some((entry) => isSameTag(entry, tag))) {
 		persistArtistTags(current);
 		return;
 	}
@@ -32753,7 +33033,7 @@ function followArtist(tag, kind) {
 	});
 }
 function unfollowArtist(tag) {
-	persistArtistTags(readMergedArtistTags().filter((entry) => entry !== tag));
+	persistArtistTags(readMergedArtistTags().filter((entry) => !isSameTag(entry, tag)));
 }
 function applyFollowState(button, following) {
 	button.setAttribute("aria-pressed", following ? "true" : "false");
@@ -32853,6 +33133,13 @@ var UNIT_REPLIES = "replies";
 var UPDATED_BY_CELL = 3;
 var REPLIES_CELL = 4;
 var TOPIC_ID_PARAM = "id";
+/**
+* Before a topic's id in the memory. An object puts keys that are whole
+* numbers in the order of the numbers, whatever order they were added in; with
+* a letter before them they stay in the order the topics were read in.
+*/
+var TOPIC_KEY_PREFIX = "t";
+var WHOLE_NUMBER = /^\d+$/;
 var SPACES = /\s+/g;
 var ARTIST_ROW_SELECTOR = "tr[id^=\"artist-\"]";
 /** The name of an artist row: `<a href="index.php?page=artist&s=show&id=…">name</a>`. */
@@ -32977,10 +33264,18 @@ function readForumMemory() {
 	const stored = getFeatureState(FORUM_STATE_ID);
 	return isForumMemory(stored) ? stored : null;
 }
-/** Keeps the newest entries: a topic written again moves to the end. */
+function storedTopicKey(key) {
+	return WHOLE_NUMBER.test(key) ? `${TOPIC_KEY_PREFIX}${key}` : key;
+}
+/**
+* Keeps the entries read last: a topic written again moves to the end. What
+* earlier versions stored under bare ids has no order of reading and is
+* taken as it comes, before everything read since.
+*/
 function withForumEntries(memory, entries) {
-	const next = new Map(Object.entries(memory));
-	for (const [key, signature] of entries) {
+	const next = new Map(Object.entries(memory).map(([key, signature]) => [storedTopicKey(key), signature]));
+	for (const [topic, signature] of entries) {
+		const key = storedTopicKey(topic);
 		next.delete(key);
 		next.set(key, signature);
 	}
@@ -32989,7 +33284,7 @@ function withForumEntries(memory, entries) {
 }
 /** "new" for a topic never seen, "updated" for one whose row changed, null for a read one. */
 function forumBadge(memory, key, signature) {
-	const known = memory[key];
+	const known = memory[storedTopicKey(key)] ?? memory[key];
 	if (known === void 0) return FORUM_BADGE_NEW;
 	return known === signature ? null : FORUM_BADGE_UPDATED;
 }
@@ -33101,6 +33396,7 @@ function mountForum(forum) {
 	const remember = (entries) => {
 		setFeatureState(FORUM_STATE_ID, withForumEntries(readForumMemory() ?? {}, entries));
 	};
+	const unchanged = topics.filter((topic) => forumBadge(memory, topic.key, topic.signature) === null).map((topic) => [topic.key, topic.signature]);
 	let marked = 0;
 	for (const topic of topics) {
 		const badge = forumBadge(memory, topic.key, topic.signature);
@@ -33113,7 +33409,7 @@ function mountForum(forum) {
 		const link = topic.row.querySelector(FORUM_TOPIC_LINK_SELECTOR);
 		(link?.parentElement ?? topic.row.lastElementChild)?.append(label);
 		link?.addEventListener("click", () => {
-			remember([[topic.key, topic.signature]]);
+			remember([...unchanged, [topic.key, topic.signature]]);
 		});
 	}
 	if (marked === 0) return;
@@ -33428,6 +33724,9 @@ var SIZE_UNITS = [
 ];
 var IMAGE_TYPE_PREFIX = "image/";
 var TAG_SPLIT = /\s+/;
+var EVENT_HASHCHANGE$1 = "hashchange";
+var EVENT_VISIBILITY = "visibilitychange";
+var VISIBILITY_HIDDEN = "hidden";
 /** "2.4 MB": a file size a person reads at a glance. */
 function formatFileSize(bytes) {
 	let value = Math.max(0, bytes);
@@ -33574,6 +33873,28 @@ function mountTagSets(tags) {
 	if (cell === null || cell.querySelector(`.rdw-upload-sets`) !== null) return;
 	const row = document.createElement("div");
 	row.className = UPLOAD_SETS_CLASS;
+	fillTagSets(row, tags);
+	const count = cell.querySelector(`.${UPLOAD_TAG_COUNT_CLASS}`);
+	const box = tags.parentElement?.parentElement === cell ? tags.parentElement : tags;
+	(count ?? box).after(row);
+	let drawn = JSON.stringify(usableTagSets());
+	const redraw = () => {
+		const now = JSON.stringify(usableTagSets());
+		if (now !== drawn) {
+			drawn = now;
+			fillTagSets(row, tags);
+		}
+	};
+	window.addEventListener(EVENT_HASHCHANGE$1, redraw);
+	document.addEventListener(EVENT_VISIBILITY, () => {
+		if (document.visibilityState !== VISIBILITY_HIDDEN) {
+			readFreshTagSets();
+			redraw();
+		}
+	});
+}
+function fillTagSets(row, tags) {
+	row.replaceChildren();
 	const sets = usableTagSets();
 	if (sets.length > 0) {
 		const label = document.createElement("span");
@@ -33603,9 +33924,6 @@ function mountTagSets(tags) {
 		openSettingsAt(SETTINGS_SECTION_UPLOAD);
 	});
 	row.append(edit);
-	const count = cell.querySelector(`.${UPLOAD_TAG_COUNT_CLASS}`);
-	const box = tags.parentElement?.parentElement === cell ? tags.parentElement : tags;
-	(count ?? box).after(row);
 }
 function mountGuideToggle(form) {
 	const guide = form.querySelector("td > div:has(> h3)");
@@ -34129,8 +34447,8 @@ async function startApp() {
 	await yieldToMain();
 	step("favorites sync resume", maybeResumeFavoritesSync);
 	step("stats point", recordStatsPoint);
-}var appCIDWcvjN=/*#__PURE__*/Object.freeze({__proto__:null,A:useEscape,C:FEATURES,D:fetchNextPage,E:featureSettingsGroup,F:readSiteBlacklist,I:writeSiteBlacklist,M:useTagKindLookup,N:chipKindOfTag,O:fetchArtistSnapshot,P:TAG_KIND_LOOKUP_SETTING_ID,S:isFeatureEnabled,T:SETTINGS_GROUPS,_:readViewMode,a:SETTINGS_SECTION_UPLOAD,b:applyCssOnlyFeatureEnabled,c:writeTagSets,d:FOLLOWING_VIEW_STATE_ID,f:PAGE_CENTRE_PADDING,g:isViewMode,h:VIEW_OPTIONS,i:saveBackground,j:topFavoriteTags,k:setGridFavButtonsVisible,l:navigateToRdwRoute,m:VIEW_LIST,n:clearBackground,o:TAG_SET_TAGS_MAX,p:VIEW_LABEL,r:loadBackground,s:readFreshTagSets,startApp:startApp,t:backgroundTooLarge,u:COLLECTIONS_VIEW_STATE_ID,v:writeViewMode,w:SETTINGS_GROUP,x:getFeatureChoice,y:applyCssOnlyFeatureChoice});exports("aW",appCIDWcvjN);})}}));
-System.register("./settings-page-o6ScPMxm-CylGcJ0A.js", ['./app-CIDWcvjN-BVux0Y96.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var useState,
+}var app9gUk_NLp=/*#__PURE__*/Object.freeze({__proto__:null,A:useEscape,C:FEATURES,D:fetchNextPage,E:featureSettingsGroup,F:BLACKLIST_SAVED,I:BLACKLIST_TOO_LONG,L:readSiteBlacklist,M:useTagKindLookup,N:chipKindOfTag,O:fetchArtistSnapshot,P:TAG_KIND_LOOKUP_SETTING_ID,R:writeSiteBlacklist,S:isFeatureEnabled,T:SETTINGS_GROUPS,_:readViewMode,a:SETTINGS_SECTION_UPLOAD,b:applyCssOnlyFeatureEnabled,c:writeTagSets,d:FOLLOWING_VIEW_STATE_ID,f:PAGE_CENTRE_PADDING,g:isViewMode,h:VIEW_OPTIONS,i:saveBackground,j:topFavoriteTags,k:setGridFavButtonsVisible,l:navigateToRdwRoute,m:VIEW_LIST,n:clearBackground,o:TAG_SET_TAGS_MAX,p:VIEW_LABEL,r:loadBackground,s:readFreshTagSets,startApp:startApp,t:backgroundTooLarge,u:COLLECTIONS_VIEW_STATE_ID,v:writeViewMode,w:SETTINGS_GROUP,x:getFeatureChoice,y:applyCssOnlyFeatureChoice});exports("aX",app9gUk_NLp);})}}));
+System.register("./settings-page-DU3rEebn-o9An_mN3.js", ['./app-9gUk_NLp-8Ib4-ygK.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var useState,
 useRef,
 useEffect,
 settingsSectionFromHash,
@@ -34150,7 +34468,6 @@ isFeatureEnabled,
 FEATURES,
 featureSettingsGroup,
 SETTINGS_GROUP,
-NumberField,
 setAiHiddenEverywhere,
 installSiteMenu,
 Fragment,
@@ -34178,6 +34495,7 @@ readSiteBlacklist,
 AutocompleteField,
 Chip,
 chipKindOfTag,
+NumberField,
 clearBackground,
 saveBackground,
 runFavoritesSync,
@@ -34214,13 +34532,13 @@ setTweaksEnabled,
 STICKY_TOP,
 GRID_FAV_CHECKBOX_ID,
 setGridFavButtonsEnabled,
-PLAYLIST_CHUNK_SIZE_ID,
 setPlaylistChunkSize,
 getPlaylistChunkSize,
+PLAYLIST_CHUNK_SIZE_ID,
 setFeatureEnabled,
-UPDATES_GROUP_SIZE_ID,
 setUpdatesGroupSize,
 getUpdatesGroupSize,
+UPDATES_GROUP_SIZE_ID,
 STATS_MENU_SETTING_LABEL,
 STATS_MENU_SWITCH_ID,
 STICKY_HEADER_SETTING_LABEL,
@@ -34264,15 +34582,18 @@ literal,
 IMPORT_SCHEMA_ERROR_PREFIX,
 isSiteUrl,
 stripLegacyPanelWindowSize,
+load,
 save,
 migrateMarksFavToFavs,
-load,
 FAVS_STORAGE_KEY,
 createDefaultFavs,
 parseFavsStrict,
 STORAGE_BACKUP_KEY,
 extractFavIdsFromMarks,
+removeCoverMirror,
+removeCountMirror,
 isPlaylist,
+serialize,
 gridDensityFeature,
 STATS_MENU_SETTING_ID,
 STICKY_HEADER_SETTING_ID,
@@ -34302,7 +34623,6 @@ isFeatureEnabled=module.k;
 FEATURES=module.F;
 featureSettingsGroup=module.l;
 SETTINGS_GROUP=module.m;
-NumberField=module.N;
 setAiHiddenEverywhere=module.n;
 installSiteMenu=module.o;
 Fragment=module.p;
@@ -34326,10 +34646,11 @@ IconPlus=module.H;
 createAutocompleteQuerier=module.J;
 useTagKindLookup=module.L;
 useCallback=module.M;
-readSiteBlacklist=module.O;
-AutocompleteField=module.R;
-Chip=module.U;
-chipKindOfTag=module.V;
+readSiteBlacklist=module.N;
+AutocompleteField=module.O;
+Chip=module.R;
+chipKindOfTag=module.U;
+NumberField=module.V;
 clearBackground=module.W;
 saveBackground=module.X;
 runFavoritesSync=module.Y;
@@ -34360,80 +34681,83 @@ hasApiCredentials=module.ak;
 aiHiddenEverywhere=module.al;
 takeSettingsSection=module.am;
 },function(module){
-PANEL_UI_CLASS=module.c7;
-UI_TEXT=module.bt;
-TWEAKS_SWITCH_ID=module.cK;
-setTweaksEnabled=module.cL;
-STICKY_TOP=module.aX;
-GRID_FAV_CHECKBOX_ID=module.cM;
-setGridFavButtonsEnabled=module.cN;
-PLAYLIST_CHUNK_SIZE_ID=module.cO;
+PANEL_UI_CLASS=module.cb;
+UI_TEXT=module.by;
+TWEAKS_SWITCH_ID=module.cL;
+setTweaksEnabled=module.cM;
+STICKY_TOP=module.b1;
+GRID_FAV_CHECKBOX_ID=module.cN;
+setGridFavButtonsEnabled=module.cO;
 setPlaylistChunkSize=module.cP;
-getPlaylistChunkSize=module.bm;
-setFeatureEnabled=module.cQ;
-UPDATES_GROUP_SIZE_ID=module.cR;
+getPlaylistChunkSize=module.bs;
+PLAYLIST_CHUNK_SIZE_ID=module.cQ;
+setFeatureEnabled=module.cR;
 setUpdatesGroupSize=module.cS;
-getUpdatesGroupSize=module.ag;
-STATS_MENU_SETTING_LABEL=module.cT;
-STATS_MENU_SWITCH_ID=module.cU;
-STICKY_HEADER_SETTING_LABEL=module.cV;
-STICKY_HEADER_SWITCH_ID=module.cW;
-applyStickyHeader=module.cX;
-getAppearance=module.aF;
-applyAppearanceTheme=module.aG;
-getSiteSkinCss=module.cj;
-APPEARANCE_THEME_CUSTOM=module.cY;
+getUpdatesGroupSize=module.al;
+UPDATES_GROUP_SIZE_ID=module.cT;
+STATS_MENU_SETTING_LABEL=module.cU;
+STATS_MENU_SWITCH_ID=module.cV;
+STICKY_HEADER_SETTING_LABEL=module.cW;
+STICKY_HEADER_SWITCH_ID=module.cX;
+applyStickyHeader=module.cY;
+getAppearance=module.aK;
+applyAppearanceTheme=module.aL;
+getSiteSkinCss=module.ck;
+APPEARANCE_THEME_CUSTOM=module.cZ;
 APPEARANCE_THEME_SITE=module.A;
 APPEARANCE_THEME_SITE_DARK=module.a;
-APPEARANCE_THEME_LIGHT=module.cZ;
-APPEARANCE_THEME_DARK=module.c_;
-APPEARANCE_CUSTOM_BASE_LIGHT=module.c$;
-APPEARANCE_CUSTOM_BASE_DARK=module.d0;
-clampBackgroundDim=module.d1;
-featurePanelLabel=module.d2;
-FEATURE_CHECKBOX_ID_PREFIX=module.d3;
-clearFeatureState=module.d4;
-FEATURE_CHOICE_ID_PREFIX=module.d5;
-setFeatureChoiceValue=module.d6;
-createDefaultCustomTheme=module.d7;
-AppearanceThemeSchema=module.d8;
-prepareBackgroundImageFile=module.d9;
+APPEARANCE_THEME_LIGHT=module.c_;
+APPEARANCE_THEME_DARK=module.c$;
+APPEARANCE_CUSTOM_BASE_LIGHT=module.d0;
+APPEARANCE_CUSTOM_BASE_DARK=module.d1;
+clampBackgroundDim=module.d2;
+featurePanelLabel=module.d3;
+FEATURE_CHECKBOX_ID_PREFIX=module.d4;
+clearFeatureState=module.d5;
+FEATURE_CHOICE_ID_PREFIX=module.d6;
+setFeatureChoiceValue=module.d7;
+createDefaultCustomTheme=module.d8;
+AppearanceThemeSchema=module.d9;
+prepareBackgroundImageFile=module.da;
 log=module.l;
 getSyncState=module.z;
-APPEARANCE_BACKGROUND_TOO_LARGE=module.cG;
-reloadFromStorage=module.bz;
-createDefaultStorage=module.da;
-clearStorageCache=module.db;
-clearFavsCache=module.dc;
-setAppearance=module.dd;
-lastFavoritesSyncAt=module.co;
+APPEARANCE_BACKGROUND_TOO_LARGE=module.cH;
+reloadFromStorage=module.bA;
+createDefaultStorage=module.db;
+clearStorageCache=module.dc;
+clearFavsCache=module.dd;
+setAppearance=module.de;
+lastFavoritesSyncAt=module.cl;
 loadFavSet=module.m;
 object=module.o;
-StorageSchema=module.de;
+StorageSchema=module.df;
 optional=module.g;
 string=module.s;
-FavsSchema=module.df;
-literal=module.a2;
-IMPORT_SCHEMA_ERROR_PREFIX=module.dg;
-isSiteUrl=module.$;
-stripLegacyPanelWindowSize=module.dh;
-save=module.bN;
-migrateMarksFavToFavs=module.di;
+FavsSchema=module.dg;
+literal=module.a7;
+IMPORT_SCHEMA_ERROR_PREFIX=module.dh;
+isSiteUrl=module.a1;
+stripLegacyPanelWindowSize=module.di;
 load=module.j;
-FAVS_STORAGE_KEY=module.dj;
-createDefaultFavs=module.dk;
-parseFavsStrict=module.dl;
-STORAGE_BACKUP_KEY=module.dm;
-extractFavIdsFromMarks=module.dn;
-isPlaylist=module.bB;
-gridDensityFeature=module.ax;
-STATS_MENU_SETTING_ID=module.dp;
-STICKY_HEADER_SETTING_ID=module.dq;
-getTweaksEnabled=module.a1;
-getGridFavButtonsEnabled=module.aH;
+save=module.bS;
+migrateMarksFavToFavs=module.dj;
+FAVS_STORAGE_KEY=module.dk;
+createDefaultFavs=module.dl;
+parseFavsStrict=module.dm;
+STORAGE_BACKUP_KEY=module.dn;
+extractFavIdsFromMarks=module.dp;
+removeCoverMirror=module.dq;
+removeCountMirror=module.dr;
+isPlaylist=module.bG;
+serialize=module.ak;
+gridDensityFeature=module.aC;
+STATS_MENU_SETTING_ID=module.ds;
+STICKY_HEADER_SETTING_ID=module.dt;
+getTweaksEnabled=module.a6;
+getGridFavButtonsEnabled=module.aM;
 getFeatureEnabled=module.p;
-getFeatureChoiceValue=module.cD;
-getScreenPixelSize=module.dr;
+getFeatureChoiceValue=module.cE;
+getScreenPixelSize=module.du;
 },function(module){
 formatDayTime=module.f;
 }],execute:(function(){exports("SettingsPage",SettingsPage);var GRID_FEATURE_ID = gridDensityFeature.id;
@@ -34709,7 +35033,11 @@ function AppearanceSection(props) {
 			}, storedBackgroundUrl);
 			return;
 		}
-		commitAppearance({ theme });
+		const kept = getAppearance().custom;
+		commitAppearance(kept === void 0 ? { theme } : {
+			theme,
+			custom: kept
+		});
 	}
 	function onBaseChange(value) {
 		if (value !== "light" && value !== "dark") return;
@@ -34728,8 +35056,9 @@ function AppearanceSection(props) {
 	function onBgUrlCommit(url) {
 		const trimmed = url.trim();
 		setBgUrlDraft(trimmed);
-		setImageMeta(null);
 		const base = ensureCustom(getAppearance());
+		if (trimmed === (base.backgroundImage ?? "")) return;
+		setImageMeta(null);
 		const nextCustom = {
 			base: base.base,
 			backgroundDim: clampBackgroundDim(base.backgroundDim ?? 0),
@@ -34742,7 +35071,7 @@ function AppearanceSection(props) {
 		commitAppearance({
 			theme: APPEARANCE_THEME_CUSTOM,
 			custom: nextCustom
-		});
+		}, trimmed.length > 0 ? null : storedBackgroundUrl);
 	}
 	function onDimChange(raw) {
 		const dim = clampBackgroundDim(raw);
@@ -35003,9 +35332,12 @@ var SECTION_CLASS$5 = "rdw-blacklist";
 var CHIPS_CLASS = "rdw-blacklist-chips";
 var ADD_ROW_CLASS = "rdw-blacklist-add-row";
 var HINT_CLASS$3 = "rdw-blacklist-hint";
+var ERROR_CLASS = "rdw-blacklist-error";
 var ADD_LABEL$1 = "Add a tag";
 var ADD_BUTTON = "Add";
 var PERMANENT_HINT = "Stored in this browser's site cookie. The list in your account settings is not changed and may overwrite this one after you log in again.";
+var TOO_LONG_MESSAGE = "Not saved: the list is too long. The site keeps it in a cookie, and a browser holds about 4 KB in one. Remove some tags to make room.";
+var REFUSED_MESSAGE = "Not saved: the browser did not accept the site's cookie. Check that cookies are allowed for this site.";
 var ADD_INPUT_ID = "rdw-blacklist-add";
 var TAG_SPLIT_PATTERN = /[, ]+/;
 /** Layout CSS for the blacklist section (chips come from kit Chip). */
@@ -35039,6 +35371,11 @@ var BLACKLIST_SECTION_CSS = `
   color: var(--rdw-muted);
   font-size: 12px;
 }
+.${SECTION_CLASS$5} .${ERROR_CLASS} {
+  margin: 0;
+  color: var(--rdw-danger);
+  font-size: 12px;
+}
 `.trim();
 function parseAddTokens(raw) {
 	const result = [];
@@ -35049,14 +35386,17 @@ function parseAddTokens(raw) {
 	}
 	return result;
 }
+/** Writes the list; the words of why it was not saved, or "" when it was. */
 function persistTags(tags) {
-	writeSiteBlacklist([...tags]);
-	return readSiteBlacklist();
+	const result = writeSiteBlacklist([...tags]);
+	if (result === "saved") return "";
+	return result === "too-long" ? TOO_LONG_MESSAGE : REFUSED_MESSAGE;
 }
 function BlacklistSection(props = {}) {
 	const includeHeading = props.includeHeading !== false;
 	const [tags, setTags] = useState(() => readSiteBlacklist());
 	const [draft, setDraft] = useState("");
+	const [error, setError] = useState("");
 	const [suggestions, setSuggestions] = useState([]);
 	const querierRef = useRef(createAutocompleteQuerier());
 	useTagKindLookup(tags);
@@ -35069,10 +35409,12 @@ function BlacklistSection(props = {}) {
 	const addTokens = useCallback(() => {
 		const tokens = parseAddTokens(draft);
 		if (tokens.length === 0) return;
-		setTags(persistTags([...readSiteBlacklist(), ...tokens]));
-		setDraft("");
+		const failure = persistTags([...readSiteBlacklist(), ...tokens]);
+		setTags(readSiteBlacklist());
+		setError(failure);
 		setSuggestions([]);
 		querierRef.current.cancel();
+		if (failure.length === 0) setDraft("");
 	}, [draft]);
 	return /* @__PURE__ */ createVNode(Fragment, { children: [/* @__PURE__ */ createVNode("style", { children: BLACKLIST_SECTION_CSS }), /* @__PURE__ */ createVNode("section", {
 		className: `rdw-section ${SECTION_CLASS$5}`,
@@ -35091,6 +35433,7 @@ function BlacklistSection(props = {}) {
 					suggestions,
 					onChange: (value) => {
 						setDraft(value);
+						setError("");
 						querierRef.current.query(value, setSuggestions);
 					},
 					onSelect: () => {
@@ -35103,6 +35446,11 @@ function BlacklistSection(props = {}) {
 					children: ADD_BUTTON
 				})]
 			}),
+			error.length > 0 ? /* @__PURE__ */ createVNode("p", {
+				className: ERROR_CLASS,
+				role: "alert",
+				children: error
+			}) : null,
 			/* @__PURE__ */ createVNode("ul", {
 				className: CHIPS_CLASS,
 				children: tags.map((tag) => /* @__PURE__ */ createVNode("li", { children: /* @__PURE__ */ createVNode(Chip, {
@@ -35111,7 +35459,8 @@ function BlacklistSection(props = {}) {
 					kind: chipKindOfTag(tag),
 					onRemove: () => {
 						const next = readSiteBlacklist().filter((entry) => entry !== tag);
-						setTags(persistTags(next));
+						setError(persistTags(next));
+						setTags(readSiteBlacklist());
 					}
 				}) }, tag))
 			}),
@@ -35331,11 +35680,31 @@ function storageWithoutMarkFavs(storage) {
 		marks: stripped.marks
 	};
 }
+/** The query of every saved search, by id. */
+function queriesById(storage) {
+	const queries = /* @__PURE__ */ new Map();
+	for (const collection of storage.collections) if (!isPlaylist(collection)) queries.set(collection.id, collection.query ?? serialize(collection.tags));
+	return queries;
+}
+/**
+* The covers and counts beside the storage are of the queries this browser
+* had. A card reads them first, so those of a query the import changed go.
+*/
+function forgetChangedQueries(before, after) {
+	const previous = queriesById(before);
+	const current = queriesById(after);
+	for (const id of /* @__PURE__ */ new Set([...previous.keys(), ...current.keys()])) if (previous.get(id) !== current.get(id)) {
+		removeCoverMirror(id);
+		removeCountMirror(id);
+	}
+}
 async function applyImportedState(storage, favs, background, applyBackground, applyFavs) {
 	await snapshotCurrentToBackupKey();
 	const storageToWrite = applyFavs ? storage : storageWithoutMarkFavs(storage);
 	const stripped = stripLegacyPanelWindowSize(storageToWrite);
+	const before = load();
 	save(stripped.data);
+	forgetChangedQueries(before, stripped.data);
 	if (applyFavs && favs !== void 0) writeFavsForBackup(favs);
 	if (applyBackground) await writeBackgroundForBackup(background);
 	migrateMarksFavToFavs();
@@ -36834,6 +37203,34 @@ function SettingsSection(props) {
 		}), props.children]
 	});
 }
+/**
+* A number kept in the settings. What is typed stays as it is typed, an empty
+* field too, and is stored at once within its bounds; on leaving the field it
+* shows what is stored.
+*/
+function StoredNumberRow(props) {
+	const [shown, setShown] = useState(props.read);
+	return /* @__PURE__ */ createVNode("div", {
+		className: PANEL_UI_CLASS.settingsRow,
+		onFocusOut: () => {
+			setShown(props.read());
+		},
+		children: [/* @__PURE__ */ createVNode(NumberField, {
+			id: props.id,
+			label: props.label,
+			value: shown,
+			min: props.min,
+			step: 1,
+			onChange: (value) => {
+				setShown(value);
+				props.store(Math.min(Math.floor(value ?? 0), Number.MAX_SAFE_INTEGER));
+			}
+		}), /* @__PURE__ */ createVNode("p", {
+			className: PANEL_UI_CLASS.settingsCaption,
+			children: props.caption
+		})]
+	});
+}
 /** The switches of the features of one group, each with its list of options. */
 function FeatureRows(props) {
 	const [, bump] = useState(0);
@@ -36893,8 +37290,6 @@ function FeatureRows(props) {
 }
 function SettingsPage() {
 	const [tweaks, setTweaks] = useState(() => getTweaksEnabled());
-	const [updatesGroup, setUpdatesGroup] = useState(() => getUpdatesGroupSize());
-	const [playlistChunk, setPlaylistChunk] = useState(() => getPlaylistChunkSize());
 	const [gridFavEnabled, setGridFavEnabled] = useState(() => getGridFavButtonsEnabled());
 	const [statsMenu, setStatsMenu] = useState(() => getFeatureEnabled(STATS_MENU_SETTING_ID, true));
 	const [aiEverywhere, setAiEverywhere] = useState(() => aiHiddenEverywhere());
@@ -36906,15 +37301,15 @@ function SettingsPage() {
 	const [noMatch, setNoMatch] = useState(false);
 	const [active, setActive] = useState(SECTION_APPEARANCE);
 	const [asked] = useState(() => takeSettingsSection());
+	const scrollTo = (id) => {
+		if (id === null) return;
+		const target = rootRef.current?.querySelector(`[${SECTION_ID_ATTR}="${CSS.escape(id)}"]`);
+		if (target instanceof HTMLElement && typeof target.scrollIntoView === "function") {
+			target.scrollIntoView({ block: "start" });
+			setActive(id);
+		}
+	};
 	useEffect(() => {
-		const scrollTo = (id) => {
-			if (id === null) return;
-			const target = rootRef.current?.querySelector(`[${SECTION_ID_ATTR}="${CSS.escape(id)}"]`);
-			if (target instanceof HTMLElement && typeof target.scrollIntoView === "function") {
-				target.scrollIntoView({ block: "start" });
-				setActive(id);
-			}
-		};
 		scrollTo(settingsSectionFromHash(window.location.hash) ?? asked);
 		const onHash = () => {
 			scrollTo(settingsSectionFromHash(window.location.hash));
@@ -36971,22 +37366,13 @@ function SettingsPage() {
 				}
 			})
 		})] }),
-		[SETTINGS_GROUP.feed]: /* @__PURE__ */ createVNode("div", {
-			className: PANEL_UI_CLASS.settingsRow,
-			children: [/* @__PURE__ */ createVNode(NumberField, {
-				id: UPDATES_GROUP_SIZE_ID,
-				label: UPDATES_GROUP_SIZE_LABEL,
-				value: updatesGroup,
-				min: 0,
-				step: 1,
-				onChange: (value) => {
-					setUpdatesGroupSize(value ?? 0);
-					setUpdatesGroup(getUpdatesGroupSize());
-				}
-			}), /* @__PURE__ */ createVNode("p", {
-				className: PANEL_UI_CLASS.settingsCaption,
-				children: UPDATES_GROUP_SIZE_HINT
-			})]
+		[SETTINGS_GROUP.feed]: /* @__PURE__ */ createVNode(StoredNumberRow, {
+			id: UPDATES_GROUP_SIZE_ID,
+			label: UPDATES_GROUP_SIZE_LABEL,
+			caption: UPDATES_GROUP_SIZE_HINT,
+			min: 0,
+			read: getUpdatesGroupSize,
+			store: setUpdatesGroupSize
 		}),
 		[SETTINGS_GROUP.ai]: /* @__PURE__ */ createVNode("div", {
 			className: PANEL_UI_CLASS.settingsRow,
@@ -37018,22 +37404,13 @@ function SettingsPage() {
 				children: TAG_KIND_LOOKUP_CAPTION
 			})]
 		}),
-		[SETTINGS_GROUP.collections]: /* @__PURE__ */ createVNode("div", {
-			className: PANEL_UI_CLASS.settingsRow,
-			children: [/* @__PURE__ */ createVNode(NumberField, {
-				id: PLAYLIST_CHUNK_SIZE_ID,
-				label: UI_TEXT.playlistChunkSizeLabel,
-				value: playlistChunk,
-				min: 1,
-				step: 1,
-				onChange: (value) => {
-					setPlaylistChunkSize(value ?? 0);
-					setPlaylistChunk(getPlaylistChunkSize());
-				}
-			}), /* @__PURE__ */ createVNode("p", {
-				className: PANEL_UI_CLASS.settingsCaption,
-				children: PART_SIZE_CAPTION
-			})]
+		[SETTINGS_GROUP.collections]: /* @__PURE__ */ createVNode(StoredNumberRow, {
+			id: PLAYLIST_CHUNK_SIZE_ID,
+			label: UI_TEXT.playlistChunkSizeLabel,
+			caption: PART_SIZE_CAPTION,
+			min: 1,
+			read: getPlaylistChunkSize,
+			store: setPlaylistChunkSize
 		})
 	};
 	const featuresOf = (group) => FEATURES.filter((feature) => !PAGE_FEATURE_SKIP.has(feature.id) && featureSettingsGroup(feature.id) === group);
@@ -37119,6 +37496,9 @@ function SettingsPage() {
 	const navItem = (entry) => /* @__PURE__ */ createVNode("li", { children: /* @__PURE__ */ createVNode("a", {
 		className: `${NAV_LINK_CLASS} rdw-kit-focusable`,
 		href: settingsSectionHash(entry.id),
+		onClick: (event) => {
+			if (!(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) && settingsSectionFromHash(window.location.hash) === entry.id) scrollTo(entry.id);
+		},
 		...active === entry.id ? { "aria-current": "true" } : {},
 		children: entry.title
 	}) }, entry.id);
@@ -37203,7 +37583,7 @@ function SettingsPage() {
 		]
 	});
 }})}}));
-System.register("./collections-page-zG0KPQHB-De-3t0t8.js", ['./___monkey.entry.js','./app-CIDWcvjN-BVux0Y96.js','./filter-terms-n65nstSi-xZJ-8D9E.js'],(function(exports){'use strict';var reloadFromStorage,
+System.register("./collections-page-QttDh-Le-Bq93hr9C.js", ['./___monkey.entry.js','./app-9gUk_NLp-8Ib4-ygK.js','./filter-terms-CxmDU9xp-73XfZc8-.js'],(function(exports){'use strict';var reloadFromStorage,
 load,
 listCollectionGroups,
 UI_TEXT,
@@ -37275,36 +37655,36 @@ GroupDialogs,
 matchesAnyTerm,
 filterTerms,
 COLLECTION_TERM_SEPARATOR;return{setters:[function(module){
-reloadFromStorage=module.bz;
+reloadFromStorage=module.bA;
 load=module.j;
-listCollectionGroups=module.ds;
-UI_TEXT=module.bt;
+listCollectionGroups=module.dv;
+UI_TEXT=module.by;
 setFeatureState=module.k;
-deleteCollection=module.bP;
-deleteCollectionGroup=module.dt;
-renameCollectionGroup=module.du;
-setCollectionGroup=module.dv;
-createCollectionGroup=module.dw;
-resolveCollectionKind=module.dx;
-STICKY_TOP=module.aX;
+deleteCollection=module.bU;
+deleteCollectionGroup=module.dw;
+renameCollectionGroup=module.dx;
+setCollectionGroup=module.dy;
+createCollectionGroup=module.dz;
+resolveCollectionKind=module.dA;
+STICKY_TOP=module.b1;
 RDW_THEME_ATTR=module.R;
-APPEARANCE_THEME_CUSTOM=module.cY;
-isUnfilteredQuery=module.bC;
-dynamicHasNew=module.dy;
-createDynamicCollection=module.bu;
-createPlaylist=module.cg;
-buildSearchUrl=module.bW;
-setDynamicCover=module.bE;
-setDynamicPostCount=module.bF;
-setDynamicNewest=module.bG;
-COLLECTION_KIND_POSTS=module.cw;
-collectionDetailHash=module.ct;
-readCoverMirror=module.dz;
-COLLECTION_KIND_SEARCH=module.ae;
-extractPostIdFromThumb=module.aj;
-readCountMirror=module.dA;
-dynamicCollectionMarkHash=module.bO;
-serialize=module.af;
+APPEARANCE_THEME_CUSTOM=module.cZ;
+isUnfilteredQuery=module.bH;
+dynamicHasNew=module.dB;
+createDynamicCollection=module.bz;
+createPlaylist=module.a3;
+buildSearchUrl=module.b_;
+setDynamicCover=module.bJ;
+setDynamicPostCount=module.bK;
+setDynamicNewest=module.bL;
+COLLECTION_KIND_POSTS=module.cx;
+collectionDetailHash=module.cu;
+readCoverMirror=module.dC;
+COLLECTION_KIND_SEARCH=module.aj;
+extractPostIdFromThumb=module.ao;
+readCountMirror=module.dD;
+dynamicCollectionMarkHash=module.bT;
+serialize=module.ak;
 getFeatureState=module.t;
 },function(module){
 useState=module.u;
@@ -37435,6 +37815,8 @@ async function runCollectionsCheck(collections, onProgress, isCancelled) {
 	};
 }
 var EVENT_PAGESHOW = "pageshow";
+var EVENT_VISIBILITY = "visibilitychange";
+var VISIBILITY_HIDDEN = "hidden";
 var PAGE_CLASS = "rdw-collections-page";
 var HEADER_CLASS = "rdw-collections-header";
 var TOOLBAR_CLASS = "rdw-collections-toolbar";
@@ -38287,6 +38669,10 @@ function NewCollectionDialog(props) {
 	});
 }
 function CollectionsPage() {
+	const [, setRevision] = useState(() => {
+		reloadFromStorage();
+		return 0;
+	});
 	const [filter, setFilter] = useState(FILTER_ALL);
 	const [nameQuery, setNameQuery] = useState("");
 	const [view, setView] = useState(() => readViewMode(COLLECTIONS_VIEW_STATE_ID));
@@ -38297,11 +38683,10 @@ function CollectionsPage() {
 	const [queryDraft, setQueryDraft] = useState("");
 	const [formError, setFormError] = useState("");
 	const [formErrorField, setFormErrorField] = useState(FIELD_NAME);
-	const [, setRevision] = useState(0);
 	const [selecting, setSelecting] = useState(false);
 	const [selectedIds, setSelectedIds] = useState([]);
 	const [confirmOpen, setConfirmOpen] = useState(false);
-	const [groupTab, setGroupTab] = useState("");
+	const [chosenTab, setGroupTab] = useState("");
 	const [groupRequest, setGroupRequest] = useState(null);
 	const [dragId, setDragId] = useState(null);
 	const [deleteOne, setDeleteOne] = useState(null);
@@ -38338,17 +38723,21 @@ function CollectionsPage() {
 		setQueryDraft("");
 	}, []);
 	useEffect(() => {
-		const onPageShow = () => {
+		const onReturn = () => {
+			if (document.visibilityState === VISIBILITY_HIDDEN) return;
 			reloadFromStorage();
 			setRevision((value) => value + 1);
 		};
-		window.addEventListener(EVENT_PAGESHOW, onPageShow);
+		window.addEventListener(EVENT_PAGESHOW, onReturn);
+		document.addEventListener(EVENT_VISIBILITY, onReturn);
 		return () => {
-			window.removeEventListener(EVENT_PAGESHOW, onPageShow);
+			window.removeEventListener(EVENT_PAGESHOW, onReturn);
+			document.removeEventListener(EVENT_VISIBILITY, onReturn);
 		};
 	}, []);
 	const collections = load().collections;
 	const groups = listCollectionGroups();
+	const groupTab = chosenTab === "\0none" || groups.includes(chosenTab) ? chosenTab : "";
 	const visible = sortCollections(visibleCollections(collections, filter, nameQuery), sort).filter((collection) => inGroupTab(collection.group, groupTab));
 	const moveToGroup = (ids, name) => {
 		setCollectionGroup(ids, name);
@@ -38399,8 +38788,9 @@ function CollectionsPage() {
 			return;
 		}
 		const name = nameDraft.trim();
-		if (newKind === KIND_DYNAMIC) createDynamicCollection(name, queryDraft);
-		else createPlaylist(name);
+		const created = newKind === KIND_DYNAMIC ? createDynamicCollection(name, queryDraft) : createPlaylist(name);
+		if (groupTab !== "" && groupTab !== "\0none") setCollectionGroup([created.id], groupTab);
+		if (!nameMatchesFilter(name, nameQuery)) setNameQuery("");
 		setFilter((current) => filterAfterCreate(newKind, current));
 		closeDialog();
 		setRevision((value) => value + 1);
@@ -38704,7 +39094,7 @@ function CollectionsPage() {
 		]
 	});
 }})}}));
-System.register("./following-page-BWQPPyZ2-BHhoJhJ6.js", ['./___monkey.entry.js','./app-CIDWcvjN-BVux0Y96.js','./filter-terms-n65nstSi-xZJ-8D9E.js'],(function(exports){'use strict';var reloadFromStorage,
+System.register("./following-page-TQ6l2G18-DhCli6ja.js", ['./___monkey.entry.js','./app-9gUk_NLp-8Ib4-ygK.js','./filter-terms-CxmDU9xp-73XfZc8-.js'],(function(exports){'use strict';var reloadFromStorage,
 getSeenPostId,
 listFollowGroups,
 followKindOf,
@@ -38777,37 +39167,37 @@ GroupDialogs,
 matchesAnyTerm,
 inGroupTab,
 ARTIST_TERM_SEPARATOR;return{setters:[function(module){
-reloadFromStorage=module.bz;
-getSeenPostId=module.aP;
-listFollowGroups=module.dB;
-followKindOf=module.cn;
-FOLLOW_KIND_ARTIST=module.aJ;
-ARTISTS_EMPTY_HINT=module.dC;
-ARTISTS_EMPTY_TITLE=module.dD;
+reloadFromStorage=module.bA;
+getSeenPostId=module.aU;
+listFollowGroups=module.dE;
+followKindOf=module.cp;
+FOLLOW_KIND_ARTIST=module.aO;
+ARTISTS_EMPTY_HINT=module.dF;
+ARTISTS_EMPTY_TITLE=module.dG;
 SEARCH_PATH=module.T;
 SEARCH_PARAM_PAGE=module.O;
-SEARCH_PAGE=module.cE;
-SEARCH_SECTION=module.cu;
-ARTIST_FILTER_LABEL=module.dE;
-ARTIST_FILTER_ID=module.dF;
-FOLLOW_KIND_CHARACTER=module.aK;
-FOLLOW_KIND_COPYRIGHT=module.aL;
-UI_TEXT=module.bt;
-deleteFollowGroup=module.dG;
-renameFollowGroup=module.dH;
-setFollowGroup=module.dI;
-createFollowGroup=module.dJ;
-removeArtist=module.dK;
+SEARCH_PAGE=module.cF;
+SEARCH_SECTION=module.cv;
+ARTIST_FILTER_LABEL=module.dH;
+ARTIST_FILTER_ID=module.dI;
+FOLLOW_KIND_CHARACTER=module.aP;
+FOLLOW_KIND_COPYRIGHT=module.aQ;
+UI_TEXT=module.by;
+deleteFollowGroup=module.dJ;
+renameFollowGroup=module.dK;
+setFollowGroup=module.dL;
+createFollowGroup=module.dM;
+removeArtist=module.dN;
 load=module.j;
-STICKY_TOP=module.aX;
+STICKY_TOP=module.b1;
 RDW_THEME_ATTR=module.R;
-APPEARANCE_THEME_CUSTOM=module.cY;
-buildSearchUrl=module.bW;
-TAG_TYPE_INCLUDE=module.cv;
-removeArtists=module.dL;
-rememberArtistSnapshot=module.bh;
+APPEARANCE_THEME_CUSTOM=module.cZ;
+buildSearchUrl=module.b_;
+TAG_TYPE_INCLUDE=module.cw;
+removeArtists=module.dO;
+rememberArtistSnapshot=module.bm;
 log=module.l;
-addArtists=module.dM;
+addArtists=module.dP;
 },function(module){
 useState=module.u;
 useRef=module.a;
@@ -38840,7 +39230,7 @@ IconButton=module.I;
 IconX=module.G;
 alignSiteAiFilter=module.aw;
 fetchArtistSnapshot=module.aH;
-AutocompleteField=module.R;
+AutocompleteField=module.O;
 FOLLOWING_VIEW_STATE_ID=module.aI;
 readViewMode=module.aC;
 },function(module){
@@ -39991,7 +40381,7 @@ function FollowingPage() {
 		]
 	});
 }})}}));
-System.register("./filter-terms-n65nstSi-xZJ-8D9E.js", ['./app-CIDWcvjN-BVux0Y96.js'],(function(exports){'use strict';var useState,
+System.register("./filter-terms-CxmDU9xp-73XfZc8-.js", ['./app-9gUk_NLp-8Ib4-ygK.js'],(function(exports){'use strict';var useState,
 useContext,
 OverlayInPlace,
 useRef,
@@ -40944,7 +41334,7 @@ function matchesAnyTerm(texts, terms) {
 	const lowered = texts.map((text) => text.toLowerCase());
 	return terms.some((term) => lowered.some((text) => text.includes(term)));
 }})}}));
-System.register("./stats-section-C5gVlMMi-CuLKHUZ-.js", ['./app-CIDWcvjN-BVux0Y96.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var createVNode,
+System.register("./stats-section-DfGGh8oD-BwslwZ1K.js", ['./app-9gUk_NLp-8Ib4-ygK.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var createVNode,
 Card,
 useState,
 useEffect,
@@ -40975,10 +41365,10 @@ Button=module.B;
 readFavoriteIndex=module.aO;
 topFavoriteTags=module.aP;
 },function(module){
-PANEL_UI_CLASS=module.c7;
+PANEL_UI_CLASS=module.cb;
 loadFavSet=module.m;
 load=module.j;
-resolveCollectionKind=module.dx;
+resolveCollectionKind=module.dA;
 getFeatureState=module.t;
 object=module.o;
 number=module.n;
@@ -40986,7 +41376,7 @@ optional=module.g;
 string=module.s;
 int=module.i;
 setFeatureState=module.k;
-FETCH_CREDENTIALS=module.a0;
+FETCH_CREDENTIALS=module.a4;
 SEARCH_PATH=module.T;
 SEARCH_PARAM_PAGE=module.O;
 },function(module){
@@ -41685,11 +42075,12 @@ function formatMonth(time) {
 		year: "numeric"
 	});
 }})}}));
-System.register("./collection-detail-page-hxTLnTcd-C0POBKYt.js", ['./app-CIDWcvjN-BVux0Y96.js','./___monkey.entry.js'],(function(exports){'use strict';var useState,
+System.register("./collection-detail-page-CUd35PVl-p97r40lQ.js", ['./app-9gUk_NLp-8Ib4-ygK.js','./___monkey.entry.js'],(function(exports){'use strict';var useState,
 useEscape,
 useRef,
 useMemo,
 useCallback,
+useEffect,
 downloadsAvailable,
 createVNode,
 Fragment,
@@ -41701,7 +42092,9 @@ TextField,
 Toast,
 isDownloadBusy,
 startDownload,
+COLLECTION_PICKER_TEXT,
 navigateToRdwRoute,
+reloadFromStorage,
 shuffleCollection,
 resetCollectionOrder,
 UI_TEXT,
@@ -41710,6 +42103,7 @@ listPlaylists,
 RDW_HASH_COLLECTIONS,
 removePostsFromCollection,
 movePostInCollection,
+isRenameTaken,
 renameCollection,
 deleteCollection,
 RDW_ROUTE_COLLECTIONS,
@@ -41724,6 +42118,7 @@ useEscape=module.an;
 useRef=module.a;
 useMemo=module.aQ;
 useCallback=module.M;
+useEffect=module.b;
 downloadsAvailable=module.aR;
 createVNode=module.f;
 Fragment=module.p;
@@ -41735,26 +42130,32 @@ TextField=module.T;
 Toast=module.aS;
 isDownloadBusy=module.aT;
 startDownload=module.aU;
-navigateToRdwRoute=module.aV;
+COLLECTION_PICKER_TEXT=module.aV;
+navigateToRdwRoute=module.aW;
 },function(module){
-shuffleCollection=module.dN;
-resetCollectionOrder=module.dO;
-UI_TEXT=module.bt;
-getCollectionOrder=module.cs;
-listPlaylists=module.bn;
+reloadFromStorage=module.bA;
+shuffleCollection=module.dQ;
+resetCollectionOrder=module.dR;
+UI_TEXT=module.by;
+getCollectionOrder=module.ct;
+listPlaylists=module.Z;
 RDW_HASH_COLLECTIONS=module.w;
-removePostsFromCollection=module.dP;
-movePostInCollection=module.dQ;
-renameCollection=module.bQ;
-deleteCollection=module.bP;
-RDW_ROUTE_COLLECTIONS=module.dR;
-restorePosts=module.dS;
+removePostsFromCollection=module.dS;
+movePostInCollection=module.dT;
+isRenameTaken=module.bW;
+renameCollection=module.bX;
+deleteCollection=module.bU;
+RDW_ROUTE_COLLECTIONS=module.dU;
+restorePosts=module.dV;
 SEARCH_PARAM_PAGE=module.O;
-SEARCH_PAGE=module.cE;
-SEARCH_SECTION_VIEW=module.cF;
+SEARCH_PAGE=module.cF;
+SEARCH_SECTION_VIEW=module.cG;
 SEARCH_PATH=module.T;
-collectionQueueHash=module.dT;
-}],execute:(function(){exports("CollectionDetailPage",CollectionDetailPage);var CELL_SIZE_PX = 200;
+collectionQueueHash=module.dW;
+}],execute:(function(){exports("CollectionDetailPage",CollectionDetailPage);var EVENT_PAGESHOW = "pageshow";
+var EVENT_VISIBILITY = "visibilitychange";
+var VISIBILITY_HIDDEN = "hidden";
+var CELL_SIZE_PX = 200;
 var GRID_GAP_PX = 4;
 var SECTION_GAP_PX = 12;
 var ACTIONS_GAP_PX = 8;
@@ -41790,6 +42191,7 @@ var CLASS_FALLBACK = "rdw-collection-fallback";
 var CLASS_MISSING = "rdw-collection-missing";
 var CLASS_DIALOG_FORM = "rdw-collection-dialog-form";
 var CLASS_DIALOG_ACTIONS = "rdw-collection-dialog-actions";
+var CLASS_DIALOG_ERROR = "rdw-collection-dialog-error";
 var LABEL_BACK = "← Collections";
 var LABEL_SHUFFLE = "Shuffle";
 var LABEL_ORIGINAL_ORDER = "Original order";
@@ -41902,6 +42304,10 @@ var COLLECTION_DETAIL_CSS = `
   display: flex;
   justify-content: flex-end;
   gap: ${String(ACTIONS_GAP_PX)}px;
+}
+.${CLASS_DIALOG_ERROR} {
+  margin: 0;
+  color: var(--rdw-danger);
 }
 .${CLASS_CELL}.${CLASS_MARK_SELECTED} {
   outline: ${SELECT_OUTLINE_WIDTH} solid var(--rdw-accent, ${ACCENT_FALLBACK});
@@ -42039,12 +42445,16 @@ function BackToCollections() {
 	});
 }
 function CollectionDetailPage(props) {
-	const [revision, setRevision] = useState(0);
+	const [revision, setRevision] = useState(() => {
+		reloadFromStorage();
+		return 0;
+	});
 	const [selecting, setSelecting] = useState(false);
 	useEscape(selecting, leaveSelectMode);
 	const [selected, setSelected] = useState(() => /* @__PURE__ */ new Set());
 	const [renameOpen, setRenameOpen] = useState(false);
 	const [nameDraft, setNameDraft] = useState("");
+	const [renameError, setRenameError] = useState("");
 	const [deleteOpen, setDeleteOpen] = useState(false);
 	const [toast, setToast] = useState(null);
 	const toastRef = useRef(null);
@@ -42055,6 +42465,19 @@ function CollectionDetailPage(props) {
 	const refresh = useCallback(() => {
 		setRevision((value) => value + 1);
 	}, []);
+	useEffect(() => {
+		const onReturn = () => {
+			if (document.visibilityState === VISIBILITY_HIDDEN) return;
+			reloadFromStorage();
+			refresh();
+		};
+		window.addEventListener(EVENT_PAGESHOW, onReturn);
+		document.addEventListener(EVENT_VISIBILITY, onReturn);
+		return () => {
+			window.removeEventListener(EVENT_PAGESHOW, onReturn);
+			document.removeEventListener(EVENT_VISIBILITY, onReturn);
+		};
+	}, [refresh]);
 	const onToastClose = useCallback(() => {
 		toastRef.current = null;
 		setToast(null);
@@ -42117,12 +42540,17 @@ function CollectionDetailPage(props) {
 	function openRename() {
 		if (detail === null) return;
 		setNameDraft(detail.name);
+		setRenameError("");
 		setRenameOpen(true);
 	}
 	function submitRename(event) {
 		event.preventDefault();
 		const trimmed = nameDraft.trim();
 		if (trimmed.length < NAME_MIN_LENGTH) return;
+		if (isRenameTaken(props.collectionId, trimmed)) {
+			setRenameError(COLLECTION_PICKER_TEXT.nameTaken);
+			return;
+		}
 		renameCollection(props.collectionId, trimmed);
 		setRenameOpen(false);
 		refresh();
@@ -42274,28 +42702,39 @@ function CollectionDetailPage(props) {
 					children: /* @__PURE__ */ createVNode("form", {
 						className: CLASS_DIALOG_FORM,
 						onSubmit: submitRename,
-						children: [/* @__PURE__ */ createVNode(TextField, {
-							id: RENAME_INPUT_ID,
-							label: UI_TEXT.nameLabel,
-							value: nameDraft,
-							onChange: setNameDraft
-						}), /* @__PURE__ */ createVNode("div", {
-							className: CLASS_DIALOG_ACTIONS,
-							children: [/* @__PURE__ */ createVNode(Button, {
-								type: "button",
-								variant: "secondary",
-								size: "s",
-								onClick: () => {
-									setRenameOpen(false);
-								},
-								children: UI_TEXT.cancel
-							}), /* @__PURE__ */ createVNode(Button, {
-								type: "submit",
-								variant: "primary",
-								size: "s",
-								children: UI_TEXT.save
-							})]
-						})]
+						children: [
+							/* @__PURE__ */ createVNode(TextField, {
+								id: RENAME_INPUT_ID,
+								label: UI_TEXT.nameLabel,
+								value: nameDraft,
+								onChange: (value) => {
+									setNameDraft(value);
+									setRenameError("");
+								}
+							}),
+							renameError.length > 0 ? /* @__PURE__ */ createVNode("p", {
+								className: CLASS_DIALOG_ERROR,
+								role: "alert",
+								children: renameError
+							}) : null,
+							/* @__PURE__ */ createVNode("div", {
+								className: CLASS_DIALOG_ACTIONS,
+								children: [/* @__PURE__ */ createVNode(Button, {
+									type: "button",
+									variant: "secondary",
+									size: "s",
+									onClick: () => {
+										setRenameOpen(false);
+									},
+									children: UI_TEXT.cancel
+								}), /* @__PURE__ */ createVNode(Button, {
+									type: "submit",
+									variant: "primary",
+									size: "s",
+									children: UI_TEXT.save
+								})]
+							})
+						]
 					})
 				}),
 				/* @__PURE__ */ createVNode(Dialog, {

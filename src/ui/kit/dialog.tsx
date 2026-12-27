@@ -157,12 +157,22 @@ function listFocusable(root: HTMLElement): HTMLElement[] {
     if (!(node instanceof HTMLElement)) {
       continue;
     }
-    if (node.closest("[hidden]") !== null) {
+    // An option of a switch that is not its tab stop: Tab never lands on it.
+    if (node.tabIndex < 0 || node.closest("[hidden]") !== null) {
       continue;
     }
     result.push(node);
   }
   return result;
+}
+
+/** The element with the focus: `document` names only the host of a shadow root. */
+function deepActiveElement(): Element | null {
+  let active = document.activeElement;
+  for (let inner = active?.shadowRoot?.activeElement; inner; inner = inner.shadowRoot?.activeElement) {
+    active = inner;
+  }
+  return active;
 }
 
 function pathIncludesNode(
@@ -266,6 +276,12 @@ export function Dialog(props: DialogProps): JSX.Element | null {
   const titleId = useId();
   const hasTitle = props.title !== undefined && props.title.length > 0;
   const inPlace = useContext(OverlayInPlace);
+  // Callers make a new onClose on each render. The effect below must not run
+  // again for it: it would take the focus from the field being typed in.
+  const onCloseRef = useRef(props.onClose);
+  onCloseRef.current = props.onClose;
+  const initialFocusRef = useRef(props.initialFocusRef);
+  initialFocusRef.current = props.initialFocusRef;
 
   useEffect(() => {
     if (!props.open) {
@@ -281,7 +297,7 @@ export function Dialog(props: DialogProps): JSX.Element | null {
     }
 
     if (!wasOpenRef.current) {
-      const active = document.activeElement;
+      const active = deepActiveElement();
       restoreFocusRef.current =
         active instanceof HTMLElement ? active : null;
       wasOpenRef.current = true;
@@ -289,7 +305,7 @@ export function Dialog(props: DialogProps): JSX.Element | null {
 
     const panel = panelRef.current;
     if (panel !== null) {
-      const initial = props.initialFocusRef?.current ?? null;
+      const initial = initialFocusRef.current?.current ?? null;
       if (initial !== null && typeof initial.focus === "function") {
         initial.focus();
       } else {
@@ -311,7 +327,7 @@ export function Dialog(props: DialogProps): JSX.Element | null {
         }
         event.preventDefault();
         event.stopPropagation();
-        props.onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key !== KEY_TAB) {
@@ -332,15 +348,16 @@ export function Dialog(props: DialogProps): JSX.Element | null {
       if (first === undefined || last === undefined) {
         return;
       }
-      const active = document.activeElement;
+      const active = deepActiveElement();
+      const outside = !currentPanel.contains(active);
       if (event.shiftKey) {
-        if (active === first || !currentPanel.contains(active)) {
+        if (active === first || active === currentPanel || outside) {
           event.preventDefault();
           last.focus();
         }
         return;
       }
-      if (active === last) {
+      if (active === last || outside) {
         event.preventDefault();
         first.focus();
       }
@@ -355,7 +372,7 @@ export function Dialog(props: DialogProps): JSX.Element | null {
       if (pathIncludesNode(path, currentPanel)) {
         return;
       }
-      props.onClose();
+      onCloseRef.current();
     };
 
     document.addEventListener(EVENT_KEYDOWN, onKeyDown, true);
@@ -364,7 +381,7 @@ export function Dialog(props: DialogProps): JSX.Element | null {
       document.removeEventListener(EVENT_KEYDOWN, onKeyDown, true);
       document.removeEventListener(EVENT_MOUSEDOWN, onPointerDown, true);
     };
-  }, [props.open, props.onClose, props.initialFocusRef]);
+  }, [props.open]);
 
   if (!props.open) {
     return null;

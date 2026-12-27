@@ -8,18 +8,28 @@ import {
   createAutocompleteQuerier,
   type AutocompleteSuggestion,
 } from "../site/autocomplete";
-import { readSiteBlacklist, writeSiteBlacklist } from "../site/blacklist";
+import {
+  BLACKLIST_SAVED,
+  BLACKLIST_TOO_LONG,
+  readSiteBlacklist,
+  writeSiteBlacklist,
+} from "../site/blacklist";
 import { AutocompleteField, Button, Chip, SectionLabel } from "../ui/kit";
 
 const SECTION_CLASS = "rdw-blacklist";
 const CHIPS_CLASS = "rdw-blacklist-chips";
 const ADD_ROW_CLASS = "rdw-blacklist-add-row";
 const HINT_CLASS = "rdw-blacklist-hint";
+const ERROR_CLASS = "rdw-blacklist-error";
 
 const ADD_LABEL = "Add a tag";
 const ADD_BUTTON = "Add";
 const PERMANENT_HINT =
   "Stored in this browser's site cookie. The list in your account settings is not changed and may overwrite this one after you log in again.";
+const TOO_LONG_MESSAGE =
+  "Not saved: the list is too long. The site keeps it in a cookie, and a browser holds about 4 KB in one. Remove some tags to make room.";
+const REFUSED_MESSAGE =
+  "Not saved: the browser did not accept the site's cookie. Check that cookies are allowed for this site.";
 const ADD_INPUT_ID = "rdw-blacklist-add";
 const TAG_SPLIT_PATTERN = /[, ]+/;
 
@@ -54,6 +64,11 @@ export const BLACKLIST_SECTION_CSS = `
   color: var(--rdw-muted);
   font-size: 12px;
 }
+.${SECTION_CLASS} .${ERROR_CLASS} {
+  margin: 0;
+  color: var(--rdw-danger);
+  font-size: 12px;
+}
 `.trim();
 
 function parseAddTokens(raw: string): string[] {
@@ -68,9 +83,13 @@ function parseAddTokens(raw: string): string[] {
   return result;
 }
 
-function persistTags(tags: readonly string[]): string[] {
-  writeSiteBlacklist([...tags]);
-  return readSiteBlacklist();
+/** Writes the list; the words of why it was not saved, or "" when it was. */
+function persistTags(tags: readonly string[]): string {
+  const result = writeSiteBlacklist([...tags]);
+  if (result === BLACKLIST_SAVED) {
+    return "";
+  }
+  return result === BLACKLIST_TOO_LONG ? TOO_LONG_MESSAGE : REFUSED_MESSAGE;
 }
 
 export type BlacklistSectionProps = {
@@ -83,6 +102,7 @@ export function BlacklistSection(
   const includeHeading = props.includeHeading !== false;
   const [tags, setTags] = useState<string[]>(() => readSiteBlacklist());
   const [draft, setDraft] = useState("");
+  const [error, setError] = useState("");
   const [suggestions, setSuggestions] = useState<
     readonly AutocompleteSuggestion[]
   >([]);
@@ -102,10 +122,14 @@ export function BlacklistSection(
     if (tokens.length === 0) {
       return;
     }
-    setTags(persistTags([...readSiteBlacklist(), ...tokens]));
-    setDraft("");
+    const failure = persistTags([...readSiteBlacklist(), ...tokens]);
+    setTags(readSiteBlacklist());
+    setError(failure);
     setSuggestions([]);
     querierRef.current.cancel();
+    if (failure.length === 0) {
+      setDraft("");
+    }
   }, [draft]);
 
   return (
@@ -127,6 +151,7 @@ export function BlacklistSection(
             suggestions={suggestions}
             onChange={(value) => {
               setDraft(value);
+              setError("");
               querierRef.current.query(value, setSuggestions);
             }}
             onSelect={() => {
@@ -138,6 +163,11 @@ export function BlacklistSection(
             {ADD_BUTTON}
           </Button>
         </form>
+        {error.length > 0 ? (
+          <p className={ERROR_CLASS} role="alert">
+            {error}
+          </p>
+        ) : null}
         <ul className={CHIPS_CLASS}>
           {tags.map((tag) => (
             <li key={tag}>
@@ -149,7 +179,8 @@ export function BlacklistSection(
                   const next = readSiteBlacklist().filter(
                     (entry) => entry !== tag,
                   );
-                  setTags(persistTags(next));
+                  setError(persistTags(next));
+                  setTags(readSiteBlacklist());
                 }}
               />
             </li>

@@ -2,6 +2,49 @@
 
 What changed for the user in each version, newest first. Versions before 0.12.0 are not listed.
 
+## 0.75.10
+
+Search:
+
+- Media, Sort and Min score no longer change tags inside parentheses: `( video ~ 3d ) cat` lost its `video`
+- Filters the panel has no control for stay as typed and are shown as chips. Before, `sort:width:desc` was dropped, and `-score:>=10` was turned into `score:>=10`
+- Tags with an apostrophe, such as `baldur's_gate`, are followed and looked up under their real name
+- Tags with a colon, such as `re:zero`, get their cover, count, colour and suggestions
+- Random mixes a Feed made of several groups. It came out sorted by date
+- The list of suggestions closes when you leave the field
+
+Dialogs and posts:
+
+- Typing in a dialog no longer jumps to another field after the first letter
+- On the pages of RuleDesk, Tab stays inside an open dialog, and the focus returns when it closes
+- The left and right arrows no longer leave the post while the settings or the picture viewer are open over it
+- Picture viewer: a click on the picture no longer closes it, and a double click zooms
+- Resizing the window no longer interrupts a comment being typed
+- A picture that failed before the script started is tried on the other servers too. A GIF that cannot be loaded goes back to its still picture
+- Related posts says so when the tags of a post give nothing to search by
+
+Settings:
+
+- Looking at another theme no longer resets Custom, and a background from a file no longer disappears after moving Dim
+- Blacklist: a list too long for the site's cookie was dropped without a word. Now the section says so and keeps what you typed
+- Number fields can be cleared and typed anew. Pressing the section already open scrolls to it
+
+Favorites:
+
+- A post the site refused to remove stays in the local list
+- A removed post leaves the count and "Download results" at once
+- Search and Scroll work right after a Full resync, without a reload
+
+Collections and the rest:
+
+- Rename refuses a name that another collection has
+- A collection made in an open group goes into that group
+- Collections made or changed in another tab are seen when you come back to the page. Adding to a collection deleted there says so
+- Undo in a shuffled collection puts the post back in its place
+- An import that changes a saved search drops its old cover and count
+- Upload: new sets of tags appear without a reload
+- Forum: the topics read longest ago are forgotten first, not those with the smallest ids
+
 ## 0.75.9
 
 Downloads:

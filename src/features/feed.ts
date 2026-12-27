@@ -9,6 +9,7 @@ import {
   findFeedGroupIndex,
   isFullUpdatesQuery,
   isPartialUpdatesQuery,
+  queryHasSortRandom,
 } from "../search/query";
 import {
   SITE_SELECTORS,
@@ -344,6 +345,7 @@ function mountFeed(ctx: FeatureContext): void {
     mountFeedMerge({
       artistTags,
       groupSize: getUpdatesGroupSize(),
+      random: queryHasSortRandom(new URLSearchParams(ctx.search).get(SEARCH_PARAM_TAGS) ?? ""),
       onChange: () => {
         mountUpdatesBar(document, ctx.search, { merged });
       },

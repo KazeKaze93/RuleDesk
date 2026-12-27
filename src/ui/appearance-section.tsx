@@ -366,7 +366,9 @@ export function AppearanceSection(
       );
       return;
     }
-    commitAppearance({ theme });
+    // The Custom theme is kept while another one is looked at.
+    const kept = getAppearance().custom;
+    commitAppearance(kept === undefined ? { theme } : { theme, custom: kept });
   }
 
   function onBaseChange(value: string): void {
@@ -399,8 +401,13 @@ export function AppearanceSection(
   function onBgUrlCommit(url: string): void {
     const trimmed = url.trim();
     setBgUrlDraft(trimmed);
-    setImageMeta(null);
     const base = ensureCustom(getAppearance());
+    if (trimmed === (base.backgroundImage ?? "")) {
+      // Leaving the block without a new link changes nothing: with a picture
+      // from a file the field is empty, and that is not "no background".
+      return;
+    }
+    setImageMeta(null);
     const nextCustom: AppearanceCustom = {
       base: base.base,
       backgroundDim: clampBackgroundDim(
@@ -412,10 +419,13 @@ export function AppearanceSection(
       setStoredBackgroundUrl(null);
       void clearBackground();
     }
-    commitAppearance({
-      theme: APPEARANCE_THEME_CUSTOM,
-      custom: nextCustom,
-    });
+    commitAppearance(
+      {
+        theme: APPEARANCE_THEME_CUSTOM,
+        custom: nextCustom,
+      },
+      trimmed.length > 0 ? null : storedBackgroundUrl,
+    );
   }
 
   function onDimChange(raw: number): void {

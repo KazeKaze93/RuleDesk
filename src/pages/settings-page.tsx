@@ -470,6 +470,45 @@ function SettingsSection(props: {
   );
 }
 
+/**
+ * A number kept in the settings. What is typed stays as it is typed, an empty
+ * field too, and is stored at once within its bounds; on leaving the field it
+ * shows what is stored.
+ */
+function StoredNumberRow(props: {
+  readonly id: string;
+  readonly label: string;
+  readonly caption: string;
+  readonly min: number;
+  readonly read: () => number;
+  /** Takes 0 for an empty field: the default. */
+  readonly store: (value: number) => void;
+}): JSX.Element {
+  const [shown, setShown] = useState<number | null>(props.read);
+  return (
+    <div
+      className={PANEL_UI_CLASS.settingsRow}
+      onFocusOut={() => {
+        setShown(props.read());
+      }}
+    >
+      <NumberField
+        id={props.id}
+        label={props.label}
+        value={shown}
+        min={props.min}
+        step={1}
+        onChange={(value) => {
+          setShown(value);
+          // Whole and not past what the storage takes: it refuses anything else.
+          props.store(Math.min(Math.floor(value ?? 0), Number.MAX_SAFE_INTEGER));
+        }}
+      />
+      <p className={PANEL_UI_CLASS.settingsCaption}>{props.caption}</p>
+    </div>
+  );
+}
+
 /** The switches of the features of one group, each with its list of options. */
 function FeatureRows(props: {
   readonly features: readonly Feature[];
@@ -552,10 +591,6 @@ function FeatureRows(props: {
 
 export function SettingsPage(): JSX.Element {
   const [tweaks, setTweaks] = useState(() => getTweaksEnabled());
-  const [updatesGroup, setUpdatesGroup] = useState(() => getUpdatesGroupSize());
-  const [playlistChunk, setPlaylistChunk] = useState(() =>
-    getPlaylistChunkSize(),
-  );
   const [gridFavEnabled, setGridFavEnabled] = useState(() =>
     getGridFavButtonsEnabled(),
   );
@@ -580,17 +615,17 @@ export function SettingsPage(): JSX.Element {
   // The page is opened at a section by its address, "#rdw/settings/video", or
   // by a name left for it (see settings-focus.ts), and scrolls to it.
   const [asked] = useState(() => takeSettingsSection());
+  const scrollTo = (id: string | null): void => {
+    if (id === null) {
+      return;
+    }
+    const target = rootRef.current?.querySelector(`[${SECTION_ID_ATTR}="${CSS.escape(id)}"]`);
+    if (target instanceof HTMLElement && typeof target.scrollIntoView === "function") {
+      target.scrollIntoView({ block: "start" });
+      setActive(id);
+    }
+  };
   useEffect(() => {
-    const scrollTo = (id: string | null): void => {
-      if (id === null) {
-        return;
-      }
-      const target = rootRef.current?.querySelector(`[${SECTION_ID_ATTR}="${CSS.escape(id)}"]`);
-      if (target instanceof HTMLElement && typeof target.scrollIntoView === "function") {
-        target.scrollIntoView({ block: "start" });
-        setActive(id);
-      }
-    };
     scrollTo(settingsSectionFromHash(window.location.hash) ?? asked);
     const onHash = (): void => {
       scrollTo(settingsSectionFromHash(window.location.hash));
@@ -673,21 +708,14 @@ export function SettingsPage(): JSX.Element {
       </>
     ),
     [SETTINGS_GROUP.feed]: (
-      <div className={PANEL_UI_CLASS.settingsRow}>
-        <NumberField
-          id={UPDATES_GROUP_SIZE_ID}
-          label={UPDATES_GROUP_SIZE_LABEL}
-          value={updatesGroup}
-          min={0}
-          step={1}
-          onChange={(value) => {
-            const next = value ?? 0;
-            setUpdatesGroupSize(next);
-            setUpdatesGroup(getUpdatesGroupSize());
-          }}
-        />
-        <p className={PANEL_UI_CLASS.settingsCaption}>{UPDATES_GROUP_SIZE_HINT}</p>
-      </div>
+      <StoredNumberRow
+        id={UPDATES_GROUP_SIZE_ID}
+        label={UPDATES_GROUP_SIZE_LABEL}
+        caption={UPDATES_GROUP_SIZE_HINT}
+        min={0}
+        read={getUpdatesGroupSize}
+        store={setUpdatesGroupSize}
+      />
     ),
     [SETTINGS_GROUP.ai]: (
       <div className={PANEL_UI_CLASS.settingsRow}>
@@ -719,21 +747,14 @@ export function SettingsPage(): JSX.Element {
       </div>
     ),
     [SETTINGS_GROUP.collections]: (
-      <div className={PANEL_UI_CLASS.settingsRow}>
-        <NumberField
-          id={PLAYLIST_CHUNK_SIZE_ID}
-          label={UI_TEXT.playlistChunkSizeLabel}
-          value={playlistChunk}
-          min={1}
-          step={1}
-          onChange={(value) => {
-            const next = value ?? 0;
-            setPlaylistChunkSize(next);
-            setPlaylistChunk(getPlaylistChunkSize());
-          }}
-        />
-        <p className={PANEL_UI_CLASS.settingsCaption}>{PART_SIZE_CAPTION}</p>
-      </div>
+      <StoredNumberRow
+        id={PLAYLIST_CHUNK_SIZE_ID}
+        label={UI_TEXT.playlistChunkSizeLabel}
+        caption={PART_SIZE_CAPTION}
+        min={1}
+        read={getPlaylistChunkSize}
+        store={setPlaylistChunkSize}
+      />
     ),
   };
 
@@ -838,6 +859,13 @@ export function SettingsPage(): JSX.Element {
       <a
         className={`${NAV_LINK_CLASS} rdw-kit-focusable`}
         href={settingsSectionHash(entry.id)}
+        onClick={(event) => {
+          // The address is this section's already: the browser tells of no change.
+          const modified = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+          if (!modified && settingsSectionFromHash(window.location.hash) === entry.id) {
+            scrollTo(entry.id);
+          }
+        }}
         {...(active === entry.id ? { "aria-current": "true" } : {})}
       >
         {entry.title}
