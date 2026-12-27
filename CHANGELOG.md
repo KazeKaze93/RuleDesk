@@ -2,6 +2,17 @@
 
 What changed for the user in each version, newest first. Versions before 0.12.0 are not listed.
 
+## 0.75.8
+
+Fewer requests to the site, so fewer "too many requests" answers.
+
+- Sync favorites: two syncs could run side by side, in two tabs, or when a page was opened while the first one waited after a refusal. Now there is one at a time, and a second one says that it is running already
+- Sync favorites: when the site answers with an empty or an unknown page, the sync stops and waits for Resume. Before, every page opened later asked again
+- Infinite scroll: pages whose posts are all hidden by the blacklist did not stop it, and it asked for page after page. It pauses after two such pages, with "Load more". The feed assembled from several searches does the same now
+- The kind of a tag is no longer asked about words still being typed: "zoo", "zoot", "zooto" on the way to "zootopia" went to the site and were remembered as tags
+- Downloads: two tabs together keep under the limit of the API key. Cancel stops at once also during a wait, and nothing is asked after it
+- Check for new, Refresh and Statistics make no extra request after Cancel, after an unfollow, or when Statistics is opened twice in a row
+
 ## 0.75.7
 
 - Import, Merge: a custom collection that is both in the file and in the browser now holds the posts of both. Before, the file's version took its place, and the posts added after the backup were gone. The name, the group and the order come from the file, and the posts that are only in the browser go to the end. A post removed from the collection after the backup comes back

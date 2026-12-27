@@ -2,6 +2,7 @@ import * as z from "zod/mini";
 
 import { FETCH_METHOD_GET } from "../config/constants";
 import type { ApiCredentials } from "../storage/api-credentials";
+import { runInTurn } from "./tab-lock";
 import { isSiteUrl } from "./urls";
 
 /**
@@ -93,8 +94,9 @@ function buildApiUrl(query: ApiQuery, credentials: ApiCredentials): string {
  *
  * - requests of one tab go one after another, never two at once;
  * - a request starts no sooner than {@link API_MIN_INTERVAL_MS} after the
- *   one before it, counted across the tabs of the browser through a time
- *   kept in localStorage (downloads in two tabs share the key);
+ *   one before it, counted across the tabs of the browser: each request takes
+ *   the next free time and writes it to localStorage before it waits, so that
+ *   two tabs never take the same one (downloads in two tabs share the key);
  * - an answer of "too many requests" is waited out and asked again a few
  *   times before the run fails.
  */
@@ -104,8 +106,12 @@ export const API_LIMIT_PAUSE_MS = 15_000;
 /** How many times one request is asked again after "too many requests". */
 export const API_LIMIT_RETRIES = 3;
 const HTTP_TOO_MANY_REQUESTS = 429;
-/** When the last API request of any tab started, ms since epoch. */
+/** The time taken by the last API request of any tab, ms since epoch; it may be a little ahead. */
 export const API_LAST_REQUEST_KEY = "ruledesk-web.api-last";
+
+/** A kept time further ahead than this is of a clock set back since, and is not waited for. */
+const API_AHEAD_MAX_MS = 20_000;
+const API_TURN_LOCK = "ruledesk-web.api-turn";
 
 let lastRequestAt = 0;
 let turn: Promise<void> = Promise.resolve();
@@ -127,18 +133,25 @@ function writeSharedLast(at: number): void {
   }
 }
 
+/** Takes the next free time for a request, for all the tabs, and keeps it. */
+function reserveTime(): void {
+  const now = Date.now();
+  const last = Math.max(lastRequestAt, readSharedLast());
+  lastRequestAt =
+    last > now + API_AHEAD_MAX_MS ? now : Math.max(now, last + API_MIN_INTERVAL_MS);
+  writeSharedLast(lastRequestAt);
+}
+
 /** Resolves when this request may start; the requests of the tab queue up here. */
 function takeTurn(): Promise<void> {
   const mine = turn.then(async () => {
-    const now = Date.now();
-    // A time from the future (a clock set back) is not waited for.
-    const shared = Math.min(readSharedLast(), now);
-    const wait = Math.max(lastRequestAt, shared) + API_MIN_INTERVAL_MS - now;
+    await runInTurn(API_TURN_LOCK, reserveTime);
+    const wait = lastRequestAt - Date.now();
     if (wait > 0) {
       await sleep(wait);
     }
-    lastRequestAt = Date.now();
-    writeSharedLast(lastRequestAt);
+    // A hidden tab is woken late: its next request is counted from now.
+    lastRequestAt = Math.max(lastRequestAt, Date.now());
   });
   // A failed wait must not block the requests after it.
   turn = mine.catch(() => undefined);
@@ -216,11 +229,20 @@ function ask(url: string): Promise<ApiAnswer> {
   });
 }
 
-/** One API request, in its turn, asked again a few times after "too many requests". */
-async function requestText(query: ApiQuery, credentials: ApiCredentials): Promise<string> {
+/**
+ * One API request, in its turn, asked again a few times after "too many
+ * requests". Null when the run was cancelled while the request waited.
+ */
+async function requestText(query: ApiQuery, options: CollectOptions): Promise<string | null> {
   for (let attempt = 0; ; attempt += 1) {
+    if (options.isCancelled()) {
+      return null;
+    }
     await takeTurn();
-    const answer = await ask(buildApiUrl(query, credentials));
+    if (options.isCancelled()) {
+      return null;
+    }
+    const answer = await ask(buildApiUrl(query, options.credentials));
     if (answer.status === HTTP_TOO_MANY_REQUESTS && attempt < API_LIMIT_RETRIES) {
       // Something else is using the key (another browser, another tool): wait it out.
       await sleep(API_LIMIT_PAUSE_MS);
@@ -301,16 +323,15 @@ async function collectQuery(tags: string, options: CollectOptions): Promise<Post
   const files: PostFile[] = [];
   let below: number | null = null;
   for (;;) {
-    if (options.isCancelled()) {
-      return files;
-    }
     const cursor: string = below === null ? "" : `${ID_BELOW_PREFIX}${String(below)}`;
     const query = [base === ALL_QUERY ? "" : base, cursor]
       .filter((part) => part.length > 0)
       .join(" ");
-    const batch = parseApiPosts(
-      await requestText({ tags: query }, options.credentials),
-    );
+    const text = await requestText({ tags: query }, options);
+    if (text === null) {
+      return files;
+    }
+    const batch = parseApiPosts(text);
     if (batch.length === 0) {
       return files;
     }
@@ -342,10 +363,11 @@ async function collectIds(
 ): Promise<PostFile[]> {
   const files: PostFile[] = [];
   for (const id of ids) {
-    if (options.isCancelled()) {
+    const text = await requestText({ id }, options);
+    if (text === null) {
       break;
     }
-    const found = parseApiPosts(await requestText({ id }, options.credentials));
+    const found = parseApiPosts(text);
     const file = found.find((item) => item.postId === id) ?? found[0];
     if (file !== undefined) {
       files.push(file);

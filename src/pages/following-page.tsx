@@ -969,6 +969,10 @@ export function FollowingPage(): JSX.Element {
           break;
         }
       }
+      if (!readArtists().some((entry) => entry.tag === artist.tag)) {
+        // Unfollowed while the run was on: the site is not asked about it.
+        continue;
+      }
       try {
         alignSiteAiFilter(AI_SCOPE_FOLLOWING);
         rememberArtistSnapshot(artist.tag, await fetchArtistSnapshot(artist.tag));

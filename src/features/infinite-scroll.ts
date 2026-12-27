@@ -179,8 +179,10 @@ function createSeparator(pageNumber: number): HTMLElement {
 
 type BatchResult = {
   readonly nextUrl: string | null;
-  /** How many thumbs of the page were new and went into the list. */
-  readonly added: number;
+  /** How many thumbs of the page were new and are not hidden by the blacklist. */
+  readonly shown: number;
+  /** Height of the page before the posts went in, its "Page N" line already there. */
+  readonly heightBefore: number;
 };
 
 type ScrollUi = {
@@ -308,10 +310,11 @@ function mountInfiniteScroll(_ctx: FeatureContext): void {
     // Another tab may have moved the site's AI switch since this page was opened.
     alignSiteAiFilter(currentListScope() ?? AI_SCOPE_POSTS);
     const result = await fetchNextPage(requestUrl);
-    let added = 0;
+    let shown = 0;
     const addedNodes: Element[] = [];
     pageNumber += 1;
     imageList.append(createSeparator(pageNumber));
+    const heightBefore = pageHeight();
 
     const existingIds = collectExistingThumbIds();
     const blacklist = readSiteBlacklist();
@@ -327,11 +330,13 @@ function mountInfiniteScroll(_ctx: FeatureContext): void {
       applyBlacklist(node, blacklist);
       imageList.append(node);
       addedNodes.push(node);
-      added += 1;
+      if (!node.classList.contains(CLASS_BLACKLISTED)) {
+        shown += 1;
+      }
     }
 
     notifyThumbsAdded(imageList, addedNodes);
-    return { nextUrl: result.nextUrl, added };
+    return { nextUrl: result.nextUrl, shown, heightBefore };
   };
 
   const loadMore = async (options?: {
@@ -367,7 +372,6 @@ function mountInfiniteScroll(_ctx: FeatureContext): void {
         setStatusLoading(status);
 
         try {
-          const heightBefore = pageHeight();
           const batch = await appendBatch(requestUrl);
           nextUrl = batch.nextUrl;
           clearStatus(status);
@@ -379,8 +383,8 @@ function mountInfiniteScroll(_ctx: FeatureContext): void {
           // repeats) leaves the sentinel where it was, and the loop would go
           // on to the next page at once. A few of those in a row and loading
           // waits for the user instead of walking the whole search.
-          const grew = heightBefore === 0 || pageHeight() > heightBefore;
-          const useful = batch.added > 0 && grew;
+          const grew = batch.heightBefore === 0 || pageHeight() > batch.heightBefore;
+          const useful = batch.shown > 0 && grew;
           stalledLoads = useful ? 0 : stalledLoads + 1;
           const single = options?.single === true;
           if (stalledLoads >= MAX_STALLED_LOADS || (single && !useful)) {

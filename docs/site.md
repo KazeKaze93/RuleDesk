@@ -5,7 +5,7 @@ The script works on the site's own HTML. This file holds what is known about it.
 ## Rules the script follows
 
 - **No site API, with one exception: the download manager.** It asks `api.rule34.xxx` for the file addresses of posts, with the user's own key typed into settings (`src/site/api.ts`). Nothing else may use the API, and the manager does not exist without a key. (0.42.0 also read the rating, score and size of favorites through it; taken out in 0.43.1, because the API gives posts named by id only one a request.)
-- **The API limit is 60 requests in 60 seconds per key** (the account page says so; from Kaze, 17.11.2026). `requestText` in `api.ts` is the one place a request is made, and it keeps the pace for all of them: one at a time, no sooner than 1.1 s after the last one of any tab (a time in `localStorage`, `ruledesk-web.api-last`), and a 429 is waited out for 15 s and asked again up to three times.
+- **The API limit is 60 requests in 60 seconds per key** (the account page says so; from Kaze, 17.11.2026). `requestText` in `api.ts` is the one place a request is made, and it keeps the pace for all of them: one at a time, no sooner than 1.1 s after the last one of any tab (each request takes the next free time and writes it to `localStorage`, `ruledesk-web.api-last`, before it waits, under a lock of the browser), and a 429 is waited out for 15 s and asked again up to three times.
 - **Requests only for a user action, one at a time, with a pause.** The site rate-limits quickly (HTTP 429). A new kind of request needs the maintainer's consent. All `fetch`, `GM_download` and `GM_xmlhttpRequest` calls are in `src/site/`, but for one `fetch` in `src/features/tag-wiki.ts` (the wiki text of a tag, on a click on its "?"):
 
   | File | When it asks | Pause |
@@ -17,7 +17,7 @@ The script works on the site's own HTML. This file holds what is known about it.
   | `artist-snapshot.ts` | "Refresh" on Following, after a confirmation | 1.5 s per artist |
   | `profile.ts` | Opening Statistics, when the stored numbers are older than 15 minutes (Kaze, 17.11.2026), and "Refresh profile" there: the My Account page, then the user's profile page | two requests, 1.5 s apart |
   | `related.ts` | Opening the Related posts tab of a post, picking a source there, "Another mix" | one request; one more after 1.1 s when the page of a mix came empty |
-  | `tag-type-lookup.ts` (through `autocomplete.ts`) | No action: the kind of a tag the script has not met yet, with its own switch | one tag a request, 1.1 s apart, 30 a page at most |
+  | `tag-type-lookup.ts` (through `autocomplete.ts`) | No action: the kind of a tag the script has not met yet, with its own switch | one tag a request, 1.1 s apart, 30 a page at most; never for the word being typed |
   | `api.ts` | A download job: the list of files (`GM_xmlhttpRequest` to `api.rule34.xxx`, with no cookies. Not `fetch`: the key is in the address, and the address of a request the page makes is read by any script of the page through `performance.getEntriesByType("resource")`; Kaze checked during a download, 19.11.2026, and the key was there. There is no falling back to `fetch`; up to 1000 posts per request for a search, one post per request for posts named by id) | 1.1 s, shared |
   | `download.ts` | A download job: the files, one at a time (`GM_download` from the CDN) | 0.4 s; one retry after 5 s |
 
@@ -112,7 +112,7 @@ The script works on the site's own HTML. This file holds what is known about it.
 
 | Limit | Effect in the script |
 |---|---|
-| A page that adds nothing to the screen | Infinite scroll pauses after two such pages in a row and waits for "Load more" (`MAX_STALLED_LOADS` in `infinite-scroll.ts`); otherwise it would ask for page after page |
+| A page that adds nothing to the screen | Infinite scroll pauses after two such pages in a row and waits for "Load more" (`MAX_STALLED_LOADS` in `infinite-scroll.ts`; the merged feed does the same, `FEED_MAX_STALLED_LOADS`); otherwise it would ask for page after page |
 | Rate limiting (429) | Requests are spaced; Refresh and favorites sync stop at the first error. Even the site's own "I came" got 429 on a third quick click |
 | No total in the pager | A dynamic collection of several tags shows a lower bound ("12,516+ posts"): the offset of the last page, up to 41 posts short. A single tag takes the exact number from `span.tag-count` |
 | No post date in the grid | Following shows when the script first saw an artist's newest post, not when it was posted |

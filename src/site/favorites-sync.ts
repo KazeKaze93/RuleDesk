@@ -27,6 +27,7 @@ import {
 import { putFavoriteIndexEntriesQuietly } from "../storage/favorites-index";
 import { readFavoriteIndexEntries } from "./favorites-index-read";
 import { extractPostIdFromFavoritesDeleteOnclick } from "./selectors";
+import { runIfFree } from "./tab-lock";
 
 /** Minimum pause between sequential favorites page fetches. */
 export const FAVORITES_SYNC_PAGE_PAUSE_MS = 1500;
@@ -64,6 +65,10 @@ const TAB_ID_RANDOM_LENGTH = 10;
 export const FAVORITES_SYNC_ERROR_NOT_LOGGED_IN =
   "not logged in or menu not found";
 export const FAVORITES_SYNC_ERROR_UNEXPECTED_PAGE = "unexpected page";
+export const FAVORITES_SYNC_ERROR_BUSY =
+  "Favorites are being synced already, in this tab or in another one.";
+/** Held for the whole of a run, its pauses included. */
+const SYNC_LOCK = "ruledesk-web.favorites-sync";
 
 export type FavoritesSyncProgress = {
   page: number;
@@ -513,10 +518,16 @@ async function fetchFavoritesPageWithRetries(
 /**
  * Walks the site favorites list page-by-page and merges ids into local favs.
  * Only adds; never removes. Network I/O lives here only (explicit user click).
+ * One run at a time in the whole browser: a second one asks for nothing.
  */
 export async function runFavoritesSync(
   options: RunFavoritesSyncOptions,
 ): Promise<FavoritesSyncResult> {
+  const run = await runIfFree(SYNC_LOCK, () => walkFavorites(options));
+  return run.free ? run.value : { status: "error", message: FAVORITES_SYNC_ERROR_BUSY };
+}
+
+async function walkFavorites(options: RunFavoritesSyncOptions): Promise<FavoritesSyncResult> {
   const { onProgress, signal } = options;
   const tabId = options.tabId ?? createFavoritesSyncTabId();
 
@@ -616,7 +627,9 @@ export async function runFavoritesSync(
       const resolvedLastPid = resolveLastPid(doc, pid);
       if (resolvedLastPid === null) {
         log.warn("favorites sync: unexpected page", { pid, cardCount });
-        writeProgress({ running: true });
+        // Not "running": every page opened later would go on by itself and ask
+        // for the same page again. It waits for Resume.
+        writeProgress({ running: false });
         return {
           status: "error",
           message: FAVORITES_SYNC_ERROR_UNEXPECTED_PAGE,
@@ -628,7 +641,7 @@ export async function runFavoritesSync(
       if (cardCount === 0) {
         // Empty first stretch (no prior non-empty page) is unexpected.
         log.warn("favorites sync: unexpected empty page", { pid, lastPid });
-        writeProgress({ running: true });
+        writeProgress({ running: false });
         return {
           status: "error",
           message: FAVORITES_SYNC_ERROR_UNEXPECTED_PAGE,

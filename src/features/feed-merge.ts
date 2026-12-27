@@ -40,6 +40,10 @@ const TEXT_LOADING_JOIN = " of ";
 const TEXT_END = "End of feed";
 const TEXT_ERROR = "Failed to load a part of the feed";
 const TEXT_RETRY = "Retry";
+const TEXT_STALLED = "Paused: the last pages added nothing to the screen";
+const TEXT_LOAD_MORE = "Load more";
+/** Pages in a row that may add nothing to the screen before the feed waits for the user. */
+export const FEED_MAX_STALLED_LOADS = 2;
 
 export const FEED_MERGE_CSS = `
 body.${FEED_MERGE_BODY_CLASS} ${SITE_SELECTORS.pagination} {
@@ -247,6 +251,9 @@ export function mountFeedMerge(options: FeedMergeOptions): boolean {
   const seen = new Set<number>();
   let shown = 0;
   let running = false;
+  /** Pages read since a post was last seen on the screen; the first page of a group is not counted. */
+  let stalledLoads = 0;
+  const readBefore = new Set<number>([0]);
   let lastRequestAt = 0;
 
   const sentinelNear = (): boolean => {
@@ -264,6 +271,9 @@ export function mountFeedMerge(options: FeedMergeOptions): boolean {
       imageList.append(thumb);
     }
     shown += thumbs.length;
+    if (thumbs.some((thumb) => !thumb.classList.contains(BLACKLISTED_CLASS))) {
+      stalledLoads = 0;
+    }
     notifyThumbsAdded(imageList, thumbs);
     options.onChange();
   };
@@ -294,6 +304,21 @@ export function mountFeedMerge(options: FeedMergeOptions): boolean {
     status.textContent = "";
   };
 
+  /** Says why the feed stands, with a button that goes on. */
+  const offer = (message: string, label: string, onClick: () => void): void => {
+    status.textContent = message;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = RETRY_CLASS;
+    button.textContent = label;
+    button.addEventListener("click", () => {
+      status.textContent = "";
+      onClick();
+      void pump();
+    });
+    status.append(button);
+  };
+
   const pump = async (): Promise<void> => {
     if (running) {
       return;
@@ -312,20 +337,25 @@ export function mountFeedMerge(options: FeedMergeOptions): boolean {
         if (shown > 0 && !sentinelNear()) {
           return;
         }
+        // Pages of hidden posts leave the end of the list where it was, and the
+        // feed would read on to its very end.
+        if (stalledLoads >= FEED_MAX_STALLED_LOADS) {
+          stalledLoads = 0;
+          offer(TEXT_STALLED, TEXT_LOAD_MORE, () => {
+            // One page more, and it waits again if that shows nothing either.
+            stalledLoads = FEED_MAX_STALLED_LOADS - 1;
+          });
+          return;
+        }
         try {
           await readGroup(result.starving);
+          if (readBefore.has(result.starving)) {
+            stalledLoads += 1;
+          }
+          readBefore.add(result.starving);
         } catch (error) {
           log.warn("feed-merge: fetch failed", error);
-          status.textContent = TEXT_ERROR;
-          const retry = document.createElement("button");
-          retry.type = "button";
-          retry.className = RETRY_CLASS;
-          retry.textContent = TEXT_RETRY;
-          retry.addEventListener("click", () => {
-            status.textContent = "";
-            void pump();
-          });
-          status.append(retry);
+          offer(TEXT_ERROR, TEXT_RETRY, () => undefined);
           return;
         }
       }

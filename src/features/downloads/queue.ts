@@ -170,7 +170,12 @@ function progress(phase: DownloadPhase, message = ""): DownloadState {
   };
 }
 
-async function saveOne(file: PostFile, folder: string): Promise<boolean> {
+/** Saves a file, with one retry, unless the run was paused or cancelled before it. */
+async function saveOne(
+  file: PostFile,
+  folder: string,
+  isStopped: () => boolean,
+): Promise<boolean> {
   const name = `${folder}/${buildFileName(readFileMask(), file)}`;
   try {
     await downloadFile(file.url, name);
@@ -179,6 +184,9 @@ async function saveOne(file: PostFile, folder: string): Promise<boolean> {
     log.warn("downloads: file failed, retrying once", file.postId, first);
   }
   await sleep(RETRY_DELAY_MS);
+  if (isStopped()) {
+    return false;
+  }
   try {
     await downloadFile(file.url, name);
     return true;
@@ -202,7 +210,7 @@ async function run(): Promise<void> {
     if (file === undefined) {
       break;
     }
-    const saved = await saveOne(file, current.folder);
+    const saved = await saveOne(file, current.folder, () => token !== runToken);
     if (token !== runToken) {
       // Paused or cancelled while this file was on its way: it is not counted.
       return;

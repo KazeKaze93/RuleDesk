@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         RuleDesk Web
 // @namespace    https://github.com/kazekaze93/ruledesk-web
-// @version      0.75.7
+// @version      0.75.8
 // @description  Collections, playlists, favorites, artist updates, and page tweaks for rule34.xxx
 // @license      GPL-3.0-or-later
 // @match        https://rule34.xxx/*
@@ -1146,11 +1146,11 @@
 ;(typeof System!='undefined')&&(System=new System.constructor());
 System.register("./___monkey.entry.js", [],(function(exports,module){'use strict';return{execute:(function(){exports({
 B:getSyncState,
-J:reloadFavs,
-K:isFavoritesListWhole,
-L:addFavs,
-Q:rememberFavoritesUser,
-T:setSyncState,
+K:rememberFavoritesUser,
+L:setSyncState,
+V:reloadFavs,
+W:isFavoritesListWhole,
+X:addFavs,
 Y:extractPostIdFromFavoritesDeleteOnclick,
 Z:isSiteUrl,
 _:_minLength,
@@ -1336,14 +1336,14 @@ var APPEARANCE_THEME_DARK = exports("cY","dark");
 var APPEARANCE_THEME_CUSTOM = exports("cW","custom");
 var DEFAULT_APPEARANCE_THEME = APPEARANCE_THEME_LIGHT;
 var SITE_ORIGIN = exports("aj","https://rule34.xxx");
-var SEARCH_PATH = exports("X","/index.php");
+var SEARCH_PATH = exports("T","/index.php");
 var SEARCH_PAGE = exports("cC","post");
 var SEARCH_SECTION = exports("cs","list");
 var SEARCH_SECTION_VIEW = exports("cD","view");
-var SEARCH_PARAM_PAGE = exports("U","page");
+var SEARCH_PARAM_PAGE = exports("O","page");
 var SEARCH_PARAM_TAGS = exports("ai","tags");
-var FAVORITES_PAGE = exports("V","favorites");
-var FAVORITES_SECTION_VIEW = exports("W","view");
+var FAVORITES_PAGE = exports("P","favorites");
+var FAVORITES_SECTION_VIEW = exports("Q","view");
 var FAVORITES_SECTION_DELETE = exports("bW","delete");
 var FAVORITES_PARAM_RETURN_PID = exports("bX","return_pid");
 var ADDFAV_PATH = exports("c2","/public/addfav.php");
@@ -1465,7 +1465,7 @@ var RDW_DOWNLOADS_PANEL_ID = exports("aY","rdw-downloads");
 var RDW_OWN_PAGE_STYLE_ID = exports("bo","rdw-own-page-style");
 var HEADER_SELECTOR$1 = exports("H","div#header");
 var NAVBAR_SELECTOR = exports("N","div#header ul#navbar");
-var CURRENT_PAGE_CLASS = exports("P","current-page");
+var CURRENT_PAGE_CLASS = exports("J","current-page");
 var MENU_ITEM_ID = exports("M",{
 	collections: "rdw-nav-collections",
 	following: "rdw-nav-following",
@@ -3729,7 +3729,7 @@ var FavsSyncLockSchema = /* @__PURE__ */ object({
 	beatAt: /* @__PURE__ */ number()
 });
 /** Package F HANDOFF: incremental stops early; full walks every page. */
-var FAVS_SYNC_MODE_INCREMENTAL = exports("O","incremental");
+var FAVS_SYNC_MODE_INCREMENTAL = exports("U","incremental");
 var FAVS_SYNC_MODE_FULL = exports("I","full");
 var FavsSyncModeSchema = /* @__PURE__ */ _enum([FAVS_SYNC_MODE_INCREMENTAL, FAVS_SYNC_MODE_FULL]);
 var FavsSyncSchema = /* @__PURE__ */ object({
@@ -10945,12 +10945,12 @@ startEarlyLayout();
 whenDomReady(() => {
 	applyLayoutBeforePaint();
 	scheduleAfterFirstPaint(() => {
-		module.import('./app-BJKnUxxE-DFaFzwDH.js').then(function(n){return n.aW}).then(({ startApp }) => startApp()).catch((error) => {
+		module.import('./app-BdWgLabj-DaJOL_cK.js').then(function(n){return n.aW}).then(({ startApp }) => startApp()).catch((error) => {
 			log.error("start failed", error);
 		});
 	});
 });})}}));
-System.register("./app-BJKnUxxE-DFaFzwDH.js", ['./___monkey.entry.js'],(function(exports,module){'use strict';var resolveSwitchThumbOn,
+System.register("./app-BdWgLabj-DaJOL_cK.js", ['./___monkey.entry.js'],(function(exports,module){'use strict';var resolveSwitchThumbOn,
 RDW_THEME_ATTR,
 APPEARANCE_THEME_SITE,
 SITE_DEFAULT_SWITCH_ON,
@@ -10990,10 +10990,6 @@ MY_FAVORITES_CONTAINER_ID,
 RDW_HASH_SETTINGS,
 NAV_DUE_CLASS,
 FAVS_SYNC_MODE_FULL,
-reloadFavs,
-isFavoritesListWhole,
-addFavs,
-FAVS_SYNC_MODE_INCREMENTAL,
 CURRENT_PAGE_CLASS$1,
 rememberFavoritesUser,
 setSyncState,
@@ -11001,6 +10997,10 @@ SEARCH_PARAM_PAGE,
 FAVORITES_PAGE,
 FAVORITES_SECTION_VIEW,
 SEARCH_PATH,
+FAVS_SYNC_MODE_INCREMENTAL,
+reloadFavs,
+isFavoritesListWhole,
+addFavs,
 extractPostIdFromFavoritesDeleteOnclick,
 isSiteUrl,
 FETCH_CREDENTIALS,
@@ -11216,17 +11216,17 @@ MY_FAVORITES_CONTAINER_ID=module.D;
 RDW_HASH_SETTINGS=module.E;
 NAV_DUE_CLASS=module.G;
 FAVS_SYNC_MODE_FULL=module.I;
-reloadFavs=module.J;
-isFavoritesListWhole=module.K;
-addFavs=module.L;
-FAVS_SYNC_MODE_INCREMENTAL=module.O;
-CURRENT_PAGE_CLASS$1=module.P;
-rememberFavoritesUser=module.Q;
-setSyncState=module.T;
-SEARCH_PARAM_PAGE=module.U;
-FAVORITES_PAGE=module.V;
-FAVORITES_SECTION_VIEW=module.W;
-SEARCH_PATH=module.X;
+CURRENT_PAGE_CLASS$1=module.J;
+rememberFavoritesUser=module.K;
+setSyncState=module.L;
+SEARCH_PARAM_PAGE=module.O;
+FAVORITES_PAGE=module.P;
+FAVORITES_SECTION_VIEW=module.Q;
+SEARCH_PATH=module.T;
+FAVS_SYNC_MODE_INCREMENTAL=module.U;
+reloadFavs=module.V;
+isFavoritesListWhole=module.W;
+addFavs=module.X;
 extractPostIdFromFavoritesDeleteOnclick=module.Y;
 isSiteUrl=module.Z;
 FETCH_CREDENTIALS=module.$;
@@ -16157,6 +16157,47 @@ function downloadsAvailable() {
 	return getTweaksEnabled() && getFeatureEnabled("downloads", true) && canDownload() && hasApiCredentials();
 }
 /**
+* One thing at a time across the tabs of the browser. The browser itself keeps
+* the lock (`navigator.locks`) and gives it up when the tab is closed or leaves
+* the page, so there is nothing to refresh: a time written to the storage goes
+* stale while a tab waits a minute, or while the browser slows a hidden one.
+*
+* Every browser the script runs in has it. Where it is missing (jsdom) the
+* lock holds within the tab only.
+*/
+var heldHere = /* @__PURE__ */ new Set();
+/** Runs `run` unless this lock is held, here or in another tab; does not wait for it. */
+async function runIfFree(name, run) {
+	if (heldHere.has(name)) return { free: false };
+	heldHere.add(name);
+	try {
+		if (!("locks" in navigator)) return {
+			free: true,
+			value: await run()
+		};
+		let outcome = { free: false };
+		await navigator.locks.request(name, { ifAvailable: true }, async (lock) => {
+			if (lock !== null) outcome = {
+				free: true,
+				value: await run()
+			};
+		});
+		return outcome;
+	} finally {
+		heldHere.delete(name);
+	}
+}
+/** Runs `run` once no other tab is inside the same lock. For short steps only: the others wait. */
+async function runInTurn(name, run) {
+	if (!("locks" in navigator)) {
+		run();
+		return;
+	}
+	await navigator.locks.request(name, () => {
+		run();
+	});
+}
+/**
 * The site API, used for one thing only: finding the original files of posts
 * for the download manager. It works with the user's own key from settings
 * and is never called without one.
@@ -16217,8 +16258,9 @@ function buildApiUrl(query, credentials) {
 *
 * - requests of one tab go one after another, never two at once;
 * - a request starts no sooner than {@link API_MIN_INTERVAL_MS} after the
-*   one before it, counted across the tabs of the browser through a time
-*   kept in localStorage (downloads in two tabs share the key);
+*   one before it, counted across the tabs of the browser: each request takes
+*   the next free time and writes it to localStorage before it waits, so that
+*   two tabs never take the same one (downloads in two tabs share the key);
 * - an answer of "too many requests" is waited out and asked again a few
 *   times before the run fails.
 */
@@ -16226,8 +16268,11 @@ var API_MIN_INTERVAL_MS = 1100;
 /** How long to wait after "too many requests" before asking again. */
 var API_LIMIT_PAUSE_MS = 15e3;
 var HTTP_TOO_MANY_REQUESTS$2 = 429;
-/** When the last API request of any tab started, ms since epoch. */
+/** The time taken by the last API request of any tab, ms since epoch; it may be a little ahead. */
 var API_LAST_REQUEST_KEY = "ruledesk-web.api-last";
+/** A kept time further ahead than this is of a clock set back since, and is not waited for. */
+var API_AHEAD_MAX_MS = 2e4;
+var API_TURN_LOCK = "ruledesk-web.api-turn";
 var lastRequestAt = 0;
 var turn = Promise.resolve();
 function readSharedLast() {
@@ -16243,15 +16288,20 @@ function writeSharedLast(at) {
 		window.localStorage.setItem(API_LAST_REQUEST_KEY, String(at));
 	} catch {}
 }
+/** Takes the next free time for a request, for all the tabs, and keeps it. */
+function reserveTime() {
+	const now = Date.now();
+	const last = Math.max(lastRequestAt, readSharedLast());
+	lastRequestAt = last > now + API_AHEAD_MAX_MS ? now : Math.max(now, last + API_MIN_INTERVAL_MS);
+	writeSharedLast(lastRequestAt);
+}
 /** Resolves when this request may start; the requests of the tab queue up here. */
 function takeTurn() {
 	const mine = turn.then(async () => {
-		const now = Date.now();
-		const shared = Math.min(readSharedLast(), now);
-		const wait = Math.max(lastRequestAt, shared) + API_MIN_INTERVAL_MS - now;
+		await runInTurn(API_TURN_LOCK, reserveTime);
+		const wait = lastRequestAt - Date.now();
 		if (wait > 0) await sleep$1$1(wait);
-		lastRequestAt = Date.now();
-		writeSharedLast(lastRequestAt);
+		lastRequestAt = Math.max(lastRequestAt, Date.now());
 	});
 	turn = mine.catch(() => void 0);
 	return mine;
@@ -16311,11 +16361,16 @@ function ask(url) {
 		});
 	});
 }
-/** One API request, in its turn, asked again a few times after "too many requests". */
-async function requestText(query, credentials) {
+/**
+* One API request, in its turn, asked again a few times after "too many
+* requests". Null when the run was cancelled while the request waited.
+*/
+async function requestText(query, options) {
 	for (let attempt = 0;; attempt += 1) {
+		if (options.isCancelled()) return null;
 		await takeTurn();
-		const answer = await ask(buildApiUrl(query, credentials));
+		if (options.isCancelled()) return null;
+		const answer = await ask(buildApiUrl(query, options.credentials));
 		if (answer.status === HTTP_TOO_MANY_REQUESTS$2 && attempt < 3) {
 			await sleep$1$1(API_LIMIT_PAUSE_MS);
 			continue;
@@ -16369,9 +16424,10 @@ async function collectQuery(tags, options) {
 	const files = [];
 	let below = null;
 	for (;;) {
-		if (options.isCancelled()) return files;
 		const cursor = below === null ? "" : `${ID_BELOW_PREFIX}${String(below)}`;
-		const batch = parseApiPosts(await requestText({ tags: [base === ALL_QUERY ? "" : base, cursor].filter((part) => part.length > 0).join(" ") }, options.credentials));
+		const text = await requestText({ tags: [base === ALL_QUERY ? "" : base, cursor].filter((part) => part.length > 0).join(" ") }, options);
+		if (text === null) return files;
+		const batch = parseApiPosts(text);
 		if (batch.length === 0) return files;
 		let lowest = batch[0]?.postId ?? 0;
 		for (const file of batch) {
@@ -16394,8 +16450,9 @@ async function collectQuery(tags, options) {
 async function collectIds(ids, options) {
 	const files = [];
 	for (const id of ids) {
-		if (options.isCancelled()) break;
-		const found = parseApiPosts(await requestText({ id }, options.credentials));
+		const text = await requestText({ id }, options);
+		if (text === null) break;
+		const found = parseApiPosts(text);
 		const file = found.find((item) => item.postId === id) ?? found[0];
 		if (file !== void 0) files.push(file);
 		options.onProgress(files.length);
@@ -16526,7 +16583,8 @@ function progress(phase, message = "") {
 		message
 	};
 }
-async function saveOne(file, folder) {
+/** Saves a file, with one retry, unless the run was paused or cancelled before it. */
+async function saveOne(file, folder, isStopped) {
 	const name = `${folder}/${buildFileName(readFileMask(), file)}`;
 	try {
 		await downloadFile(file.url, name);
@@ -16535,6 +16593,7 @@ async function saveOne(file, folder) {
 		log.warn("downloads: file failed, retrying once", file.postId, first);
 	}
 	await sleep$2(RETRY_DELAY_MS);
+	if (isStopped()) return false;
 	try {
 		await downloadFile(file.url, name);
 		return true;
@@ -16553,7 +16612,7 @@ async function run$1() {
 	while (next < current.files.length) {
 		const file = current.files[next];
 		if (file === void 0) break;
-		const saved = await saveOne(file, current.folder);
+		const saved = await saveOne(file, current.folder, () => token !== runToken);
 		if (token !== runToken) return;
 		if (!saved) failed.push(file.postId);
 		next += 1;
@@ -16754,6 +16813,9 @@ var TAB_ID_RANDOM_RADIX = 36;
 var TAB_ID_RANDOM_SLICE_START = 2;
 var FAVORITES_SYNC_ERROR_NOT_LOGGED_IN = "not logged in or menu not found";
 var FAVORITES_SYNC_ERROR_UNEXPECTED_PAGE = "unexpected page";
+var FAVORITES_SYNC_ERROR_BUSY = "Favorites are being synced already, in this tab or in another one.";
+/** Held for the whole of a run, its pauses included. */
+var SYNC_LOCK = "ruledesk-web.favorites-sync";
 function createAbortResult(total, page, pages) {
 	return {
 		status: "aborted",
@@ -17017,8 +17079,16 @@ async function fetchFavoritesPageWithRetries(url, signal) {
 /**
 * Walks the site favorites list page-by-page and merges ids into local favs.
 * Only adds; never removes. Network I/O lives here only (explicit user click).
+* One run at a time in the whole browser: a second one asks for nothing.
 */
 async function runFavoritesSync(options) {
+	const run = await runIfFree(SYNC_LOCK, () => walkFavorites(options));
+	return run.free ? run.value : {
+		status: "error",
+		message: FAVORITES_SYNC_ERROR_BUSY
+	};
+}
+async function walkFavorites(options) {
 	const { onProgress, signal } = options;
 	const tabId = options.tabId ?? createFavoritesSyncTabId();
 	reloadFavs();
@@ -17105,7 +17175,7 @@ async function runFavoritesSync(options) {
 					pid,
 					cardCount
 				});
-				writeProgress({ running: true });
+				writeProgress({ running: false });
 				return {
 					status: "error",
 					message: FAVORITES_SYNC_ERROR_UNEXPECTED_PAGE
@@ -17118,7 +17188,7 @@ async function runFavoritesSync(options) {
 					pid,
 					lastPid
 				});
-				writeProgress({ running: true });
+				writeProgress({ running: false });
 				return {
 					status: "error",
 					message: FAVORITES_SYNC_ERROR_UNEXPECTED_PAGE
@@ -19074,6 +19144,22 @@ function chipKindOfTag(tag) {
 	}
 }
 var SEPARATOR = " ";
+var WORD_END = /\S*$/;
+var WORD_START = /^\S*/;
+/**
+* The word at the caret of the field being typed in, or "" when there is none.
+* It is not a tag yet: "zoot" on the way to "zootopia" was asked of the site,
+* and remembered as a general tag for good.
+*/
+function wordBeingTyped() {
+	let active = document.activeElement;
+	while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+	if (!(active instanceof HTMLInputElement) || active.value === active.defaultValue) return "";
+	const caret = active.selectionStart ?? active.value.length;
+	const before = WORD_END.exec(active.value.slice(0, caret))?.[0] ?? "";
+	const after = WORD_START.exec(active.value.slice(caret))?.[0] ?? "";
+	return tagKey(before + after);
+}
 /**
 * For a component that draws chips of tags: the kinds of those not known yet
 * are asked of the site, and the component is drawn again as they come, so a
@@ -19083,7 +19169,20 @@ function useTagKindLookup(tags) {
 	const [, bump] = useState(0);
 	const key = tags.join(SEPARATOR);
 	useEffect(() => {
-		lookUpTagKinds((key.length === 0 ? [] : key.split(SEPARATOR)).filter((tag) => chipKindOfTag(tag) === "default"));
+		if (key.length === 0) return;
+		let timer = 0;
+		const askWhenAtRest = () => {
+			timer = window.setTimeout(() => {
+				const typed = wordBeingTyped();
+				const unknown = key.split(SEPARATOR).filter((tag) => chipKindOfTag(tag) === "default");
+				lookUpTagKinds(unknown.filter((tag) => tagKey(tag) !== typed));
+				if (unknown.some((tag) => tagKey(tag) === typed)) askWhenAtRest();
+			}, 700);
+		};
+		askWhenAtRest();
+		return () => {
+			window.clearTimeout(timer);
+		};
 	}, [key]);
 	useEffect(() => onTagKindsLearned(() => {
 		bump((value) => value + 1);
@@ -23734,6 +23833,8 @@ var TEXT_LOADING_JOIN = " of ";
 var TEXT_END$1 = "End of feed";
 var TEXT_ERROR$1 = "Failed to load a part of the feed";
 var TEXT_RETRY$1 = "Retry";
+var TEXT_STALLED$1 = "Paused: the last pages added nothing to the screen";
+var TEXT_LOAD_MORE$1 = "Load more";
 var FEED_MERGE_CSS = `
 body.${FEED_MERGE_BODY_CLASS} ${SITE_SELECTORS.pagination} {
   display: none;
@@ -23884,6 +23985,9 @@ function mountFeedMerge(options) {
 	const seen = /* @__PURE__ */ new Set();
 	let shown = 0;
 	let running = false;
+	/** Pages read since a post was last seen on the screen; the first page of a group is not counted. */
+	let stalledLoads = 0;
+	const readBefore = /* @__PURE__ */ new Set([0]);
 	let lastRequestAt = 0;
 	const sentinelNear = () => {
 		const margin = PREFETCH_VIEWPORT_HEIGHTS * window.innerHeight;
@@ -23896,6 +24000,7 @@ function mountFeedMerge(options) {
 			imageList.append(thumb);
 		}
 		shown += thumbs.length;
+		if (thumbs.some((thumb) => !thumb.classList.contains(BLACKLISTED_CLASS))) stalledLoads = 0;
 		notifyThumbsAdded(imageList, thumbs);
 		options.onChange();
 	};
@@ -23919,6 +24024,20 @@ function mountFeedMerge(options) {
 		source.nextUrl = page.nextUrl;
 		status.textContent = "";
 	};
+	/** Says why the feed stands, with a button that goes on. */
+	const offer = (message, label, onClick) => {
+		status.textContent = message;
+		const button = document.createElement("button");
+		button.type = "button";
+		button.className = RETRY_CLASS;
+		button.textContent = label;
+		button.addEventListener("click", () => {
+			status.textContent = "";
+			onClick();
+			pump();
+		});
+		status.append(button);
+	};
 	const pump = async () => {
 		if (running) return;
 		running = true;
@@ -23931,20 +24050,20 @@ function mountFeedMerge(options) {
 					return;
 				}
 				if (shown > 0 && !sentinelNear()) return;
+				if (stalledLoads >= 2) {
+					stalledLoads = 0;
+					offer(TEXT_STALLED$1, TEXT_LOAD_MORE$1, () => {
+						stalledLoads = 1;
+					});
+					return;
+				}
 				try {
 					await readGroup(result.starving);
+					if (readBefore.has(result.starving)) stalledLoads += 1;
+					readBefore.add(result.starving);
 				} catch (error) {
 					log.warn("feed-merge: fetch failed", error);
-					status.textContent = TEXT_ERROR$1;
-					const retry = document.createElement("button");
-					retry.type = "button";
-					retry.className = RETRY_CLASS;
-					retry.textContent = TEXT_RETRY$1;
-					retry.addEventListener("click", () => {
-						status.textContent = "";
-						pump();
-					});
-					status.append(retry);
+					offer(TEXT_ERROR$1, TEXT_RETRY$1, () => void 0);
 					return;
 				}
 			}
@@ -26621,10 +26740,11 @@ function mountInfiniteScroll(_ctx) {
 	const appendBatch = async (requestUrl) => {
 		alignSiteAiFilter(currentListScope() ?? "posts");
 		const result = await fetchNextPage(requestUrl);
-		let added = 0;
+		let shown = 0;
 		const addedNodes = [];
 		pageNumber += 1;
 		imageList.append(createSeparator(pageNumber));
+		const heightBefore = pageHeight();
 		const existingIds = collectExistingThumbIds();
 		const blacklist = readSiteBlacklist();
 		for (const thumb of result.thumbs) {
@@ -26634,12 +26754,13 @@ function mountInfiniteScroll(_ctx) {
 			applyBlacklist(node, blacklist);
 			imageList.append(node);
 			addedNodes.push(node);
-			added += 1;
+			if (!node.classList.contains(CLASS_BLACKLISTED)) shown += 1;
 		}
 		notifyThumbsAdded(imageList, addedNodes);
 		return {
 			nextUrl: result.nextUrl,
-			added
+			shown,
+			heightBefore
 		};
 	};
 	const loadMore = async (options) => {
@@ -26658,7 +26779,6 @@ function mountInfiniteScroll(_ctx) {
 				lastRequestAt = Date.now();
 				setStatusLoading(status);
 				try {
-					const heightBefore = pageHeight();
 					const batch = await appendBatch(requestUrl);
 					nextUrl = batch.nextUrl;
 					clearStatus(status);
@@ -26666,8 +26786,8 @@ function mountInfiniteScroll(_ctx) {
 						finish();
 						return;
 					}
-					const grew = heightBefore === 0 || pageHeight() > heightBefore;
-					const useful = batch.added > 0 && grew;
+					const grew = batch.heightBefore === 0 || pageHeight() > batch.heightBefore;
+					const useful = batch.shown > 0 && grew;
 					stalledLoads = useful ? 0 : stalledLoads + 1;
 					const single = options?.single === true;
 					if (stalledLoads >= 2 || single && !useful) {
@@ -31980,35 +32100,35 @@ var followingFactory = null;
 var statsFactory = null;
 function getSettingsFactory() {
 	if (settingsFactory === null) settingsFactory = async () => {
-		const mod = await module.import('./settings-page-BnxoVYFa-CJ42CM_a.js');
+		const mod = await module.import('./settings-page-GRYmnby3--g_ygoFT.js');
 		return /* @__PURE__ */ createVNode(mod.SettingsPage, {});
 	};
 	return settingsFactory;
 }
 function getCollectionsFactory() {
 	if (collectionsFactory === null) collectionsFactory = async () => {
-		const mod = await module.import('./collections-page-DK2U5HeQ-4ZUEe26c.js');
+		const mod = await module.import('./collections-page-Cfv9HHCa-psdhFizE.js');
 		return /* @__PURE__ */ createVNode(mod.CollectionsPage, {});
 	};
 	return collectionsFactory;
 }
 function getFollowingFactory() {
 	if (followingFactory === null) followingFactory = async () => {
-		const mod = await module.import('./following-page-Bsm8e15P-y5G9W-xC.js');
+		const mod = await module.import('./following-page-Cs8p8dXO-VSgVae2b.js');
 		return /* @__PURE__ */ createVNode(mod.FollowingPage, {});
 	};
 	return followingFactory;
 }
 function getStatsFactory() {
 	if (statsFactory === null) statsFactory = async () => {
-		const mod = await module.import('./stats-section-BsJnGKCn-D_92j0qt.js');
+		const mod = await module.import('./stats-section-DW9mr6rA-Co_4t1S2.js');
 		return /* @__PURE__ */ createVNode(mod.StatsPage, {});
 	};
 	return statsFactory;
 }
 function collectionDetailFactory(collectionId) {
 	return async () => {
-		const mod = await module.import('./collection-detail-page-CZSYwOa5-DiReDesW.js');
+		const mod = await module.import('./collection-detail-page-5jpgTK_i-D03RlQ77.js');
 		return /* @__PURE__ */ createVNode(mod.CollectionDetailPage, { collectionId }, collectionId);
 	};
 }
@@ -33665,8 +33785,8 @@ async function startApp() {
 	await yieldToMain();
 	step("favorites sync resume", maybeResumeFavoritesSync);
 	step("stats point", recordStatsPoint);
-}var appBJKnUxxE=/*#__PURE__*/Object.freeze({__proto__:null,A:useEscape,C:FEATURES,D:fetchNextPage,E:featureSettingsGroup,F:readSiteBlacklist,I:writeSiteBlacklist,M:useTagKindLookup,N:chipKindOfTag,O:fetchArtistSnapshot,P:TAG_KIND_LOOKUP_SETTING_ID,S:isFeatureEnabled,T:SETTINGS_GROUPS,_:readViewMode,a:SETTINGS_SECTION_UPLOAD,b:applyCssOnlyFeatureEnabled,c:writeTagSets,d:FOLLOWING_VIEW_STATE_ID,f:PAGE_CENTRE_PADDING,g:isViewMode,h:VIEW_OPTIONS,i:saveBackground,j:topFavoriteTags,k:setGridFavButtonsVisible,l:navigateToRdwRoute,m:VIEW_LIST,n:clearBackground,o:TAG_SET_TAGS_MAX,p:VIEW_LABEL,r:loadBackground,s:readFreshTagSets,startApp:startApp,t:backgroundTooLarge,u:COLLECTIONS_VIEW_STATE_ID,v:writeViewMode,w:SETTINGS_GROUP,x:getFeatureChoice,y:applyCssOnlyFeatureChoice});exports("aW",appBJKnUxxE);})}}));
-System.register("./settings-page-BnxoVYFa-CJ42CM_a.js", ['./app-BJKnUxxE-DFaFzwDH.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var useState,
+}var appBdWgLabj=/*#__PURE__*/Object.freeze({__proto__:null,A:useEscape,C:FEATURES,D:fetchNextPage,E:featureSettingsGroup,F:readSiteBlacklist,I:writeSiteBlacklist,M:useTagKindLookup,N:chipKindOfTag,O:fetchArtistSnapshot,P:TAG_KIND_LOOKUP_SETTING_ID,S:isFeatureEnabled,T:SETTINGS_GROUPS,_:readViewMode,a:SETTINGS_SECTION_UPLOAD,b:applyCssOnlyFeatureEnabled,c:writeTagSets,d:FOLLOWING_VIEW_STATE_ID,f:PAGE_CENTRE_PADDING,g:isViewMode,h:VIEW_OPTIONS,i:saveBackground,j:topFavoriteTags,k:setGridFavButtonsVisible,l:navigateToRdwRoute,m:VIEW_LIST,n:clearBackground,o:TAG_SET_TAGS_MAX,p:VIEW_LABEL,r:loadBackground,s:readFreshTagSets,startApp:startApp,t:backgroundTooLarge,u:COLLECTIONS_VIEW_STATE_ID,v:writeViewMode,w:SETTINGS_GROUP,x:getFeatureChoice,y:applyCssOnlyFeatureChoice});exports("aW",appBdWgLabj);})}}));
+System.register("./settings-page-GRYmnby3--g_ygoFT.js", ['./app-BdWgLabj-DaJOL_cK.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var useState,
 useRef,
 useEffect,
 settingsSectionFromHash,
@@ -36739,7 +36859,7 @@ function SettingsPage() {
 		]
 	});
 }})}}));
-System.register("./collections-page-DK2U5HeQ-4ZUEe26c.js", ['./___monkey.entry.js','./app-BJKnUxxE-DFaFzwDH.js','./filter-terms-Y4_Wjz7R-BEg4vKxh.js'],(function(exports){'use strict';var reloadFromStorage,
+System.register("./collections-page-Cfv9HHCa-psdhFizE.js", ['./___monkey.entry.js','./app-BdWgLabj-DaJOL_cK.js','./filter-terms-Y4_Wjz7R-w67QUbSQ.js'],(function(exports){'use strict';var reloadFromStorage,
 load,
 listCollectionGroups,
 UI_TEXT,
@@ -36939,8 +37059,9 @@ async function runCollectionsCheck(collections, onProgress, isCancelled) {
 			alignSiteAiFilter(AI_SCOPE_COLLECTIONS);
 			const page = await fetchNextPage(url).catch(async () => {
 				await pause(CHECK_RETRY_MS);
-				return fetchNextPage(url);
+				return isCancelled() ? null : fetchNextPage(url);
 			});
+			if (page === null) break;
 			const list = page.thumbs[0]?.parentElement ?? null;
 			const doc = page.thumbs[0]?.ownerDocument ?? null;
 			if (list !== null) setDynamicCover(collection.id, readFirstThumbUrls(list, COVER_SIZE));
@@ -38239,7 +38360,7 @@ function CollectionsPage() {
 		]
 	});
 }})}}));
-System.register("./following-page-Bsm8e15P-y5G9W-xC.js", ['./___monkey.entry.js','./app-BJKnUxxE-DFaFzwDH.js','./filter-terms-Y4_Wjz7R-BEg4vKxh.js'],(function(exports){'use strict';var reloadFromStorage,
+System.register("./following-page-Cs8p8dXO-VSgVae2b.js", ['./___monkey.entry.js','./app-BdWgLabj-DaJOL_cK.js','./filter-terms-Y4_Wjz7R-w67QUbSQ.js'],(function(exports){'use strict';var reloadFromStorage,
 getSeenPostId,
 listFollowGroups,
 followKindOf,
@@ -38319,8 +38440,8 @@ followKindOf=module.cl;
 FOLLOW_KIND_ARTIST=module.aH;
 ARTISTS_EMPTY_HINT=module.dB;
 ARTISTS_EMPTY_TITLE=module.dC;
-SEARCH_PATH=module.X;
-SEARCH_PARAM_PAGE=module.U;
+SEARCH_PATH=module.T;
+SEARCH_PARAM_PAGE=module.O;
 SEARCH_PAGE=module.cC;
 SEARCH_SECTION=module.cs;
 ARTIST_FILTER_LABEL=module.dD;
@@ -39156,6 +39277,7 @@ function FollowingPage() {
 				await sleep(REFRESH_INTERVAL_MS);
 				if (cancelRefreshRef.current) break;
 			}
+			if (!readArtists().some((entry) => entry.tag === artist.tag)) continue;
 			try {
 				alignSiteAiFilter(AI_SCOPE_FOLLOWING);
 				rememberArtistSnapshot(artist.tag, await fetchArtistSnapshot(artist.tag));
@@ -39525,7 +39647,7 @@ function FollowingPage() {
 		]
 	});
 }})}}));
-System.register("./filter-terms-Y4_Wjz7R-BEg4vKxh.js", ['./app-BJKnUxxE-DFaFzwDH.js'],(function(exports){'use strict';var useState,
+System.register("./filter-terms-Y4_Wjz7R-w67QUbSQ.js", ['./app-BdWgLabj-DaJOL_cK.js'],(function(exports){'use strict';var useState,
 useContext,
 OverlayInPlace,
 useRef,
@@ -40478,7 +40600,7 @@ function matchesAnyTerm(texts, terms) {
 	const lowered = texts.map((text) => text.toLowerCase());
 	return terms.some((term) => lowered.some((text) => text.includes(term)));
 }})}}));
-System.register("./stats-section-BsJnGKCn-D_92j0qt.js", ['./app-BJKnUxxE-DFaFzwDH.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var createVNode,
+System.register("./stats-section-DW9mr6rA-Co_4t1S2.js", ['./app-BdWgLabj-DaJOL_cK.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var createVNode,
 Card,
 useState,
 useEffect,
@@ -40494,8 +40616,8 @@ object,
 number,
 optional,
 string,
-setFeatureState,
 int,
+setFeatureState,
 FETCH_CREDENTIALS,
 SEARCH_PATH,
 SEARCH_PARAM_PAGE,
@@ -40518,11 +40640,11 @@ object=module.o;
 number=module.n;
 optional=module.g;
 string=module.s;
-setFeatureState=module.k;
 int=module.i;
+setFeatureState=module.k;
 FETCH_CREDENTIALS=module.$;
-SEARCH_PATH=module.X;
-SEARCH_PARAM_PAGE=module.U;
+SEARCH_PATH=module.T;
+SEARCH_PARAM_PAGE=module.O;
 },function(module){
 formatDayTime=module.f;
 formatMonth=module.a;
@@ -40646,12 +40768,20 @@ function sleep(ms) {
 		window.setTimeout(resolve, ms);
 	});
 }
+var reading = null;
 /**
-* Reads the user's profile numbers and stores them. Two requests. Throws with
-* a readable reason on a network error, a non-OK status, a missing profile
-* link or a page without the table.
+* Reads the user's profile numbers and stores them. Two requests; asked again
+* while they are on their way (Statistics closed and opened), it gives the same
+* answer and makes no more. Throws with a readable reason on a network error, a
+* non-OK status, a missing profile link or a page without the table.
 */
-async function refreshProfileStats() {
+function refreshProfileStats() {
+	reading ??= readFromSite().finally(() => {
+		reading = null;
+	});
+	return reading;
+}
+async function readFromSite() {
 	const base = window.location.href;
 	const profileUrl = readProfileUrl(await fetchPage(accountHomeUrl()), base);
 	if (profileUrl === null) throw new Error(NOT_LOGGED_IN_ERROR);
@@ -41211,7 +41341,7 @@ function formatMonth(time) {
 		year: "numeric"
 	});
 }})}}));
-System.register("./collection-detail-page-CZSYwOa5-DiReDesW.js", ['./app-BJKnUxxE-DFaFzwDH.js','./___monkey.entry.js'],(function(exports){'use strict';var useState,
+System.register("./collection-detail-page-5jpgTK_i-D03RlQ77.js", ['./app-BdWgLabj-DaJOL_cK.js','./___monkey.entry.js'],(function(exports){'use strict';var useState,
 useEscape,
 useRef,
 useMemo,
@@ -41275,10 +41405,10 @@ renameCollection=module.bO;
 deleteCollection=module.bN;
 RDW_ROUTE_COLLECTIONS=module.dQ;
 restorePosts=module.dR;
-SEARCH_PARAM_PAGE=module.U;
+SEARCH_PARAM_PAGE=module.O;
 SEARCH_PAGE=module.cC;
 SEARCH_SECTION_VIEW=module.cD;
-SEARCH_PATH=module.X;
+SEARCH_PATH=module.T;
 collectionQueueHash=module.dS;
 }],execute:(function(){exports("CollectionDetailPage",CollectionDetailPage);var CELL_SIZE_PX = 200;
 var GRID_GAP_PX = 4;

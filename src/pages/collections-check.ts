@@ -91,8 +91,11 @@ export async function runCollectionsCheck(
       alignSiteAiFilter(AI_SCOPE_COLLECTIONS);
       const page = await fetchNextPage(url).catch(async () => {
         await pause(CHECK_RETRY_MS);
-        return fetchNextPage(url);
+        return isCancelled() ? null : fetchNextPage(url);
       });
+      if (page === null) {
+        break;
+      }
       const list = page.thumbs[0]?.parentElement ?? null;
       const doc = page.thumbs[0]?.ownerDocument ?? null;
       if (list !== null) {
