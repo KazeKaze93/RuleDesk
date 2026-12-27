@@ -2,6 +2,13 @@
 
 What changed for the user in each version, newest first. Versions before 0.12.0 are not listed.
 
+## 0.75.11
+
+- "Download results" with AI posts hidden leaves them out of the download too. The API does not see the site's switch and gave them all the same
+- Related posts follow the choice of AI posts made in Posts. Before, they followed the list opened last, so the same post could show them or not. The favorites in that tab follow the choice made in Favorites
+- A background from a file, with no disk space left, was not saved and nothing was said. Now the reason is shown
+- Import: when only the background cannot be saved, the rest is imported, and the reason is shown. Before, the import never ended
+
 ## 0.75.10
 
 Search:

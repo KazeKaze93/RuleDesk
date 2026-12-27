@@ -58,6 +58,14 @@ const AI_SCOPES: readonly AiScope[] = [
 /** The tag the site puts on an AI post; Favorites is narrowed by it. */
 export const AI_TAG = "ai_generated";
 
+/** True for the tags of an AI post, as the index of favorites holds them. */
+export function hasAiTag(tags: string): boolean {
+  return tags.toLowerCase().split(/\s+/).includes(AI_TAG);
+}
+
+/** Leaves AI posts out of a search. */
+export const NO_AI_TERM = `-${AI_TAG}`;
+
 export { AI_STATE_ID };
 const STATE_ALL = AI_STATE_ALL;
 const STATE_HIDE = AI_STATE_HIDE;
@@ -278,12 +286,34 @@ export function alignSiteAiFilter(scope: AiScope): boolean {
 }
 
 /**
+ * A search for the API of the site, as `scope` shows it. The switch is a
+ * cookie of the pages, and the API is another host: with AI posts hidden it
+ * gives them all the same, so they are left out by their tag.
+ */
+export function apiQueryIn(scope: AiScope, query: string): string {
+  const tokens = query.split(/\s+/).filter((token) => token.length > 0);
+  return aiHiddenIn(scope) && !tokens.includes(NO_AI_TERM)
+    ? [...tokens, NO_AI_TERM].join(" ")
+    : query;
+}
+
+/** Ends when the last request asked for with the switch moved has its answer. */
+let switchFree: Promise<unknown> = Promise.resolve();
+
+/**
  * Runs one request to the site with its switch set for `scope`, then puts the
  * switch back. For a request made from a page of another part: the counter
  * beside Feed is read from any page. The switch is put back only when the
  * answer has come, because the browser reads the cookie after `fetch` returns.
+ * One at a time: two at once would put back each other's setting.
  */
-export async function withSiteAiFilter<T>(scope: AiScope, run: () => Promise<T>): Promise<T> {
+export function withSiteAiFilter<T>(scope: AiScope, run: () => Promise<T>): Promise<T> {
+  const turn = switchFree.then(() => runWithSwitch(scope, run));
+  switchFree = turn.catch(() => undefined);
+  return turn;
+}
+
+async function runWithSwitch<T>(scope: AiScope, run: () => Promise<T>): Promise<T> {
   const before = readSiteAiFilter();
   const changed = alignSiteAiFilter(scope);
   try {

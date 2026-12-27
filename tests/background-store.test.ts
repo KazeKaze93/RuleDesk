@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   APPEARANCE_BACKGROUND_KEY,
+  APPEARANCE_BACKGROUND_NO_SPACE,
   APPEARANCE_BACKGROUND_TOO_LARGE,
 } from "../src/config/constants";
 import {
@@ -11,6 +12,8 @@ import {
 } from "../src/storage/background-store";
 
 const memory = new Map<string, unknown>();
+/** The browser has no room: a write succeeds, and is undone while it is being finished. */
+let diskFull = false;
 
 type StoreMap = Map<IDBValidKey, unknown>;
 type DbStores = Map<string, StoreMap>;
@@ -59,6 +62,7 @@ function installFakeIndexedDb(): void {
   class FakeTransaction {
     oncomplete: ((event: Event) => void) | null = null;
     onerror: ((event: Event) => void) | null = null;
+    onabort: ((event: Event) => void) | null = null;
     error: DOMException | null = null;
     readonly #store: StoreMap;
     readonly #mode: IDBTransactionMode;
@@ -122,6 +126,12 @@ function installFakeIndexedDb(): void {
     #maybeComplete(): void {
       if (this.#pending === 0) {
         queueMicrotask(() => {
+          if (diskFull && this.#mode === "readwrite") {
+            // As Edge does it (27.12.2026): no "error", neither here nor on the request.
+            this.error = new DOMException("", "QuotaExceededError");
+            this.onabort?.(new Event("abort"));
+            return;
+          }
           this.oncomplete?.(new Event("complete"));
         });
       }
@@ -199,6 +209,7 @@ function installGmMocks(): void {
 
 describe("background-store", () => {
   beforeEach(() => {
+    diskFull = false;
     installGmMocks();
     installFakeIndexedDb();
   });
@@ -213,6 +224,14 @@ describe("background-store", () => {
     await expect(loadBackground()).resolves.toBe(dataUrl);
     await clearBackground();
     await expect(loadBackground()).resolves.toBeNull();
+  });
+
+  it("says that there is no space instead of never ending", async () => {
+    diskFull = true;
+    await expect(saveBackground("data:image/png;base64,abcd")).rejects.toThrow(
+      APPEARANCE_BACKGROUND_NO_SPACE,
+    );
+    await expect(clearBackground()).resolves.toBeUndefined();
   });
 
   it("rejects oversized payloads", async () => {

@@ -1,6 +1,7 @@
 import {
   APPEARANCE_BACKGROUND_KEY,
   APPEARANCE_BACKGROUND_MAX_BYTES,
+  APPEARANCE_BACKGROUND_NO_SPACE,
   APPEARANCE_BACKGROUND_TOO_LARGE,
 } from "../config/constants";
 import { log } from "../log";
@@ -10,6 +11,8 @@ const BACKGROUND_DB_VERSION = 1;
 const BACKGROUND_STORE_NAME = "background";
 /** Single record key inside the object store. */
 const BACKGROUND_RECORD_KEY = "dataUrl";
+/** The name of the error of a write the browser has no room for. */
+const QUOTA_ERROR_NAME = "QuotaExceededError";
 
 type GmGetValue = (key: string, defaultValue?: unknown) => unknown;
 type GmSetValue = (key: string, value: unknown) => void;
@@ -87,6 +90,18 @@ function idbGet(db: IDBDatabase): Promise<string | null> {
   });
 }
 
+/**
+ * Why a write was undone. A write there is no room for fails when it is being
+ * finished: the request has succeeded by then, and the browser tells of it by
+ * "abort" alone, never by "error". Not listened to, the save never ended.
+ */
+function abortReason(tx: IDBTransaction, fallback: string): Error {
+  if (tx.error?.name === QUOTA_ERROR_NAME) {
+    return new Error(APPEARANCE_BACKGROUND_NO_SPACE);
+  }
+  return tx.error ?? new Error(fallback);
+}
+
 function idbPut(db: IDBDatabase, dataUrl: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const tx = db.transaction(BACKGROUND_STORE_NAME, "readwrite");
@@ -100,6 +115,9 @@ function idbPut(db: IDBDatabase, dataUrl: string): Promise<void> {
     };
     tx.onerror = () => {
       reject(tx.error ?? new Error("background-store: put transaction failed"));
+    };
+    tx.onabort = () => {
+      reject(abortReason(tx, "background-store: put undone"));
     };
   });
 }
@@ -117,6 +135,9 @@ function idbDelete(db: IDBDatabase): Promise<void> {
     };
     tx.onerror = () => {
       reject(tx.error ?? new Error("background-store: delete transaction failed"));
+    };
+    tx.onabort = () => {
+      reject(abortReason(tx, "background-store: delete undone"));
     };
   });
 }
