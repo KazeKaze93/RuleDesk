@@ -323,6 +323,23 @@ export function addCollection(name: string, tags: TagEntry[]): Collection {
   return collection;
 }
 
+function foldCollectionName(name: string): string {
+  return name.trim().toLowerCase();
+}
+
+/**
+ * True when a collection cannot be renamed to `name` because another one has
+ * it, in any case. Its own name in another case is free to it, also when an
+ * older version already let two collections share that name.
+ */
+export function isRenameTaken(id: string, name: string): boolean {
+  const key = foldCollectionName(name);
+  const same = reloadFromStorage().collections.filter(
+    (item) => foldCollectionName(item.name) === key,
+  );
+  return same.length > 0 && !same.some((item) => item.id === id);
+}
+
 export function renameCollection(id: string, name: string): Collection | null {
   const data = reloadFromStorage();
   const target = data.collections.find((item) => item.id === id);
@@ -708,6 +725,9 @@ export function restorePosts(snapshot: CollectionPostsSnapshot): Collection | nu
   if (snapshot.posts.length === 0) {
     return target;
   }
+  // The places in the snapshot are places in what was shown, with the posts
+  // added since the shuffle, which `shuffledOrder` does not hold.
+  const shown = collectionDisplayOrder(target);
   const postIds = [...(target.postIds ?? [])];
   const thumbs: Record<string, string> = { ...(target.thumbs ?? {}) };
   const byInsertion = [...snapshot.posts].sort(
@@ -729,7 +749,7 @@ export function restorePosts(snapshot: CollectionPostsSnapshot): Collection | nu
   target.postIds = postIds;
   target.thumbs = thumbs;
   if (target.shuffledOrder !== undefined && target.shuffledOrder !== null) {
-    const order = [...target.shuffledOrder];
+    const order = shown;
     const byDisplay = [...snapshot.posts].sort(
       (left, right) => left.displayIndex - right.displayIndex,
     );

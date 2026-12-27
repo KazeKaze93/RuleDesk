@@ -1,5 +1,5 @@
 import type { JSX, TargetedMouseEvent, TargetedSubmitEvent } from "preact";
-import { useCallback, useMemo, useRef, useState } from "preact/hooks";
+import { useCallback, useEffect, useMemo, useRef, useState } from "preact/hooks";
 
 import {
   SEARCH_PAGE,
@@ -16,8 +16,10 @@ import type { CollectionPostsSnapshot } from "../storage/store";
 import {
   deleteCollection,
   getCollectionOrder,
+  isRenameTaken,
   listPlaylists,
   movePostInCollection,
+  reloadFromStorage,
   removePostsFromCollection,
   renameCollection,
   resetCollectionOrder,
@@ -32,6 +34,7 @@ import {
   TextField,
   Toast,
 } from "../ui/kit";
+import { COLLECTION_PICKER_TEXT } from "../ui/collection-picker";
 import { navigateToRdwRoute } from "./router";
 import {
   collectionQueueHash,
@@ -40,6 +43,9 @@ import {
 } from "./constants";
 import { useEscape } from "../ui/use-escape";
 
+const EVENT_PAGESHOW = "pageshow";
+const EVENT_VISIBILITY = "visibilitychange";
+const VISIBILITY_HIDDEN = "hidden";
 const CELL_SIZE_PX = 200;
 const GRID_GAP_PX = 4;
 const SECTION_GAP_PX = 12;
@@ -78,6 +84,7 @@ const CLASS_FALLBACK = "rdw-collection-fallback";
 const CLASS_MISSING = "rdw-collection-missing";
 const CLASS_DIALOG_FORM = "rdw-collection-dialog-form";
 const CLASS_DIALOG_ACTIONS = "rdw-collection-dialog-actions";
+const CLASS_DIALOG_ERROR = "rdw-collection-dialog-error";
 
 const LABEL_BACK = "← Collections";
 const LABEL_SHUFFLE = "Shuffle";
@@ -196,6 +203,10 @@ const COLLECTION_DETAIL_CSS = `
   display: flex;
   justify-content: flex-end;
   gap: ${String(ACTIONS_GAP_PX)}px;
+}
+.${CLASS_DIALOG_ERROR} {
+  margin: 0;
+  color: var(--rdw-danger);
 }
 .${CLASS_CELL}.${CLASS_MARK_SELECTED} {
   outline: ${SELECT_OUTLINE_WIDTH} solid var(--rdw-accent, ${ACCENT_FALLBACK});
@@ -429,13 +440,18 @@ function BackToCollections(): JSX.Element {
 export function CollectionDetailPage(
   props: CollectionDetailPageProps,
 ): JSX.Element {
-  const [revision, setRevision] = useState(0);
+  const [revision, setRevision] = useState(() => {
+    // Opened over a page read long ago: another tab may have changed the data.
+    reloadFromStorage();
+    return 0;
+  });
   const [selecting, setSelecting] = useState(false);
   // Escape leaves the selection, as Cancel does.
   useEscape(selecting, leaveSelectMode);
   const [selected, setSelected] = useState<ReadonlySet<number>>(() => new Set());
   const [renameOpen, setRenameOpen] = useState(false);
   const [nameDraft, setNameDraft] = useState("");
+  const [renameError, setRenameError] = useState("");
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [toast, setToast] = useState<RemovalToast | null>(null);
   const toastRef = useRef<RemovalToast | null>(null);
@@ -452,6 +468,23 @@ export function CollectionDetailPage(
   const refresh = useCallback((): void => {
     setRevision((value) => value + 1);
   }, []);
+
+  useEffect(() => {
+    // Back at this tab, or at this page with the browser's Back: read again.
+    const onReturn = (): void => {
+      if (document.visibilityState === VISIBILITY_HIDDEN) {
+        return;
+      }
+      reloadFromStorage();
+      refresh();
+    };
+    window.addEventListener(EVENT_PAGESHOW, onReturn);
+    document.addEventListener(EVENT_VISIBILITY, onReturn);
+    return (): void => {
+      window.removeEventListener(EVENT_PAGESHOW, onReturn);
+      document.removeEventListener(EVENT_VISIBILITY, onReturn);
+    };
+  }, [refresh]);
 
   const onToastClose = useCallback((): void => {
     toastRef.current = null;
@@ -534,6 +567,7 @@ export function CollectionDetailPage(
       return;
     }
     setNameDraft(detail.name);
+    setRenameError("");
     setRenameOpen(true);
   }
 
@@ -541,6 +575,10 @@ export function CollectionDetailPage(
     event.preventDefault();
     const trimmed = nameDraft.trim();
     if (trimmed.length < NAME_MIN_LENGTH) {
+      return;
+    }
+    if (isRenameTaken(props.collectionId, trimmed)) {
+      setRenameError(COLLECTION_PICKER_TEXT.nameTaken);
       return;
     }
     renameCollection(props.collectionId, trimmed);
@@ -721,8 +759,16 @@ export function CollectionDetailPage(
                 id={RENAME_INPUT_ID}
                 label={UI_TEXT.nameLabel}
                 value={nameDraft}
-                onChange={setNameDraft}
+                onChange={(value) => {
+                  setNameDraft(value);
+                  setRenameError("");
+                }}
               />
+              {renameError.length > 0 ? (
+                <p className={CLASS_DIALOG_ERROR} role="alert">
+                  {renameError}
+                </p>
+              ) : null}
               <div className={CLASS_DIALOG_ACTIONS}>
                 <Button
                   type="button"

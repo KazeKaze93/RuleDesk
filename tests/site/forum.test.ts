@@ -10,11 +10,14 @@ import {
   FORUM_STICKY_ROW_CLASS,
   FORUM_TOOLBAR_CLASS,
   FORUM_UNIT_ATTRIBUTE,
+  FORUM_MEMORY_MAX,
   dressForumRow,
+  forumBadge,
   isStickyRow,
   mountListPages,
   repliesUnit,
   rowSignature,
+  withForumEntries,
 } from "../../src/site/list-pages";
 import { SITE_SKIN_CSS } from "../../src/skin/site-skin";
 import { clearStorageCache, getFeatureState, setFeatureState } from "../../src/storage/store";
@@ -101,7 +104,7 @@ describe("the topics list", () => {
     mountListPages("?page=forum&s=list");
     expect(document.querySelector(`.${FORUM_BADGE_CLASS}`)).toBeNull();
     expect(document.querySelector(`.${FORUM_TOOLBAR_CLASS}`)?.children).toHaveLength(0);
-    expect(Object.keys(Object(getFeatureState(FORUM_STATE_ID)))).toEqual(["13927", "39777", "40001"]);
+    expect(Object.keys(Object(getFeatureState(FORUM_STATE_ID)))).toEqual(["t13927", "t39777", "t40001"]);
     // The rows are dressed all the same.
     expect(row(0).querySelector(`.${FORUM_PIN_CLASS}`)).not.toBeNull();
   });
@@ -162,6 +165,44 @@ describe("the topics list", () => {
       cell.click();
     }
     expect(opened).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("the memory of topics", () => {
+  const FIRST_ID = 1000;
+  /** As earlier versions stored it: bare ids. */
+  const full = (): Record<string, string> =>
+    Object.fromEntries(
+      Array.from({ length: FORUM_MEMORY_MAX }, (_, index) => [String(FIRST_ID + index), "x"]),
+    );
+
+  it("forgets the topic read longest ago, not the one with the smallest id", () => {
+    let kept = withForumEntries(full(), [["5", "sticky"]]);
+    kept = withForumEntries(kept, [["9000", "x"]]);
+    expect(Object.keys(kept)).toHaveLength(FORUM_MEMORY_MAX);
+    expect(forumBadge(kept, "5", "sticky")).toBeNull();
+    expect(forumBadge(kept, "9000", "x")).toBeNull();
+    expect(forumBadge(kept, String(FIRST_ID), "x")).toBe("new");
+    expect(forumBadge(kept, String(FIRST_ID + 1), "x")).toBe("new");
+    expect(forumBadge(kept, String(FIRST_ID + 2), "x")).toBeNull();
+  });
+
+  it("keeps the read topics of the page when another one is opened there", () => {
+    installGmMocks();
+    page(PLAIN + ONE_REPLY);
+    const signature = rowSignature(row(0));
+    // Read long ago: the first in line to be forgotten.
+    setFeatureState(FORUM_STATE_ID, withForumEntries({}, [
+      ["39777", signature],
+      ...Object.entries(full()).slice(1),
+    ]));
+    mountListPages("?page=forum&s=list");
+    row(1).querySelector("a")?.click();
+    const kept = Object.fromEntries(
+      Object.entries(Object(getFeatureState(FORUM_STATE_ID))).map(([key, value]) => [key, String(value)]),
+    );
+    expect(forumBadge(kept, "39777", signature)).toBeNull();
+    expect(forumBadge(kept, String(FIRST_ID + 1), "x")).toBe("new");
   });
 });
 

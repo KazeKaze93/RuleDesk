@@ -1,4 +1,5 @@
 import { findOriginalAnchor, IMAGE_ID } from "./post-panel/site-reads";
+import { holdPostArrowKeys } from "../site/post-arrow-keys";
 import { featureBodyClass, type Feature, type FeatureContext } from "./types";
 
 /**
@@ -30,6 +31,8 @@ export const MAX_SCALE = 8;
 export const ZOOM_STEP = 1.2;
 /** A press that moves less than this is a click, not a drag. */
 const DRAG_SLOP_PX = 4;
+/** The bit of the main button in `buttons` of a pointer event. */
+const MAIN_BUTTON_BIT = 1;
 
 const LABEL_VIEWER = "Picture viewer";
 const LABEL_ZOOM_IN = "Zoom in";
@@ -265,6 +268,7 @@ export function closeImageViewer(): void {
   }
   const { root, opener } = viewer;
   viewer = null;
+  holdPostArrowKeys(VIEWER_ID, false);
   root.remove();
   document.removeEventListener("keydown", onKeyDown, true);
   window.removeEventListener("resize", onResize);
@@ -419,7 +423,18 @@ export function openImageViewer(url: string, opener: HTMLElement | null): void {
     { passive: false },
   );
 
-  let drag: { startX: number; startY: number; x: number; y: number; moved: boolean } | null = null;
+  let drag: {
+    startX: number;
+    startY: number;
+    x: number;
+    y: number;
+    moved: boolean;
+    onPicture: boolean;
+  } | null = null;
+  const endDrag = (): void => {
+    drag = null;
+    root.classList.remove(DRAGGING_CLASS);
+  };
   root.addEventListener("pointerdown", (event) => {
     if (event.button !== 0) {
       return;
@@ -430,11 +445,16 @@ export function openImageViewer(url: string, opener: HTMLElement | null): void {
       x: created.state.x,
       y: created.state.y,
       moved: false,
+      onPicture: event.target === image,
     };
-    root.setPointerCapture?.(event.pointerId);
   });
   root.addEventListener("pointermove", (event) => {
     if (drag === null) {
+      return;
+    }
+    if ((event.buttons & MAIN_BUTTON_BIT) === 0) {
+      // Let go outside the window before the drag had begun: nobody told us.
+      endDrag();
       return;
     }
     const dx = event.clientX - drag.startX;
@@ -442,17 +462,23 @@ export function openImageViewer(url: string, opener: HTMLElement | null): void {
     if (!drag.moved && Math.hypot(dx, dy) < DRAG_SLOP_PX) {
       return;
     }
-    drag.moved = true;
+    if (!drag.moved) {
+      drag.moved = true;
+      // Only now: a captured pointer gives the root as the target of its
+      // pointerup, click and dblclick, so a plain click on the picture was
+      // taken for one beside it.
+      root.setPointerCapture?.(event.pointerId);
+    }
     root.classList.add(DRAGGING_CLASS);
     created.state = { ...created.state, x: drag.x + dx, y: drag.y + dy };
     render(created);
   });
-  root.addEventListener("pointerup", (event) => {
+  root.addEventListener("pointercancel", endDrag);
+  root.addEventListener("pointerup", () => {
     const ended = drag;
-    drag = null;
-    root.classList.remove(DRAGGING_CLASS);
+    endDrag();
     // A plain click outside the picture closes the viewer; a drag does not.
-    if (ended !== null && !ended.moved && event.target !== image) {
+    if (ended !== null && !ended.moved && !ended.onPicture) {
       closeImageViewer();
     }
   });
@@ -470,6 +496,7 @@ export function openImageViewer(url: string, opener: HTMLElement | null): void {
   });
 
   viewer = created;
+  holdPostArrowKeys(VIEWER_ID, true);
   document.body.append(root);
   document.addEventListener("keydown", onKeyDown, true);
   window.addEventListener("resize", onResize);

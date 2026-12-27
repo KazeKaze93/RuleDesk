@@ -1,7 +1,9 @@
 import { SEARCH_PARAM_PID, SEARCH_PARAM_TAGS } from "../config/constants";
+import { isMetatag } from "../search/metatags";
 import { withoutSortRandom } from "../search/query";
 import type { PostCount } from "../storage/schema";
 import { SITE_SELECTORS, extractPostIdFromThumb } from "./selectors";
+import { decodeTagEntities } from "./tag-entities";
 
 /**
  * Readers for a results page (`page=post&s=list`): the live document or one
@@ -11,7 +13,6 @@ import { SITE_SELECTORS, extractPostIdFromThumb } from "./selectors";
 const QUERY_MARK = "?";
 const PID_PATTERN = /^\d+$/;
 const EXCLUDE_MARK = "-";
-const FILTER_MARK = ":";
 const OR_MARKS: readonly string[] = ["(", ")", "~"];
 const NON_DIGITS = /\D/g;
 const TOKEN_SPLIT = /\s+/;
@@ -87,7 +88,10 @@ function readPidFromLink(link: Element): number | null {
   return Number(raw);
 }
 
-/** The tag of a search that is exactly one plain tag, else null. */
+/**
+ * The tag of a search that is exactly one plain tag, else null. A page opened
+ * from the site's tag list has the tag in its address with entities in it.
+ */
 export function readSingleTag(tagsParam: string): string | null {
   const tokens = withoutSortRandom(tagsParam).split(" ");
   const tag = tokens[0];
@@ -96,12 +100,12 @@ export function readSingleTag(tagsParam: string): string | null {
   }
   if (
     tag.startsWith(EXCLUDE_MARK) ||
-    tag.includes(FILTER_MARK) ||
+    isMetatag(tag) ||
     OR_MARKS.includes(tag)
   ) {
     return null;
   }
-  return tag.toLowerCase();
+  return decodeTagEntities(tag).toLowerCase();
 }
 
 function rowLinksToTag(row: Element, tag: string): boolean {
@@ -114,7 +118,7 @@ function rowLinksToTag(row: Element, tag: string): boolean {
     const linked = new URLSearchParams(href.slice(mark + QUERY_MARK.length)).get(
       SEARCH_PARAM_TAGS,
     );
-    if (linked !== null && linked.trim().toLowerCase() === tag) {
+    if (linked !== null && decodeTagEntities(linked.trim()).toLowerCase() === tag) {
       return true;
     }
   }

@@ -1,3 +1,4 @@
+import { isMetatag } from "../search/metatags";
 import type { JSX } from "preact";
 import { useEffect, useRef, useState } from "preact/hooks";
 
@@ -15,7 +16,6 @@ import {
 import { AutocompleteField, type AutocompleteOption } from "./kit";
 
 /** `sort:random`, `score:>=10`, `id:>5`: a filter, not a tag name. */
-const FILTER_MARK = ":";
 const TRAILING_SPACE = /\s$/;
 const LAST_TOKEN = /(\S+)$/;
 
@@ -59,7 +59,7 @@ export function readLastQueryToken(query: string): LastToken | null {
   if (match === null || token === undefined) {
     return null;
   }
-  if (SYNTAX_TOKENS.includes(token) || token.includes(FILTER_MARK)) {
+  if (SYNTAX_TOKENS.includes(token) || isMetatag(token)) {
     return null;
   }
   const excluded =

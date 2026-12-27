@@ -170,6 +170,39 @@ describe("QueryField", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("closes the suggestion list when the field is left by Tab", async () => {
+    stubFetch([{ label: "cat (9)", value: "cat" }]);
+    host = renderKit(<Harness initial="" />);
+    act(() => {
+      input().focus();
+    });
+    type("ca");
+    await passDebounce();
+    expect(options()).toHaveLength(1);
+    act(() => {
+      input().blur();
+    });
+    expect(options()).toHaveLength(0);
+    act(() => {
+      input().focus();
+    });
+    expect(options()).toHaveLength(1);
+  });
+
+  it("does not open the list for an answer that comes after the field was left", async () => {
+    stubFetch([{ label: "cat (9)", value: "cat" }]);
+    host = renderKit(<Harness initial="" />);
+    act(() => {
+      input().focus();
+    });
+    type("ca");
+    act(() => {
+      input().blur();
+    });
+    await passDebounce();
+    expect(options()).toHaveLength(0);
+  });
+
   it("closes the suggestion list on the first Escape and the dialog on the second", async () => {
     stubFetch([{ label: "cat (9)", value: "cat" }]);
     const onClose = vi.fn();

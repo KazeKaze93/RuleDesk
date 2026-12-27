@@ -1,3 +1,4 @@
+import { isMetatag } from "../search/metatags";
 import { titleSaysVideo } from "../site/video-thumbs";
 import type { FavoriteIndexEntry } from "../storage/favorites-index";
 import { END_CUT, END_WHOLE, restoreFavoriteTags, type FavoriteTags } from "./favorites-tags";
@@ -77,25 +78,6 @@ const SORTS: ReadonlyMap<string, FavoritesSort> = new Map([
   ["sort:id:desc", SORT_ID_DESC],
   ["sort:id", SORT_ID_DESC],
 ]);
-/**
- * The names of the site's metatags. Only these are taken for metatags: a
- * colon alone does not make one, tags such as `re:zero` have it too.
- */
-const META_NAMES: ReadonlySet<string> = new Set([
-  SORT_PREFIX,
-  "user",
-  "md5",
-  "rating",
-  "parent",
-  "width",
-  "height",
-  "score",
-  "aspectratio",
-  "aspectratiof",
-  "sourcedomains",
-  "source",
-  "id",
-]);
 const REGEXP_SPECIAL = /[.+?^${}()|[\]\\]/g;
 
 function wholeTag(term: string): RegExp {
@@ -121,11 +103,6 @@ function termPattern(term: string): TagPattern {
 
 export function isFavoritesMedia(value: string): value is FavoritesMedia {
   return value === MEDIA_ALL || value === MEDIA_IMAGES || value === MEDIA_VIDEOS;
-}
-
-function isMetatag(term: string): boolean {
-  const at = term.indexOf(META_SEPARATOR);
-  return at > 0 && META_NAMES.has(term.slice(0, at));
 }
 
 /** Parses what was typed. Case does not matter: the site's tags are lower case. */

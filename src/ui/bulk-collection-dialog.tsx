@@ -42,6 +42,7 @@ const TEXT = {
   newName: "New collection name",
   create: "Create and add",
   nameTaken: "A collection with this name already exists.",
+  gone: "This collection was deleted in another tab. Pick another one.",
 } as const;
 
 export const BULK_COLLECTION_CSS = `
@@ -193,6 +194,8 @@ export function BulkCollectionDialog(props: BulkCollectionDialogProps): JSX.Elem
   const addTo = (collectionId: string): void => {
     const result = addPostsToCollection(collectionId, props.posts);
     if (result === null) {
+      // The redraw takes its row out of the list as well.
+      setError(TEXT.gone);
       return;
     }
     const done: BulkCollectionResult = {

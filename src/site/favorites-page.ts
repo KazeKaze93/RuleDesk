@@ -165,7 +165,15 @@ export function collectFavoritePostIds(root: ParentNode): string[] {
   return ids;
 }
 
-function bindRemoveClickCapture(): void {
+/**
+ * The site's own Remove link leaves the page, and its answer is never seen
+ * here: the click is all there is to go by, so the post leaves the local list
+ * on it. Listened to as the click bubbles, not on its way down: where the bin
+ * removes in place (features/favorites-browser.tsx) or a press only selects,
+ * the click is stopped before it gets here, and the list is changed there,
+ * once the site has said yes.
+ */
+function bindSiteRemoveClick(): void {
   if (removeClickBound) {
     return;
   }
@@ -192,7 +200,6 @@ function bindRemoveClickCapture(): void {
       }
       removeFav(postId);
     },
-    true,
   );
 }
 
@@ -214,5 +221,5 @@ export function syncFavoritesPage(
     }
   }
   addFavs(numericIds);
-  bindRemoveClickCapture();
+  bindSiteRemoveClick();
 }

@@ -32,6 +32,7 @@ import {
   deleteCollection,
   DYNAMIC_COVER_SIZE,
   getPlaylistChunkSize,
+  isRenameTaken,
   listPlaylists,
   load,
   renameCollection,
@@ -40,7 +41,8 @@ import {
   setDynamicPostCount,
   updateDynamicQuery,
 } from "../storage/store";
-import { Button, Dialog, type DialogFieldValues } from "../ui/kit";
+import { COLLECTION_PICKER_TEXT } from "../ui/collection-picker";
+import { Button, Dialog, TextField, type DialogFieldValues } from "../ui/kit";
 import { QueryField } from "../ui/query-field";
 import { featureBodyClass, type Feature, type FeatureContext } from "./types";
 
@@ -64,6 +66,10 @@ const CAPTION_CLASS = "rdw-playlist-bar-caption";
 
 const DYNAMIC_ROOT_ID = "rdw-dynamic-collection-bar";
 const ACTIONS_CLASS = "rdw-dynamic-collection-actions";
+const RENAME_ERROR_CLASS = "rdw-dynamic-collection-error";
+/** The form of the kit's fields dialog, for the one that also shows an error. */
+const DIALOG_FORM_CLASS = "rdw-dialog__fields";
+const DIALOG_ACTIONS_CLASS = "rdw-dialog__actions";
 
 const TEXT_POSTS_SUFFIX = " posts";
 const TEXT_PART_PREFIX = "Part ";
@@ -83,9 +89,9 @@ const DIALOG_DELETE = "delete";
 const DIALOG_VARIANT_FIELDS = "fields" as const;
 const DIALOG_VARIANT_CONFIRM = "confirm" as const;
 const DIALOG_TONE_DANGER = "danger" as const;
-const DIALOG_ONLY_NAME = "name" as const;
 const DIALOG_ONLY_QUERY = "query" as const;
 const BAR_BUTTON_VARIANT = "secondary" as const;
+const DIALOG_SAVE_VARIANT = "primary" as const;
 const BAR_DELETE_VARIANT = "danger-quiet" as const;
 const BAR_BUTTON_SIZE = "s" as const;
 /** Same heading size and button gap as the custom collection page. */
@@ -174,6 +180,10 @@ body.${BODY_CLASS} .${ACTIONS_CLASS} {
   align-items: center;
   gap: ${String(ACTIONS_GAP_PX)}px;
   max-width: 100%;
+}
+body.${BODY_CLASS} .${RENAME_ERROR_CLASS} {
+  margin: 0;
+  color: var(--rdw-danger);
 }
 `.trim();
 
@@ -488,6 +498,7 @@ function DynamicCollectionBar(props: DynamicBarProps): JSX.Element {
     name: props.initialName,
     query: props.storedQuery,
   });
+  const [renameError, setRenameError] = useState("");
   const shuffled = queryHasSortRandom(props.pageQuery);
 
   function closeDialog(): void {
@@ -496,6 +507,7 @@ function DynamicCollectionBar(props: DynamicBarProps): JSX.Element {
 
   function openFields(kind: typeof DIALOG_EDIT_QUERY | typeof DIALOG_RENAME): void {
     setFields({ name, query });
+    setRenameError("");
     setDialog(kind);
   }
 
@@ -529,6 +541,10 @@ function DynamicCollectionBar(props: DynamicBarProps): JSX.Element {
     if (trimmedName.length === 0) {
       return;
     }
+    if (isRenameTaken(props.collectionId, trimmedName)) {
+      setRenameError(COLLECTION_PICKER_TEXT.nameTaken);
+      return;
+    }
     const renamed = renameCollection(props.collectionId, trimmedName);
     if (renamed === null) {
       return;
@@ -550,10 +566,6 @@ function DynamicCollectionBar(props: DynamicBarProps): JSX.Element {
     root.remove();
     render(null, root);
   }
-
-  const fieldsOpen = dialog === DIALOG_EDIT_QUERY || dialog === DIALOG_RENAME;
-  const fieldsTitle = dialog === DIALOG_RENAME ? UI_TEXT.rename : TEXT_EDIT_QUERY;
-  const onFieldsSubmit = dialog === DIALOG_RENAME ? onRenameSubmit : onEditSubmit;
 
   return h(
     Fragment,
@@ -622,20 +634,66 @@ function DynamicCollectionBar(props: DynamicBarProps): JSX.Element {
         UI_TEXT.delete,
       ),
     ),
-    fieldsOpen
+    dialog === DIALOG_RENAME
+      ? h(
+          Dialog,
+          { open: true, title: UI_TEXT.rename, onClose: closeDialog },
+          h(
+            "form",
+            {
+              className: DIALOG_FORM_CLASS,
+              onSubmit: (event: Event) => {
+                event.preventDefault();
+                onRenameSubmit();
+              },
+            },
+            h(TextField, {
+              label: UI_TEXT.nameLabel,
+              value: fields.name,
+              onChange: (value) => {
+                setFields({ name: value, query: fields.query });
+                setRenameError("");
+              },
+            }),
+            renameError.length > 0
+              ? h("p", { className: RENAME_ERROR_CLASS, role: "alert" }, renameError)
+              : null,
+            h(
+              "div",
+              { className: DIALOG_ACTIONS_CLASS },
+              h(
+                Button,
+                {
+                  type: "button",
+                  variant: BAR_BUTTON_VARIANT,
+                  size: BAR_BUTTON_SIZE,
+                  onClick: closeDialog,
+                },
+                UI_TEXT.cancel,
+              ),
+              h(
+                Button,
+                { type: "submit", variant: DIALOG_SAVE_VARIANT, size: BAR_BUTTON_SIZE },
+                UI_TEXT.save,
+              ),
+            ),
+          ),
+        )
+      : null,
+    dialog === DIALOG_EDIT_QUERY
       ? h(Dialog, {
           variant: DIALOG_VARIANT_FIELDS,
           open: true,
-          title: fieldsTitle,
+          title: TEXT_EDIT_QUERY,
           fields,
           onFieldsChange: setFields,
-          onSubmit: onFieldsSubmit,
+          onSubmit: onEditSubmit,
           onClose: closeDialog,
           submitLabel: UI_TEXT.save,
           cancelLabel: UI_TEXT.cancel,
           nameLabel: UI_TEXT.nameLabel,
           queryLabel: TEXT_QUERY_LABEL,
-          only: dialog === DIALOG_RENAME ? DIALOG_ONLY_NAME : DIALOG_ONLY_QUERY,
+          only: DIALOG_ONLY_QUERY,
           renderQueryField: (field) => h(QueryField, field),
         })
       : null,

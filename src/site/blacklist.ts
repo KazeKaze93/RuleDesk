@@ -12,6 +12,18 @@ const RATING_ENTRY_PREFIX = "rating:";
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const DAYS_PER_YEAR = 365;
 const BLACKLIST_TAG_SEPARATOR = " ";
+/** What a browser keeps in one cookie, its name and value together; a larger one is dropped without a word. */
+const COOKIE_MAX_BYTES = 4096;
+
+export const BLACKLIST_SAVED = "saved";
+export const BLACKLIST_TOO_LONG = "too-long";
+export const BLACKLIST_REFUSED = "refused";
+
+/** Whether the browser took the list, and when it did not, whether the length is the reason. */
+export type SiteBlacklistWriteResult =
+  | typeof BLACKLIST_SAVED
+  | typeof BLACKLIST_TOO_LONG
+  | typeof BLACKLIST_REFUSED;
 
 export type SiteBlacklistChangeListener = (tags: readonly string[]) => void;
 
@@ -105,17 +117,27 @@ export function readSiteBlacklist(): string[] {
 /**
  * Writes the site `tag_blacklist` cookie (browser cookie only; account list untouched).
  * Value encoding matches the live site: encodeURIComponent twice over space-joined tags.
+ * A browser refuses a cookie without an error, so the cookie is read back: when
+ * it did not take, the old list is still in it and no listener is called.
  */
-export function writeSiteBlacklist(tags: string[]): void {
+export function writeSiteBlacklist(tags: string[]): SiteBlacklistWriteResult {
   const normalized = normalizeBlacklistTags(tags);
   const expires = new Date(
     Date.now() +
       SITE_BLACKLIST_COOKIE_MAX_AGE_YEARS * DAYS_PER_YEAR * MS_PER_DAY,
   );
-  writeBlacklistCookie(encodeBlacklistCookieValue(normalized), expires);
+  const value = encodeBlacklistCookieValue(normalized);
+  writeBlacklistCookie(value, expires);
+  if ((readCookieValue(SITE_BLACKLIST_COOKIE_NAME) ?? "") !== value) {
+    // The encoded value is plain ASCII: its length is its size in bytes.
+    return SITE_BLACKLIST_COOKIE_NAME.length + value.length > COOKIE_MAX_BYTES
+      ? BLACKLIST_TOO_LONG
+      : BLACKLIST_REFUSED;
+  }
   for (const listener of changeListeners) {
     listener(normalized);
   }
+  return BLACKLIST_SAVED;
 }
 
 /**

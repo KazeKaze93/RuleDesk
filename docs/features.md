@@ -71,6 +71,8 @@ The site has one text field for a search, and everything is typed as text: tags,
 | Select | Turns on picking posts in the grid; a bar at the top of the column then has "Select page", "Clear", "Add to collection" and, with an API key, "Download selected" |
 | Download results | With an API key: saves the files of the whole search |
 
+Media, Sort and Min score change only a filter of their own. A tag inside parentheses, and a filter they have no option for (`sort:width:desc`, `score:<5`, `-score:>=10`), stay as typed and are shown as chips; choosing a Sort replaces any other order. A tag with a colon, such as `re:zero`, is a tag.
+
 The site's field itself gets a magnifier, a button that clears it and a "?" that lists the search syntax (in the script's own themes only).
 
 ### Tag list in the sidebar — "Collapse tags"
@@ -119,11 +121,11 @@ Wherever posts or cards can be selected, the bar is the same: how many are selec
 
 | Feature | What it does |
 |---|---|
-| Zoom the picture on click | A click on the picture opens a viewer over the page: scroll to zoom, drag to move, Esc to close. Pictures and GIFs |
+| Zoom the picture on click | A click on the picture opens a viewer over the page: scroll to zoom, drag to move, double click for the actual size and back, a click beside the picture or Esc to close. The left and right arrows do not leave the post while it is open. Pictures and GIFs |
 | Play GIFs on the post page | The site shows a still JPEG sample of a GIF and the moving file only behind "Original image". The script puts the GIF in place of the still |
 | Load full-size image | Off unless turned on. The file behind "Original image" is loaded and shown in place of the scaled-down copy: sharper and as wide as the room allows, but an original is often several MB |
 | Video player tweaks | The player remembers volume and speed between posts; a click on the video plays and pauses; "Video size" fits the height, fits the width or keeps the original size |
-| Retry a failed post image on other servers | If the picture fails to load, the same path is tried on the site's other image servers |
+| Retry a failed post image on other servers | If the picture fails to load, the same path is tried on the site's other image servers. A GIF that none of them gives goes back to its still picture |
 | Related posts tab | The third tab of the panel. Posts are loaded when the tab is opened: one request per source |
 
 ## AI posts, by the part of the site
@@ -156,7 +158,7 @@ The script's own page: everyone followed, as cards (tiles or a list).
 - A card shows a cover of four thumbnails, the name, the post count, a NEW mark when there are posts newer than the feed's seen mark, and the kind when it is not an artist (character, copyright)
 - **Follow** is pressed next to a tag in the sidebar, on the site's Artists and Tags pages, or through "Add artists" here, which takes one or several tags
 - Toolbar: All / New, a filter by name, sort (name, post count, date followed), a filter by type, Tiles / List, Select (unfollow several at once, move several to a group), Refresh
-- **Groups** are tabs under the toolbar: "All", each group with its count, "No group", and "New group" at the right end. The open tab is underlined; the arrows go from tab to tab. The groups stand in the order they were made. Those that do not fit the row are behind "More (N)"; the open one always has a tab. With more than ten groups the menus of groups have a field to find one in. A name may be 40 characters long and is cut on its tab after 20. A card is in one group or in none. It is moved with "Move to group" (the button in its corner, shown under the pointer beside the cross, or in the bar of a selection) or by dragging it onto a tab. A group is renamed or deleted from the "Group options" button on the tab of the open group, or with the right mouse button on any tab; deleting it puts its cards into "No group"
+- **Groups** are tabs under the toolbar: "All", each group with its count, "No group", and "New group" at the right end. The open tab is underlined; the arrows go from tab to tab. The groups stand in the order they were made. Those that do not fit the row are behind "More (N)"; the open one always has a tab. With more than ten groups the menus of groups have a field to find one in. A name may be 40 characters long and is cut on its tab after 20. A card is in one group or in none. It is moved with "Move to group" (the button in its corner, shown under the pointer beside the cross, or in the bar of a selection) or by dragging it onto a tab. A group is renamed or deleted from the "Group options" button on the tab of the open group, or with the right mouse button on any tab; deleting it puts its cards into "No group". A collection made in an open group goes into that group
 
 ![The Following page](img/following.jpg)
 - **Refresh** re-reads the first page of every followed tag for a fresh cover and count: one request per tag, 1.5 seconds apart, after a confirmation. It stops at the first error
@@ -276,7 +278,7 @@ Header → the gear. On the left is the list of sections, held in place, with th
 | Favorites | Favorite buttons in the grid; Bulk remove favorites; Sync favorites and Full resync, with progress |
 | Downloads | Download manager; the API key; the file name mask |
 | Upload | Your sets of tags for the Upload page: a name and the tags of each |
-| Blacklist | The site's tag blacklist for this browser, as chips |
+| Blacklist | The site's tag blacklist for this browser, as chips. The site keeps it in a cookie of about 4 KB; a list that does not fit is not saved, and the section says so |
 | Data | Export and Import (Merge or Replace) of everything the script stores, with "Include background image" and "Include favorites" for the file; when the last backup was made |
 
 The dot of a tag's chip is in the colour of its kind. The kind is what the site said of the tag where the script met it; for a tag not met yet the site's tag suggestions are asked once ("Look up the kind of unknown tags" in Search and sidebar turns that off).

@@ -1,3 +1,4 @@
+import { isMetatag } from "../search/metatags";
 import { tagKey, tagKindOf } from "../site/tag-types";
 import { followKindOf, load } from "../storage/store";
 import type { ChipKind } from "./kit";
@@ -9,7 +10,7 @@ import type { ChipKind } from "./kit";
  */
 export function chipKindOfTag(tag: string): ChipKind {
   const key = tagKey(tag);
-  if (key.length === 0 || key.includes(":")) {
+  if (key.length === 0 || isMetatag(key)) {
     return "default";
   }
   const seen = tagKindOf(key);

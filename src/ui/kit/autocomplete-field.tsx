@@ -125,6 +125,8 @@ export function AutocompleteField(props: AutocompleteFieldProps): JSX.Element {
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(NO_ACTIVE_INDEX);
+  // An answer that comes after the field was left must not open the list.
+  const leftRef = useRef(false);
 
   const suggestions = props.suggestions;
   const hasSuggestions = suggestions.length > 0;
@@ -132,7 +134,7 @@ export function AutocompleteField(props: AutocompleteFieldProps): JSX.Element {
 
   useEffect(() => {
     setActiveIndex(NO_ACTIVE_INDEX);
-    if (hasSuggestions) {
+    if (hasSuggestions && !leftRef.current) {
       setOpen(true);
     } else {
       setOpen(false);
@@ -181,7 +183,23 @@ export function AutocompleteField(props: AutocompleteFieldProps): JSX.Element {
   return (
     <>
       <KitStyle css={AUTOCOMPLETE_FIELD_CSS} />
-      <div className={className} ref={rootRef}>
+      <div
+        className={className}
+        ref={rootRef}
+        onFocusIn={() => {
+          leftRef.current = false;
+        }}
+        onFocusOut={(event) => {
+          // A press on the scrollbar of the list moves the focus into the list.
+          const next = event.relatedTarget;
+          if (next instanceof Node && event.currentTarget.contains(next)) {
+            return;
+          }
+          leftRef.current = true;
+          setOpen(false);
+          setActiveIndex(NO_ACTIVE_INDEX);
+        }}
+      >
         {props.label !== undefined ? (
           <label className="rdw-ac__label" htmlFor={inputId}>
             {props.label}

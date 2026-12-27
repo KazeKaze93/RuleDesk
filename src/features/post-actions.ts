@@ -454,9 +454,13 @@ function placePanel(panel: HTMLElement, flexi: HTMLElement): void {
   flexi.style.setProperty(STICKY_TOP_VAR, panel.style.getPropertyValue(STICKY_TOP_VAR));
 
   const media = findMediaWrapper(flexi, POST_ACTIONS_ID);
+  // Only when it is not there yet: an element put in again loses the focus
+  // inside it, and a resize took the caret out of the comment being written.
   if (media !== null) {
-    media.after(panel);
-  } else {
+    if (media.nextElementSibling !== panel) {
+      media.after(panel);
+    }
+  } else if (flexi.lastElementChild !== panel) {
     flexi.append(panel);
   }
   markLargePicture(flexi);

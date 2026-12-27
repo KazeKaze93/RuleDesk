@@ -46,6 +46,7 @@ export const MORE_LIKE_THIS_STATE_ID = "more-like-this-source";
 /** Kaze's name for it (19.11.2026); the designer's was "More like this". */
 export const MORE_LIKE_THIS_TAB_LABEL = "Related posts";
 const NONE_IN_FAVORITES = "None of your favorites share tags with this post.";
+const NO_SOURCE_TEXT = "The tags of this post are too few or too common to find related posts by.";
 const OFFLINE_TEXT = "Couldn't load: no connection.";
 const LIMITED_TEXT = "The site asked to slow down. Try again in a minute.";
 const FAILED_TEXT = "Couldn't load: the site did not answer as expected.";
@@ -706,6 +707,12 @@ export function MoreLikeThis(props: MoreLikeThisProps): JSX.Element {
           ))}
         </Popover>
       </div>
+      {tagSources.length === 0 && pickedSource === undefined ? (
+        // An artist and service tags only: there is nothing to ask the site for.
+        <p className="rdw-mlt-line" role="status">
+          {NO_SOURCE_TEXT}
+        </p>
+      ) : null}
       {pickedSource?.kind === "similar" && current?.state === "ready" ? (
         // What the mix is made from, said and not to be pressed; and a way to another.
         <div className="rdw-mlt-mix">

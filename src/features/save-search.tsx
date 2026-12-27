@@ -1,3 +1,4 @@
+import { isMetatag } from "../search/metatags";
 import type { JSX } from "preact";
 import { useState } from "preact/hooks";
 
@@ -46,7 +47,6 @@ const CLASS_SAVED = "rdw-search-tools-saved";
 export const SAVED_NOTE = "Saved to Collections";
 
 /** `sort:score:desc`, `score:>=10`: a filter, not a tag. */
-const FILTER_MARK = ":";
 const TOKEN_SPLIT = /\s+/;
 const NON_TAG_TOKENS: readonly string[] = [
   UPDATES_OR_OPEN,
@@ -91,7 +91,7 @@ export function readSavableQuery(tags: string): string | null {
   }
   const hasTag = query
     .split(TOKEN_SPLIT)
-    .some((token) => !NON_TAG_TOKENS.includes(token) && !token.includes(FILTER_MARK));
+    .some((token) => !NON_TAG_TOKENS.includes(token) && !isMetatag(token));
   if (!hasTag) {
     return null;
   }

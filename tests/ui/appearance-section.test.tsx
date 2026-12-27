@@ -1,3 +1,4 @@
+import { act } from "preact/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -310,6 +311,73 @@ describe("createAppearanceSection", () => {
 
     expect(getAppearance().custom?.base).toBe("light");
     expect(clearBackgroundMock).toHaveBeenCalled();
+  });
+
+  it("keeps the Custom theme while another one is looked at, without its background there", async () => {
+    const custom = {
+      base: "dark" as const,
+      backgroundDim: 0.4,
+      backgroundImage: "https://rule34.xxx/x.jpg",
+    };
+    setAppearance({ theme: "custom", custom });
+    host = createAppearanceSection();
+    document.body.append(host);
+
+    fireClick(selectTriggers(host)[0]!);
+    chooseSelectOption(host, "Light");
+    await flushEffects();
+    expect(getAppearance().theme).toBe("light");
+    expect(document.body.style.backgroundImage).toBe("");
+    expect(
+      document.documentElement.style.getPropertyValue(TOKEN_VAR.backgroundImage),
+    ).toBe("");
+    expect(document.getElementById(TOKEN_STYLE_ID)?.textContent).toContain(LIGHT_PALETTE.bg);
+
+    fireClick(selectTriggers(host)[0]!);
+    chooseSelectOption(host, "Custom");
+    await flushEffects();
+    expect(getAppearance()).toEqual({ theme: "custom", custom });
+    expect(document.body.style.backgroundImage).toContain("x.jpg");
+  });
+
+  function leaveBlock(section: HTMLElement): void {
+    act(() => {
+      section
+        .querySelector(".rdw-appearance__bg")
+        ?.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+    });
+  }
+
+  it("a background from a file stays when the block is left, and goes for a new link", async () => {
+    const dataUrl = "data:image/jpeg;base64,AAA";
+    loadBackgroundMock.mockResolvedValue(dataUrl);
+    setAppearance({ theme: "custom", custom: { base: "dark", backgroundDim: 0.4 } });
+    host = createAppearanceSection();
+    document.body.append(host);
+    for (let i = 0; i < 20 && host.querySelector(".rdw-appearance__bg-thumb") === null; i += 1) {
+      await flushEffects();
+    }
+
+    const dim = host.querySelector<HTMLInputElement>('input[type="range"]')!;
+    act(() => {
+      dim.value = "0.5";
+      dim.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    leaveBlock(host);
+    await flushEffects();
+    expect(document.body.style.backgroundImage).toContain("AAA");
+    expect(getAppearance().custom?.backgroundDim).toBe(0.5);
+    expect(clearBackgroundMock).not.toHaveBeenCalled();
+
+    const link = host.querySelector<HTMLInputElement>('input[aria-label="Background image"]')!;
+    act(() => {
+      link.value = "https://rule34.xxx/new.jpg";
+      link.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    leaveBlock(host);
+    await flushEffects();
+    expect(document.body.style.backgroundImage).toContain("new.jpg");
+    expect(clearBackgroundMock).toHaveBeenCalledTimes(1);
   });
 
   it("site themes inject site palettes, not Light/Dark", async () => {

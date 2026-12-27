@@ -116,6 +116,10 @@ One run at a time across tabs: `src/site/tab-lock.ts` (`runIfFree`, `runInTurn`)
 
 AI posts by the part of the site: `src/features/ai-scope.ts` holds the choice of each part (feature state `ai-posts`), tells which part a list is of by its query (`listScope`: the feed, one followed tag, a saved search, otherwise Posts) and puts the site's switch to it (`alignSiteAiFilter`, the cookie in `src/site/ai-filter.ts`). `src/boot/ai-filter.ts` does that at the start of a page (a list given the wrong way is reloaded once, guarded in session storage), on a press of any link to a list, on a change of the hash to an own page, and keeps a press of the site's own checkbox as the choice of the part. Requests for a list made by the script align the switch first; the Feed counter, read from any page, sets it for the request and puts it back (`withSiteAiFilter`). Favorites adds `-ai_generated` to the parsed query instead.
 
+The site takes the left and right arrows on a post (`document.onkeydown`, see `site.md`), and a key pressed in a shadow root reaches it as pressed on a `div`. What covers a post holds the two keys with `holdPostArrowKeys` (`src/site/post-arrow-keys.ts`) while it is open.
+
+A tag read from an address of the site goes through `decodeTagEntities` (`src/site/tag-entities.ts`), and whether a token is a filter or a tag with a colon is asked of `isMetatag` (`src/search/metatags.ts`), nowhere else.
+
 What opens over the page (`Dialog`, the list of `Select`, an anchored `Popover`, the suggestions of `SearchField`) is drawn in `<body>` on the site's pages, never inside the block it was opened from: the pinned blocks are layers of their own and clip. The own pages, which live in a shadow root, wrap themselves in `OverlayInPlace` (`src/ui/kit/overlay.ts`) and keep these things inside.
 
 `src/ui/tokens.ts` defines `TokenPalette`: background, surface, second surface, border, text, muted text, accent and its soft form, danger and its soft form, a warning's text and its plate, the four tag-type colours, three radii, two shadows, the font, and four values for a switch of options. They are written as CSS custom properties `--rdw-*` on `:root` and on the host of the own pages. **Components take their colours from these.** The known exceptions are the buttons drawn over a picture (white plates with dark signs, in `ui/cards.ts`, `features/playlist-menu.ts`, `ui/document-chrome-css.ts`), which must read on any picture in any theme, and fallbacks written after a token (`var(--rdw-accent, #...)`).
@@ -199,7 +203,7 @@ Names are unique across both kinds, case-insensitively. A query that narrows not
 
 A followed entry is a tag with an optional `kind` (artist when absent, or character, copyright) and an optional `group`.
 
-The feed is a normal site search of the form `( tag1 ~ tag2 … )`. Tags are split into groups (`updatesGroupSize`, 400 by default). With one group the feed is that one search. With several, `src/features/feed-merge.ts` reads the other groups' pages and merges all groups into one grid, newest first: a post is shown only when every group that still has unread pages has a post buffered, so nothing newer can appear later.
+The feed is a normal site search of the form `( tag1 ~ tag2 … )`. Tags are split into groups (`updatesGroupSize`, 400 by default). With one group the feed is that one search. With several, `src/features/feed-merge.ts` reads the other groups' pages and merges all groups into one grid, newest first: a post is shown only when every group that still has unread pages has a post buffered, so nothing newer can appear later. With Random every group is asked with `sort:random`, and the groups take turns, one post each.
 
 What Following shows about an entry (cover, exact count, newest post) is collected by `src/features/artist-snapshots.ts` from pages the user opens anyway; only the Refresh button makes requests.
 

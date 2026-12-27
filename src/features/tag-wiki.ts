@@ -1,5 +1,6 @@
 import { FETCH_CREDENTIALS, FETCH_METHOD_GET, SEARCH_PARAM_TAGS } from "../config/constants";
 import { log } from "../log";
+import { decodeTagEntities } from "../site/tag-entities";
 import { featureBodyClass, type Feature, type FeatureContext } from "./types";
 
 /**
@@ -286,7 +287,7 @@ export function sidebarRowTag(row: Element): string | null {
   }
   try {
     const tag = new URL(href, window.location.href).searchParams.get(SEARCH_PARAM_TAGS);
-    return tag === null || tag.trim().length === 0 ? null : tag.trim();
+    return tag === null || tag.trim().length === 0 ? null : decodeTagEntities(tag.trim());
   } catch {
     return null;
   }

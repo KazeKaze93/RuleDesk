@@ -121,8 +121,8 @@ describe("forum marks", () => {
       kept = withForumEntries(kept, [[String(index), "x"]]);
     }
     expect(Object.keys(kept)).toHaveLength(FORUM_MEMORY_MAX);
-    expect(kept["0"]).toBeUndefined();
-    expect(kept[String(FORUM_MEMORY_MAX + 4)]).toBe("x");
+    expect(forumBadge(kept, "0", "x")).toBe("new");
+    expect(forumBadge(kept, String(FORUM_MEMORY_MAX + 4), "x")).toBeNull();
   });
 
   it("reads the topic and the text of a row", () => {

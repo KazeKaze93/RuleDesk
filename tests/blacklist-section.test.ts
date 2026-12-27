@@ -2,7 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act } from "preact/test-utils";
 
 import { SITE_BLACKLIST_COOKIE_NAME } from "../src/config/constants";
-import { readSiteBlacklist, writeSiteBlacklist } from "../src/site/blacklist";
+import {
+  onSiteBlacklistChange,
+  readSiteBlacklist,
+  writeSiteBlacklist,
+} from "../src/site/blacklist";
 import {
   BLACKLIST_SECTION_CSS,
   createBlacklistSection,
@@ -76,6 +80,8 @@ describe("createBlacklistSection", () => {
   });
 
   afterEach(() => {
+    // The cookies of jsdom again, after limitCookies.
+    Reflect.deleteProperty(document, "cookie");
     clearCookies();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
@@ -158,6 +164,60 @@ describe("createBlacklistSection", () => {
 
     expect(chipLabels(section)).toEqual(["roblox"]);
     expect(readSiteBlacklist()).toEqual(["roblox"]);
+  });
+
+  /** A browser that drops a cookie over `max` bytes without an error, as they all do. */
+  function limitCookies(max: number): void {
+    let jar = document.cookie;
+    Object.defineProperty(document, "cookie", {
+      configurable: true,
+      get: () => jar,
+      set: (next: string) => {
+        const pair = next.split(";")[0] ?? "";
+        if (pair.length <= max) {
+          jar = pair;
+        }
+      },
+    });
+  }
+
+  it("says why a list too long for a cookie is not saved, and keeps the list and what was typed", () => {
+    writeSiteBlacklist(["gay"]);
+    limitCookies(4096);
+    const changed = vi.fn();
+    const stop = onSiteBlacklistChange(changed);
+    const section = createBlacklistSection();
+    document.body.append(section);
+
+    const input = addInput(section);
+    const long = "x".repeat(4100);
+    setInputValue(input, long);
+    click(addButton(section));
+
+    expect(readSiteBlacklist()).toEqual(["gay"]);
+    expect(chipLabels(section)).toEqual(["gay"]);
+    expect(input.value).toBe(long);
+    expect(section.querySelector('[role="alert"]')?.textContent).toContain("too long");
+    expect(changed).not.toHaveBeenCalled();
+
+    setInputValue(input, "roblox");
+    expect(section.querySelector('[role="alert"]')).toBeNull();
+    click(addButton(section));
+    expect(chipLabels(section)).toEqual(["gay", "roblox"]);
+    expect(input.value).toBe("");
+    expect(changed).toHaveBeenCalledTimes(1);
+    stop();
+  });
+
+  it("does not blame the length when the browser takes no cookie at all", () => {
+    limitCookies(0);
+    const section = createBlacklistSection();
+    document.body.append(section);
+    setInputValue(addInput(section), "roblox");
+    click(addButton(section));
+    const text = section.querySelector('[role="alert"]')?.textContent ?? "";
+    expect(text).toContain("did not accept");
+    expect(text).not.toContain("too long");
   });
 
   it("writes an empty list when the last tag is removed", () => {

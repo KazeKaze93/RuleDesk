@@ -1,3 +1,4 @@
+import { isMetatag } from "../search/metatags";
 import { getFeatureEnabled } from "../storage/store";
 import { AUTOCOMPLETE_MIN_CHARS, fetchAutocompleteResult } from "./autocomplete";
 import { rememberTagKinds, tagKey, tagSeen } from "./tag-types";
@@ -23,7 +24,6 @@ export const TAG_KIND_LOOKUP_PAGE_LIMIT = 30;
 /** What a tag is taken for when the site names no kind, or does not list it. */
 const KIND_GENERAL = "general";
 /** `rating:safe`, `score:>=10`: not a tag. */
-const FILTER_MARK = ":";
 /** `cat*`: a pattern, not a tag. */
 const WILDCARD = "*";
 
@@ -87,7 +87,7 @@ export function lookUpTagKinds(tags: readonly string[]): void {
     const key = tagKey(tag);
     if (
       key.length < AUTOCOMPLETE_MIN_CHARS ||
-      key.includes(FILTER_MARK) ||
+      isMetatag(key) ||
       key.includes(WILDCARD) ||
       asked.has(key) ||
       tagSeen(key) ||

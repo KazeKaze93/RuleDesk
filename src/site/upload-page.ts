@@ -1,7 +1,7 @@
 import { skinIsOn } from "../skin/skin-on";
 import { getFeatureState, setFeatureState } from "../storage/store";
 import { openSettingsAt } from "../pages/settings-focus";
-import { addTagsToText, usableTagSets } from "./upload-tag-sets";
+import { addTagsToText, readFreshTagSets, usableTagSets } from "./upload-tag-sets";
 
 /**
  * The site's Upload page, helped a little. The form and its fields stay the
@@ -60,6 +60,9 @@ const BYTES_PER_KB = 1024;
 const SIZE_UNITS = ["B", "KB", "MB", "GB"] as const;
 const IMAGE_TYPE_PREFIX = "image/";
 const TAG_SPLIT = /\s+/;
+const EVENT_HASHCHANGE = "hashchange";
+const EVENT_VISIBILITY = "visibilitychange";
+const VISIBILITY_HIDDEN = "hidden";
 
 /** "2.4 MB": a file size a person reads at a glance. */
 export function formatFileSize(bytes: number): string {
@@ -239,6 +242,33 @@ function mountTagSets(tags: HTMLTextAreaElement): void {
   }
   const row = document.createElement("div");
   row.className = UPLOAD_SETS_CLASS;
+  fillTagSets(row, tags);
+  const count = cell.querySelector(`.${UPLOAD_TAG_COUNT_CLASS}`);
+  const box = tags.parentElement?.parentElement === cell ? tags.parentElement : tags;
+  (count ?? box).after(row);
+
+  let drawn = JSON.stringify(usableTagSets());
+  const redraw = (): void => {
+    const now = JSON.stringify(usableTagSets());
+    // The same sets are left alone: a button in focus stays in focus.
+    if (now !== drawn) {
+      drawn = now;
+      fillTagSets(row, tags);
+    }
+  };
+  // The settings open over this page and are left by a change of the hash.
+  window.addEventListener(EVENT_HASHCHANGE, redraw);
+  // They may also have been changed in another tab.
+  document.addEventListener(EVENT_VISIBILITY, () => {
+    if (document.visibilityState !== VISIBILITY_HIDDEN) {
+      readFreshTagSets();
+      redraw();
+    }
+  });
+}
+
+function fillTagSets(row: HTMLElement, tags: HTMLTextAreaElement): void {
+  row.replaceChildren();
   const sets = usableTagSets();
   if (sets.length > 0) {
     const label = document.createElement("span");
@@ -272,9 +302,6 @@ function mountTagSets(tags: HTMLTextAreaElement): void {
     openSettingsAt(SETTINGS_SECTION_UPLOAD);
   });
   row.append(edit);
-  const count = cell.querySelector(`.${UPLOAD_TAG_COUNT_CLASS}`);
-  const box = tags.parentElement?.parentElement === cell ? tags.parentElement : tags;
-  (count ?? box).after(row);
 }
 
 function mountGuideToggle(form: Element): void {

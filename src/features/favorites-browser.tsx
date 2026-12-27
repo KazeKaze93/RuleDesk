@@ -7,8 +7,9 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { UI_TEXT } from "../config/constants";
 import { log } from "../log";
 import { removeFavorite } from "../site/favorites";
+import { removeFavoriteCell } from "../site/favorites-page";
 import { SITE_SELECTORS, extractPostIdFromFavoritesDeleteOnclick } from "../site/selectors";
-import { lastFavoritesSyncAt, loadFavSet } from "../storage/favs";
+import { lastFavoritesSyncAt, loadFavSet, removeFav } from "../storage/favs";
 import {
   readFavoriteIndex,
   type FavoriteIndexEntry,
@@ -252,6 +253,8 @@ const MORE_LABEL = "Show more";
 const LOCALE = "en-US";
 const NO_INDEX_STATUS =
   "No index yet: run Full resync in RuleDesk → Favorites to search and scroll here.";
+/** Stands for the time of the last sync while there has been none. */
+const NEVER_SYNCED = "";
 const REMOVE_FAILED_STATUS = "Could not remove the favorite. Try again.";
 
 const MEDIA_OPTIONS: readonly SegmentedOption[] = [
@@ -650,6 +653,7 @@ type Grid = {
 
 let grid: Grid | null = null;
 let onRemoveFailed: (() => void) | null = null;
+let onRemoved: (() => void) | null = null;
 
 function appendChunk(target: Grid): void {
   const next = target.results.slice(target.shown, target.shown + RESULTS_CHUNK);
@@ -664,6 +668,42 @@ function appendChunk(target: Grid): void {
   if (next.length > 0) {
     notifyThumbsAdded(target.container, cells);
   }
+}
+
+/** Takes the cells of a post off the page: off the results and off the site's grid under them. */
+function removeCellsOf(postId: string): void {
+  for (const list of document.querySelectorAll(SITE_SELECTORS.imageList)) {
+    const thumb = list.querySelector(`a[id="p${postId}"]`)?.closest(SITE_SELECTORS.thumb);
+    if (!(thumb instanceof HTMLElement)) {
+      continue;
+    }
+    if (thumb.parentElement === list) {
+      removeFavoriteCell(thumb);
+    } else {
+      thumb.parentElement?.remove();
+    }
+  }
+}
+
+/**
+ * A favorite the site has removed: out of the local list, off the page, and
+ * out of the results, which the count and the download are taken from.
+ */
+export function dropRemovedFavorite(postId: string): void {
+  removeFav(postId);
+  removeCellsOf(postId);
+  if (grid !== null) {
+    const at = grid.results.findIndex((entry) => String(entry.id) === postId);
+    if (at >= 0) {
+      grid.results = grid.results.filter((_entry, index) => index !== at);
+      if (at < grid.shown) {
+        // The rest has moved up by one: without this the next chunk skips a post.
+        grid.shown -= 1;
+      }
+      grid.more.hidden = grid.shown >= grid.results.length;
+    }
+  }
+  onRemoved?.();
 }
 
 /**
@@ -686,11 +726,10 @@ function onGridClick(event: Event): void {
   }
   event.preventDefault();
   event.stopPropagation();
-  const cell = link.parentElement;
   removeFavorite(postId)
     .then((result) => {
       if (result.status === "removed") {
-        cell?.remove();
+        dropRemovedFavorite(postId);
         return;
       }
       onRemoveFailed?.();
@@ -893,6 +932,7 @@ export function resetFavoritesBrowserState(): void {
   grid?.more.remove();
   grid = null;
   onRemoveFailed = null;
+  onRemoved = null;
 }
 
 /** "11,962 posts"; a count of none is said too, unlike in the page's own total. */
@@ -1014,7 +1054,10 @@ export function FavoritesBrowser(props: FavoritesBrowserProps = {}): JSX.Element
   const [status, setStatus] = useState("");
   // How many favorites the list shows while it is narrowed; null on the site's own grid.
   const [found, setFound] = useState<number | null>(null);
-  const loadingRef = useRef(false);
+  // Raised to draw again after a removal that left nothing in the list.
+  const [emptied, setEmptied] = useState(0);
+  // The finished sync the index was last read after; null before the first read.
+  const readAfterRef = useRef<string | null>(null);
   const rowRef = useRef<HTMLDivElement>(null);
   const actionsSlotRef = useRef<HTMLDivElement>(null);
 
@@ -1036,6 +1079,9 @@ export function FavoritesBrowser(props: FavoritesBrowserProps = {}): JSX.Element
   useEffect(() => {
     const check = (): void => {
       setSynced(favoritesSynced());
+      if (readAfterRef.current !== null) {
+        loadIndex();
+      }
     };
     window.addEventListener("hashchange", check);
     return () => {
@@ -1075,17 +1121,25 @@ export function FavoritesBrowser(props: FavoritesBrowserProps = {}): JSX.Element
   }, [onSummary, applied, media, collection, aiHidden]);
 
   const loadIndex = (): void => {
-    if (loadingRef.current) {
+    // Read once, and again only when a sync has finished since: it fills the index.
+    const syncedAt = lastFavoritesSyncAt() ?? NEVER_SYNCED;
+    const readAfter = readAfterRef.current;
+    if (readAfter !== null && (syncedAt === NEVER_SYNCED || syncedAt === readAfter)) {
       return;
     }
-    loadingRef.current = true;
+    readAfterRef.current = syncedAt;
     readFavoriteIndex()
       .then((entries) => {
-        setIndex(entries);
+        // A later read is on its way: this one is of the index before the sync.
+        if (readAfterRef.current === syncedAt) {
+          setIndex(entries);
+        }
       })
       .catch((error: unknown) => {
         log.warn("favorites-browser: index read failed", error);
-        setIndex([]);
+        if (readAfterRef.current === syncedAt) {
+          setIndex([]);
+        }
       });
   };
 
@@ -1159,8 +1213,18 @@ export function FavoritesBrowser(props: FavoritesBrowserProps = {}): JSX.Element
     onRemoveFailed = (): void => {
       setStatus(REMOVE_FAILED_STATUS);
     };
+    onRemoved = (): void => {
+      const left = shownFavoriteIds()?.length ?? 0;
+      if (left > 0) {
+        // Only the count: drawing the list again would lose the place in it.
+        setFound(left);
+      } else {
+        setEmptied((times) => times + 1);
+      }
+    };
     return () => {
       onRemoveFailed = null;
+      onRemoved = null;
     };
   }, []);
 
@@ -1225,7 +1289,7 @@ export function FavoritesBrowser(props: FavoritesBrowserProps = {}): JSX.Element
     return () => {
       window.clearTimeout(timer);
     };
-  }, [active, unsynced, index, applied, media, shuffleSeed, order, tagCounts, collection, aiHidden]);
+  }, [active, unsynced, index, applied, media, shuffleSeed, order, tagCounts, collection, aiHidden, emptied]);
 
   const warning = unsupportedNotice(query.unsupported);
   const notices = [
