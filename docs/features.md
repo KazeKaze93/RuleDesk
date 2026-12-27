@@ -140,7 +140,7 @@ The site has one switch for AI posts, for every list at once. The script keeps a
 | Collections | the Collections page, and a saved search | the toolbar of Collections; "AI posts in Collections" in the sidebar |
 | Favorites | the favorites page | "AI posts" in the card of filters |
 
-On the lists the server leaves AI posts out, so pages stay full. Favorites is not filtered by the site: the script leaves out the posts tagged `ai_generated`, which needs a synced index. A collection of posts shows what was put into it, whatever the choice.
+On the lists the server leaves AI posts out, so pages stay full. Favorites is not filtered by the site: the script leaves out the posts tagged `ai_generated`, which needs a synced index. A collection of posts shows what was put into it, whatever the choice. "Download results" leaves AI posts out where the list hides them: the API does not see the switch, so `-ai_generated` is added to its search. The Related posts tab follows the choice of Posts, and its favorites that of Favorites.
 
 "Hide AI posts everywhere" in the settings overrides every part: the controls then show Hide, cannot be changed, and link to the setting.
 

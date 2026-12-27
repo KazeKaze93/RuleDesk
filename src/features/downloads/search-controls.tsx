@@ -17,6 +17,7 @@ import {
   bulkCollectionSummary,
 } from "../../ui/bulk-collection-dialog";
 import { Button, Dialog, SelectionBar } from "../../ui/kit";
+import { AI_SCOPE_POSTS, aiHiddenIn, apiQueryIn, currentListScope } from "../ai-scope";
 import { readPreviewThumbUrl, refreshAddButtons } from "../playlist-menu";
 import { downloadsAvailable } from "./available";
 import {
@@ -57,6 +58,8 @@ const UNNAMED_SELECTION = "selected posts";
 const CONFIRM_PREFIX = "Download every post of “";
 const CONFIRM_SUFFIX =
   "”? The list is read through the API first, then the files are saved one by one. A large search takes a long time; it can be paused or cancelled in the panel.";
+
+const CONFIRM_NO_AI = " AI posts are left out, as in the list.";
 
 function pageQuery(search: string): string {
   return withoutSortRandom(new URLSearchParams(search).get(SEARCH_PARAM_TAGS) ?? "");
@@ -120,6 +123,7 @@ export function DownloadControls(props: DownloadControlsProps = {}): JSX.Element
   const canDownload = downloadsAvailable();
   const query = pageQuery(search);
   const label = jobLabel(query);
+  const scope = currentListScope() ?? AI_SCOPE_POSTS;
 
   const leaveSelect = (): void => {
     stopGridSelect();
@@ -224,13 +228,13 @@ export function DownloadControls(props: DownloadControlsProps = {}): JSX.Element
         variant="confirm"
         open={confirmOpen}
         title={DIALOG_TITLE}
-        message={`${CONFIRM_PREFIX}${label}${CONFIRM_SUFFIX}`}
+        message={`${CONFIRM_PREFIX}${label}${CONFIRM_SUFFIX}${aiHiddenIn(scope) ? CONFIRM_NO_AI : ""}`}
         confirmLabel={CONFIRM_LABEL}
         cancelLabel={UI_TEXT.cancel}
         onConfirm={() => {
           setConfirmOpen(false);
           if (!isDownloadBusy()) {
-            void startDownload(label, { kind: "query", tags: query });
+            void startDownload(label, { kind: "query", tags: apiQueryIn(scope, query) });
           }
         }}
         onClose={() => {

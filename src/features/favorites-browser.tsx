@@ -67,7 +67,7 @@ import {
   AI_MODE_OPTIONS,
   AI_MODE_SHOW,
   AI_SCOPE_FAVORITES,
-  AI_TAG,
+  NO_AI_TERM,
   aiHiddenEverywhere,
   aiHiddenIn,
   setAiHiddenIn,
@@ -174,7 +174,6 @@ const UNSYNCED_BUTTON = "Sync favorites\u2026";
 const SYNC_NOW = "Sync now";
 const SYNC_LINK_CLASS = "rdw-fav-sync-link";
 /** Added to the typed query while AI posts are hidden here. */
-const NO_AI_TERM = `-${AI_TAG}`;
 const NO_AI_SUMMARY = "no AI posts";
 const EMPTY_COLLECTION = "No favorites here";
 const EMPTY_COLLECTION_NOTE = "None of your favorites pass the Collection filter. Choose Any to see them all.";

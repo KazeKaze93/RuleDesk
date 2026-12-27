@@ -524,6 +524,18 @@ describe("backup export/import", () => {
     expect(memory.get(APPEARANCE_BACKGROUND_KEY)).toBe("");
   });
 
+  it("imports the data also when the background cannot be kept, and says so", async () => {
+    const file = await buildBackupFile({ includeBackground: false, includeFavorites: false });
+    file.background = "data:image/png;base64,from-backup";
+    vi.stubGlobal("indexedDB", {
+      open: (): never => {
+        throw new Error("no space");
+      },
+    });
+    const result = await importBackupJson(serializeBackupFile(file), IMPORT_MODE_REPLACE);
+    expect(result).toMatchObject({ ok: true, summary: { backgroundError: "no space" } });
+  });
+
   it("exports collection thumbs, shuffledOrder, and dynamic query", async () => {
     const posts = createPlaylist("Later");
     addPostToCollection(posts.id, 42, "https://wimg.rule34.xxx/thumbnails/1/thumbnail_ab.jpg?42");

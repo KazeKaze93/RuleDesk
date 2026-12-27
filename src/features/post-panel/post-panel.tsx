@@ -16,6 +16,13 @@ import {
 } from "../../site/related";
 import { getFeatureEnabled, getFeatureState, setFeatureState } from "../../storage/store";
 import { favoritesIndexAvailable, readFavoriteIndex } from "../../storage/favorites-index";
+import {
+  AI_SCOPE_FAVORITES,
+  AI_SCOPE_POSTS,
+  aiHiddenIn,
+  hasAiTag,
+  withSiteAiFilter,
+} from "../ai-scope";
 import { indexFavoriteFromPostPage } from "../favorites-index-live";
 import type { JSX } from "preact";
 import {
@@ -231,12 +238,24 @@ export function PostPanel(props: PostPanelProps): JSX.Element {
   const [readRelatedFavorites] = useState(() =>
     favoritesIndexAvailable()
       ? async (): Promise<RankedPost[]> =>
-          favoriteCandidates(await readFavoriteIndex(), relatedTags, selfId)
+          favoriteCandidates(
+            (await readFavoriteIndex()).filter(
+              (entry) => !aiHiddenIn(AI_SCOPE_FAVORITES) || !hasAiTag(entry.tags),
+            ),
+            relatedTags,
+            selfId,
+          )
       : null,
   );
   const loadRelated = useCallback(
     async (query: string, offset: number): Promise<RankedPost[]> =>
-      rankCandidates(relatedTags, await fetchCandidates(query, offset), selfId),
+      rankCandidates(
+        relatedTags,
+        // A search of Posts, as the link under the grid opens it: not by the
+        // switch the list opened last has left behind.
+        await withSiteAiFilter(AI_SCOPE_POSTS, () => fetchCandidates(query, offset)),
+        selfId,
+      ),
     [relatedTags, selfId],
   );
   const hasTabs = hasComments || hasRelated;

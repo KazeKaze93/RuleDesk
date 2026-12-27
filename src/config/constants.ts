@@ -6,6 +6,8 @@ export const APPEARANCE_BACKGROUND_KEY = "ruledesk-web.appearance.background";
 export const APPEARANCE_BACKGROUND_MAX_BYTES = 1_572_864;
 export const APPEARANCE_BACKGROUND_TOO_LARGE =
   "Background image is too large (max 1.5 MB).";
+export const APPEARANCE_BACKGROUND_NO_SPACE =
+  "Background image not saved: the browser has no space left for this site. Free some disk space and try again.";
 
 export const TOKEN_STYLE_ID = "ruledesk-web-tokens";
 export const SITE_SKIN_STYLE_ID = "ruledesk-web-site-skin";

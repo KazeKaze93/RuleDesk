@@ -67,6 +67,8 @@ export type BackupImportSummary = {
   readonly artistCount: number;
   readonly collectionCount: number;
   readonly favCount: number;
+  /** Why the background of the file was not kept, when it was not; the rest is imported. */
+  readonly backgroundError?: string;
 };
 
 export type BackupImportResult =
@@ -371,15 +373,23 @@ async function applyImportedState(
   if (applyFavs && favs !== undefined) {
     writeFavsForBackup(favs);
   }
+  let backgroundError: string | null = null;
   if (applyBackground) {
-    await writeBackgroundForBackup(background);
+    try {
+      await writeBackgroundForBackup(background);
+    } catch (error) {
+      // The data is written by now: a picture that does not fit is no failure of all of it.
+      log.warn("backup: the background was not kept", error);
+      backgroundError = error instanceof Error ? error.message : String(error);
+    }
   }
   migrateMarksFavToFavs();
   clearStorageCache();
   clearFavsCache();
   const finalStorage = load();
   const finalFavs = readFavsForBackup();
-  return buildSummary(finalStorage, finalFavs);
+  const summary = buildSummary(finalStorage, finalFavs);
+  return backgroundError === null ? summary : { ...summary, backgroundError };
 }
 
 /** Local calendar date YYYY-MM-DD for backup filenames. */

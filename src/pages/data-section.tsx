@@ -118,7 +118,8 @@ export const DATA_SECTION_CSS = `
 `.trim();
 
 function formatSummary(summary: BackupImportSummary): string {
-  return `Imported ${String(summary.artistCount)} artists, ${String(summary.collectionCount)} collections, ${String(summary.favCount)} favorites.`;
+  const imported = `Imported ${String(summary.artistCount)} artists, ${String(summary.collectionCount)} collections, ${String(summary.favCount)} favorites.`;
+  return summary.backgroundError === undefined ? imported : `${imported} ${summary.backgroundError}`;
 }
 
 export type DataSectionProps = {
