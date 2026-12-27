@@ -30,7 +30,7 @@ import {
   type StorageData,
 } from "./schema";
 import { rememberBackup } from "./history";
-import { clearStorageCache, load, save } from "./store";
+import { clearStorageCache, load, reloadFromStorage, save } from "./store";
 
 export const BACKUP_FORMAT = "ruledesk-web-backup" as const;
 export const BACKUP_VERSION = 1 as const;
@@ -137,7 +137,7 @@ async function snapshotCurrentToBackupKey(): Promise<void> {
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
     exportedAt: new Date().toISOString(),
-    storage: load(),
+    storage: reloadFromStorage(),
     favs: readFavsForBackup(),
     ...(background !== undefined ? { background } : {}),
   };
@@ -352,7 +352,7 @@ export async function buildBackupFile(
   // someone: the account id kept with the state of the sync (a file's word on
   // the sync is not taken on import anyway), and the figures read from the
   // account's profile for Statistics.
-  const storage = withoutProfile(load());
+  const storage = withoutProfile(reloadFromStorage());
   const file: BackupFile = {
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
@@ -449,7 +449,7 @@ export async function importBackupJson(
       return { ok: true, summary };
     }
 
-    const currentStorage = load();
+    const currentStorage = reloadFromStorage();
     const currentFavs = readFavsForBackup();
     const mergedStorage: StorageData = {
       version: currentStorage.version,

@@ -8,7 +8,7 @@ import { UI_TEXT } from "../config/constants";
 import { log } from "../log";
 import { removeFavorite } from "../site/favorites";
 import { SITE_SELECTORS, extractPostIdFromFavoritesDeleteOnclick } from "../site/selectors";
-import { getSyncState, loadFavSet } from "../storage/favs";
+import { lastFavoritesSyncAt, loadFavSet } from "../storage/favs";
 import {
   readFavoriteIndex,
   type FavoriteIndexEntry,
@@ -934,7 +934,7 @@ export function unsupportedNotice(terms: readonly string[]): string {
 
 /** True once a sync of the favorites has finished: the local list is then whole, or was. */
 export function favoritesSynced(): boolean {
-  return getSyncState()?.finishedAt !== undefined;
+  return lastFavoritesSyncAt() !== undefined;
 }
 
 /** Opens a random post of the local list of favorites. */

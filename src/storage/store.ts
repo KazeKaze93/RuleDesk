@@ -312,7 +312,7 @@ export function save(data: StorageData): void {
 }
 
 export function addCollection(name: string, tags: TagEntry[]): Collection {
-  const data = load();
+  const data = reloadFromStorage();
   const collection = CollectionSchema.parse({
     id: crypto.randomUUID(),
     name: name.trim(),
@@ -1020,10 +1020,13 @@ export function updateDynamicQuery(
 }
 
 export function setPostSeenMark(postId: string): void {
-  const data = load();
+  if (load().marks[postId]?.seen === true) {
+    // Seen before: nothing to write. Each visit to a post rewrote everything.
+    return;
+  }
+  const data = reloadFromStorage();
   const previous: MarkFlags = data.marks[postId] ?? {};
   if (previous.seen === true) {
-    // Seen before: nothing to write. Each visit to a post rewrote everything.
     return;
   }
   data.marks[postId] = { ...previous, seen: true };
@@ -1035,7 +1038,7 @@ export function getGridFavButtonsEnabled(): boolean {
 }
 
 export function setGridFavButtonsEnabled(enabled: boolean): void {
-  const data = load();
+  const data = reloadFromStorage();
   data.settings = {
     ...currentSettings(data),
     gridFavButtons: enabled,
@@ -1048,7 +1051,7 @@ export function getTweaksEnabled(): boolean {
 }
 
 export function setTweaksEnabled(enabled: boolean): void {
-  const data = load();
+  const data = reloadFromStorage();
   data.settings = {
     ...currentSettings(data),
     tweaksEnabled: enabled,
@@ -1065,7 +1068,7 @@ export function getFeatureEnabled(id: string, defaultEnabled: boolean): boolean 
 }
 
 export function setFeatureEnabled(id: string, enabled: boolean): void {
-  const data = load();
+  const data = reloadFromStorage();
   const settings = currentSettings(data);
   const features = { ...(settings.features ?? {}), [id]: enabled };
   data.settings = {
@@ -1077,7 +1080,7 @@ export function setFeatureEnabled(id: string, enabled: boolean): void {
 
 /** Drops a feature's saved state so its defaults apply on the next mount. */
 export function clearFeatureState(id: string): void {
-  const data = load();
+  const data = reloadFromStorage();
   const settings = currentSettings(data);
   const current = settings.featureState;
   if (current === undefined || !(id in current)) {
@@ -1101,7 +1104,7 @@ export function getFeatureChoiceValue(id: string): string | undefined {
 }
 
 export function setFeatureChoiceValue(id: string, value: string): void {
-  const data = load();
+  const data = reloadFromStorage();
   const settings = currentSettings(data);
   const featureChoice = { ...(settings.featureChoice ?? {}), [id]: value };
   data.settings = {
@@ -1151,7 +1154,7 @@ export function getUpdatesGroupSize(): number {
 }
 
 export function setUpdatesGroupSize(size: number): void {
-  const data = load();
+  const data = reloadFromStorage();
   let safeSize = Number.isFinite(size) && size >= 0 ? Math.floor(size) : 0;
   if (safeSize > MAX_UPDATES_GROUP_SIZE) {
     safeSize = MAX_UPDATES_GROUP_SIZE;
@@ -1168,7 +1171,7 @@ export function getPlaylistChunkSize(): number {
 }
 
 export function setPlaylistChunkSize(size: number): void {
-  const data = load();
+  const data = reloadFromStorage();
   const safeSize =
     Number.isFinite(size) && size > 0
       ? Math.floor(size)
@@ -1186,7 +1189,7 @@ export function getAppearance(): Appearance {
 
 export function setAppearance(appearance: Appearance): Appearance {
   const parsed = AppearanceSchema.parse(appearance);
-  const data = load();
+  const data = reloadFromStorage();
   data.settings = {
     ...currentSettings(data),
     appearance: parsed,
@@ -1224,7 +1227,7 @@ export function getSeenPostId(): number {
 }
 
 export function setSeenPostId(seenPostId: number): void {
-  const data = load();
+  const data = reloadFromStorage();
   const safeId =
     Number.isFinite(seenPostId) && seenPostId >= 0
       ? Math.floor(seenPostId)
@@ -1651,7 +1654,7 @@ export function removeArtist(tag: string): boolean {
 }
 
 export function exportJson(): string {
-  const data = load();
+  const data = reloadFromStorage();
   const favIds = Array.from(loadFavSet()).sort((a, b) => a - b);
   const blob: ExportBlob = {
     ...data,
@@ -1816,7 +1819,7 @@ export function importJson(raw: string): StorageData {
       favIdsToMerge.add(id);
     }
   }
-  const current = load();
+  const current = reloadFromStorage();
   const merged: StorageData = {
     version: current.version,
     collections: mergeCollections(current.collections, incoming.collections),

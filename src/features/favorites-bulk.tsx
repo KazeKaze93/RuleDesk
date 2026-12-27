@@ -42,7 +42,7 @@ import {
 } from "../site/favorites-page";
 import { FAVORITES_SYNC_PAGE_PAUSE_MS } from "../site/favorites-sync";
 import { SITE_SELECTORS } from "../site/selectors";
-import { getSyncState, loadFavSet, removeFav } from "../storage/favs";
+import { lastFavoritesSyncAt, loadFavSet, removeFav } from "../storage/favs";
 import {
   Button,
   Dialog,
@@ -600,7 +600,7 @@ function IdleActions(props: IdleActionsProps): JSX.Element {
     setShownIds(narrowed ? shownFavoriteIds() : null);
     setDownloadOpen(true);
   };
-  const age = syncAge(getSyncState()?.finishedAt, Date.now());
+  const age = syncAge(lastFavoritesSyncAt(), Date.now());
   // With no sync there is nothing to pick a random post from and nothing to
   // count for a download, and the way to the sync is in the card above: only
   // Select is left, which works on the thumbnails of the page.

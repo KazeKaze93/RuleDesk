@@ -119,7 +119,7 @@ describe("another user's Favorites page", () => {
   it("leaves the site's pager as it is", () => {
     addFav("1");
     setSyncState({
-      nextPid: 0,
+      nextPid: 50,
       lastPid: 0,
       startedAt: "2026-12-01T00:00:00.000Z",
       finishedAt: "2026-12-01T00:00:00.000Z",

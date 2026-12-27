@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         RuleDesk Web
 // @namespace    https://github.com/kazekaze93/ruledesk-web
-// @version      0.75.5
+// @version      0.75.6
 // @description  Collections, playlists, favorites, artist updates, and page tweaks for rule34.xxx
 // @license      GPL-3.0-or-later
 // @match        https://rule34.xxx/*
@@ -1146,160 +1146,163 @@
 ;(typeof System!='undefined')&&(System=new System.constructor());
 System.register("./___monkey.entry.js", [],(function(exports,module){'use strict';return{execute:(function(){exports({
 B:getSyncState,
-J:addFavs,
-O:rememberFavoritesUser,
-P:setSyncState,
-W:extractPostIdFromFavoritesDeleteOnclick,
-X:isSiteUrl,
-Z:getTweaksEnabled,
+J:reloadFavs,
+K:isFavoritesListWhole,
+L:addFavs,
+Q:rememberFavoritesUser,
+T:setSyncState,
+Y:extractPostIdFromFavoritesDeleteOnclick,
+Z:isSiteUrl,
 _:_minLength,
-a$:writeFeedCountCache,
-a2:detectPageKind,
-a4:readDynamicCollectionMark,
-a5:isFullUpdatesQuery,
-a6:isPartialUpdatesQuery,
-a7:findFeedGroupIndex,
-a8:normalizeArtistTag,
-a9:loadRecent,
-aB:getAppearance,
-aC:applyAppearanceTheme,
-aD:getGridFavButtonsEnabled,
-aE:isFav,
-aI:isForeignFavoritesPage,
-aJ:markVideoThumbs,
-aK:applyFeatureChrome,
-aL:getSeenPostId,
-aM:featureBodyClass,
-aP:readPostIdFromSearch,
-aQ:setPostSeenMark,
-aR:parsePlaylistQuery,
-aU:scheduleAfterFirstPaint,
-aX:listArtistTags,
-aY:sameSearch,
-aZ:showFeedCount,
-a_:readFeedCountCache,
-ab:serialize,
-ac:getUpdatesGroupSize,
-ad:withoutSortRandom,
-af:extractPostIdFromThumb,
-ai:nullable,
-aj:yieldToMain,
-ak:parseRdwHash,
-al:isCollectionDetailPage,
-am:mountGifMarks,
-an:mountVideoMarks,
-ao:mountFavoriteVideoMarks,
-b4:onThumbsAdded,
-b7:ensureThumbAnchor,
-b8:removeFav,
-b9:isFeatureMounted,
-bA:setDynamicCover,
-bB:setDynamicPostCount,
-bC:setDynamicNewest,
-bD:notifyThumbsAdded,
-bE:parseVideoPlayerState,
-bG:rdwPageHash,
-bI:addFav,
-bJ:save,
-bK:dynamicCollectionMarkHash,
-bL:deleteCollection,
-bM:renameCollection,
-bN:updateDynamicQuery,
-bO:withSortRandom,
-bR:playlistsContaining,
-bS:buildSearchUrl,
-bT:parseTags,
-bW:featureChoiceBodyClass,
-bX:resolveVideoSize,
-bZ:applyTokenProperties,
-b_:resolveAppearancePalette,
-ba:readArtistsMirror,
-bb:writeArtistsMirror,
-bc:queryHasSortRandom,
-bd:rememberArtistSnapshot,
-be:feedGroupQueries,
-bf:buildUpdatesSearchUrl,
-bg:rememberSearchToolsHeight,
-bh:extractPostIdFromThumbLink,
-bi:getPlaylistChunkSize,
-bj:listPlaylists,
-bk:buildPlaylistQueries,
-bl:ensureStyleElement,
-bn:buildOwnPageCss,
-bq:createDynamicCollection,
-br:buildFeedUrl,
-bs:rememberArtistLastPosts,
-bu:stripUpdatesIdFilter,
-bv:setSeenPostId,
-bw:reloadFromStorage,
-bx:isPlaylist,
-by:isUnfilteredQuery,
-bz:queriesMatchIgnoringSortRandom,
-c$:clearFeatureState,
-c1:extractPostIdFromCommentThumb,
-c2:buildVideoUrlFromThumbUrl,
-cC:activePage,
-cE:setActivePage,
-cG:setTweaksEnabled,
-cI:setGridFavButtonsEnabled,
-cK:setPlaylistChunkSize,
-cL:setFeatureEnabled,
-cN:setUpdatesGroupSize,
-cS:applyStickyHeader,
-cY:clampBackgroundDim,
-cZ:featurePanelLabel,
-cb:removePostFromPlaylist,
-cc:createPlaylist,
-cd:addPostToCollection,
-ce:menuRouteForPage,
-cf:getSiteSkinCss,
-ch:deriveThumbUrlFromMedia,
-cj:followKindOf,
-cn:getCollectionOrder,
-co:collectionDetailHash,
-cs:titleSaysVideo,
-ct:addPostsToCollection,
-cv:clearChoiceBodyClasses,
-cw:ensureFeatureCss,
-cx:mountFeatureOnce,
-cy:getFeatureChoiceValue,
-d1:setFeatureChoiceValue,
-d2:createDefaultCustomTheme,
-d4:prepareBackgroundImageFile,
-d5:createDefaultStorage,
-d6:clearStorageCache,
-d7:clearFavsCache,
-d8:setAppearance,
-dC:deleteFollowGroup,
-dD:renameFollowGroup,
-dE:setFollowGroup,
-dF:createFollowGroup,
-dG:removeArtist,
-dH:removeArtists,
-dI:addArtists,
-dJ:shuffleCollection,
-dK:resetCollectionOrder,
-dL:removePostsFromCollection,
-dM:movePostInCollection,
-dO:restorePosts,
-dP:collectionQueueHash,
-db:literal,
-dd:stripLegacyPanelWindowSize,
-de:migrateMarksFavToFavs,
-dg:createDefaultFavs,
-dh:parseFavsStrict,
-dj:extractFavIdsFromMarks,
-dm:getScreenPixelSize,
-dn:listCollectionGroups,
-dp:deleteCollectionGroup,
-dq:renameCollectionGroup,
-dr:setCollectionGroup,
-ds:createCollectionGroup,
-dt:resolveCollectionKind,
-du:dynamicHasNew,
-dv:readCoverMirror,
-dw:readCountMirror,
-dx:listFollowGroups,
+a$:showFeedCount,
+a0:getTweaksEnabled,
+a4:detectPageKind,
+a6:readDynamicCollectionMark,
+a7:isFullUpdatesQuery,
+a8:isPartialUpdatesQuery,
+a9:findFeedGroupIndex,
+aD:getAppearance,
+aE:applyAppearanceTheme,
+aF:getGridFavButtonsEnabled,
+aG:isFav,
+aK:isForeignFavoritesPage,
+aL:markVideoThumbs,
+aM:applyFeatureChrome,
+aN:getSeenPostId,
+aO:featureBodyClass,
+aR:readPostIdFromSearch,
+aS:setPostSeenMark,
+aT:parsePlaylistQuery,
+aW:scheduleAfterFirstPaint,
+aZ:listArtistTags,
+a_:sameSearch,
+aa:normalizeArtistTag,
+ab:loadRecent,
+ad:serialize,
+ae:getUpdatesGroupSize,
+af:withoutSortRandom,
+ah:extractPostIdFromThumb,
+ak:nullable,
+al:yieldToMain,
+am:parseRdwHash,
+an:isCollectionDetailPage,
+ao:mountGifMarks,
+ap:mountVideoMarks,
+aq:mountFavoriteVideoMarks,
+b$:applyTokenProperties,
+b0:readFeedCountCache,
+b1:writeFeedCountCache,
+b6:onThumbsAdded,
+b9:ensureThumbAnchor,
+bA:isUnfilteredQuery,
+bB:queriesMatchIgnoringSortRandom,
+bC:setDynamicCover,
+bD:setDynamicPostCount,
+bE:setDynamicNewest,
+bF:notifyThumbsAdded,
+bG:parseVideoPlayerState,
+bI:rdwPageHash,
+bK:addFav,
+bL:save,
+bM:dynamicCollectionMarkHash,
+bN:deleteCollection,
+bO:renameCollection,
+bP:updateDynamicQuery,
+bQ:withSortRandom,
+bT:playlistsContaining,
+bU:buildSearchUrl,
+bV:parseTags,
+bY:featureChoiceBodyClass,
+bZ:resolveVideoSize,
+ba:removeFav,
+bb:isFeatureMounted,
+bc:readArtistsMirror,
+bd:writeArtistsMirror,
+be:queryHasSortRandom,
+bf:rememberArtistSnapshot,
+bg:feedGroupQueries,
+bh:buildUpdatesSearchUrl,
+bi:rememberSearchToolsHeight,
+bj:extractPostIdFromThumbLink,
+bk:getPlaylistChunkSize,
+bl:listPlaylists,
+bm:buildPlaylistQueries,
+bn:ensureStyleElement,
+bp:buildOwnPageCss,
+bs:createDynamicCollection,
+bt:buildFeedUrl,
+bu:rememberArtistLastPosts,
+bw:stripUpdatesIdFilter,
+bx:reloadFromStorage,
+by:setSeenPostId,
+bz:isPlaylist,
+c$:clampBackgroundDim,
+c0:resolveAppearancePalette,
+c3:extractPostIdFromCommentThumb,
+c4:buildVideoUrlFromThumbUrl,
+cA:mountFeatureOnce,
+cB:getFeatureChoiceValue,
+cF:activePage,
+cH:setActivePage,
+cJ:setTweaksEnabled,
+cL:setGridFavButtonsEnabled,
+cN:setPlaylistChunkSize,
+cO:setFeatureEnabled,
+cQ:setUpdatesGroupSize,
+cV:applyStickyHeader,
+cd:removePostFromPlaylist,
+ce:createPlaylist,
+cf:addPostToCollection,
+cg:menuRouteForPage,
+ch:getSiteSkinCss,
+cj:deriveThumbUrlFromMedia,
+cl:followKindOf,
+cm:lastFavoritesSyncAt,
+cq:getCollectionOrder,
+cr:collectionDetailHash,
+cv:titleSaysVideo,
+cw:addPostsToCollection,
+cy:clearChoiceBodyClasses,
+cz:ensureFeatureCss,
+d0:featurePanelLabel,
+d2:clearFeatureState,
+d4:setFeatureChoiceValue,
+d5:createDefaultCustomTheme,
+d7:prepareBackgroundImageFile,
+d8:createDefaultStorage,
+d9:clearStorageCache,
+dA:listFollowGroups,
+dF:deleteFollowGroup,
+dG:renameFollowGroup,
+dH:setFollowGroup,
+dI:createFollowGroup,
+dJ:removeArtist,
+dK:removeArtists,
+dL:addArtists,
+dM:shuffleCollection,
+dN:resetCollectionOrder,
+dO:removePostsFromCollection,
+dP:movePostInCollection,
+dR:restorePosts,
+dS:collectionQueueHash,
+da:clearFavsCache,
+db:setAppearance,
+de:literal,
+dg:stripLegacyPanelWindowSize,
+dh:migrateMarksFavToFavs,
+dj:createDefaultFavs,
+dk:parseFavsStrict,
+dm:extractFavIdsFromMarks,
+dq:getScreenPixelSize,
+dr:listCollectionGroups,
+ds:deleteCollectionGroup,
+dt:renameCollectionGroup,
+du:setCollectionGroup,
+dv:createCollectionGroup,
+dw:resolveCollectionKind,
+dx:dynamicHasNew,
+dy:readCoverMirror,
+dz:readCountMirror,
 g:optional,
 h:boolean,
 i:int,
@@ -1317,54 +1320,54 @@ u:unknown,
 v:array,
 w:markFavoritesCurrent
 });var STORAGE_KEY = "ruledesk-web.storage";
-var STORAGE_BACKUP_KEY = exports("di","ruledesk-web.storage.backup");
-var FAVS_STORAGE_KEY = exports("df","ruledesk-web.favs");
-var APPEARANCE_BACKGROUND_KEY = exports("bH","ruledesk-web.appearance.background");
-var APPEARANCE_BACKGROUND_MAX_BYTES = exports("cD",1572864);
-var APPEARANCE_BACKGROUND_TOO_LARGE = exports("cB","Background image is too large (max 1.5 MB).");
+var STORAGE_BACKUP_KEY = exports("dl","ruledesk-web.storage.backup");
+var FAVS_STORAGE_KEY = exports("di","ruledesk-web.favs");
+var APPEARANCE_BACKGROUND_KEY = exports("bJ","ruledesk-web.appearance.background");
+var APPEARANCE_BACKGROUND_MAX_BYTES = exports("cG",1572864);
+var APPEARANCE_BACKGROUND_TOO_LARGE = exports("cE","Background image is too large (max 1.5 MB).");
 var TOKEN_STYLE_ID = "ruledesk-web-tokens";
 var SITE_SKIN_STYLE_ID = "ruledesk-web-site-skin";
-var RDW_SKIN_CLASS = exports("aN","rdw-skin");
+var RDW_SKIN_CLASS = exports("aP","rdw-skin");
 var RDW_THEME_ATTR = exports("R","data-rdw-theme");
 var APPEARANCE_THEME_SITE = exports("A","site");
 var APPEARANCE_THEME_SITE_DARK = exports("a","site-dark");
-var APPEARANCE_THEME_LIGHT = exports("cU","light");
-var APPEARANCE_THEME_DARK = exports("cV","dark");
-var APPEARANCE_THEME_CUSTOM = exports("cT","custom");
+var APPEARANCE_THEME_LIGHT = exports("cX","light");
+var APPEARANCE_THEME_DARK = exports("cY","dark");
+var APPEARANCE_THEME_CUSTOM = exports("cW","custom");
 var DEFAULT_APPEARANCE_THEME = APPEARANCE_THEME_LIGHT;
-var SITE_ORIGIN = exports("ah","https://rule34.xxx");
-var SEARCH_PATH = exports("V","/index.php");
-var SEARCH_PAGE = exports("cz","post");
-var SEARCH_SECTION = exports("cp","list");
-var SEARCH_SECTION_VIEW = exports("cA","view");
-var SEARCH_PARAM_PAGE = exports("Q","page");
-var SEARCH_PARAM_TAGS = exports("ag","tags");
-var FAVORITES_PAGE = exports("T","favorites");
-var FAVORITES_SECTION_VIEW = exports("U","view");
-var FAVORITES_SECTION_DELETE = exports("bU","delete");
-var FAVORITES_PARAM_RETURN_PID = exports("bV","return_pid");
-var ADDFAV_PATH = exports("c0","/public/addfav.php");
-var VOTE_PATH = exports("ca","/index.php");
-var VOTE_PARAM_PAGE = exports("c6","page");
-var VOTE_PARAM_TYPE = exports("c9","type");
-var VOTE_PAGE = exports("c7","post");
-var VOTE_SECTION = exports("c8","vote");
-var FETCH_CREDENTIALS = exports("Y","same-origin");
-var TAG_TYPE_INCLUDE = exports("cq","include");
+var SITE_ORIGIN = exports("aj","https://rule34.xxx");
+var SEARCH_PATH = exports("X","/index.php");
+var SEARCH_PAGE = exports("cC","post");
+var SEARCH_SECTION = exports("cs","list");
+var SEARCH_SECTION_VIEW = exports("cD","view");
+var SEARCH_PARAM_PAGE = exports("U","page");
+var SEARCH_PARAM_TAGS = exports("ai","tags");
+var FAVORITES_PAGE = exports("V","favorites");
+var FAVORITES_SECTION_VIEW = exports("W","view");
+var FAVORITES_SECTION_DELETE = exports("bW","delete");
+var FAVORITES_PARAM_RETURN_PID = exports("bX","return_pid");
+var ADDFAV_PATH = exports("c2","/public/addfav.php");
+var VOTE_PATH = exports("cc","/index.php");
+var VOTE_PARAM_PAGE = exports("c8","page");
+var VOTE_PARAM_TYPE = exports("cb","type");
+var VOTE_PAGE = exports("c9","post");
+var VOTE_SECTION = exports("ca","vote");
+var FETCH_CREDENTIALS = exports("$","same-origin");
+var TAG_TYPE_INCLUDE = exports("ct","include");
 var TAG_TYPE_EXCLUDE = "exclude";
-var UPDATES_ID_PREFIX = exports("bQ","id:>");
-var IMPORT_SCHEMA_ERROR_PREFIX = exports("dc","File is not a RuleDesk Web export");
-var COLLECTION_KIND_SEARCH = exports("aa","search");
-var COLLECTION_KIND_POSTS = exports("cr","posts");
-var DOCUMENT_STYLE_ID = exports("b5","ruledesk-web-document-style");
-var UPDATES_BAR_ID = exports("bt","ruledesk-web-updates-bar");
+var UPDATES_ID_PREFIX = exports("bS","id:>");
+var IMPORT_SCHEMA_ERROR_PREFIX = exports("df","File is not a RuleDesk Web export");
+var COLLECTION_KIND_SEARCH = exports("ac","search");
+var COLLECTION_KIND_POSTS = exports("cu","posts");
+var DOCUMENT_STYLE_ID = exports("b7","ruledesk-web-document-style");
+var UPDATES_BAR_ID = exports("bv","ruledesk-web-updates-bar");
 var SITE_THEME_COOKIE_NAME = "theme";
 var SITE_THEME_COOKIE_VALUE_DARK = "dark";
-var SITE_BLACKLIST_COOKIE_NAME = exports("bP","tag_blacklist");
+var SITE_BLACKLIST_COOKIE_NAME = exports("bR","tag_blacklist");
 var SITE_THEME_STYLESHEET_DIR = "/css/";
 var SITE_THEME_STYLESHEET_LIGHT = "desktop.css";
 var SITE_THEME_STYLESHEET_DARK = "desktop-dark.css";
-var UI_TEXT = exports("bp",{
+var UI_TEXT = exports("br",{
 	nameLabel: "Name",
 	save: "Save",
 	cancel: "Cancel",
@@ -1396,7 +1399,7 @@ var UI_TEXT = exports("bp",{
 	updatesPartialHint: "This search covers only part of your artists. Marking as seen works when all artists are in one search (set “Artists per search” to 0).",
 	updatesBarMissingHost: "updates empty host not found; updates bar not mounted"
 });
-var CSS_CLASS = exports("b6",{
+var CSS_CLASS = exports("b8",{
 	section: "rdw-section",
 	list: "rdw-list",
 	listItem: "rdw-list-item",
@@ -1422,10 +1425,10 @@ var CSS_CLASS = exports("b6",{
 	updatesBarActions: "rdw-updates-bar-actions"
 });
 /** The site's own switch for AI posts: `1` leaves them out of every list the server gives. */
-var SITE_AI_FILTER_COOKIE_NAME = exports("a1","filter_ai");
+var SITE_AI_FILTER_COOKIE_NAME = exports("a3","filter_ai");
 /** Hash routes and DOM ids for RuleDesk own pages (replaces floating panel). */
 var RDW_HASH_PREFIX = "#rdw/";
-var RDW_ROUTE_COLLECTIONS = exports("dN","collections");
+var RDW_ROUTE_COLLECTIONS = exports("dQ","collections");
 var RDW_ROUTE_FOLLOWING = "following";
 var RDW_ROUTE_SETTINGS = "settings";
 var RDW_ROUTE_STATS = "stats";
@@ -1437,7 +1440,7 @@ var RDW_ROUTES = [
 ];
 /** Custom-collection detail under `#rdw/collections/<id>`. */
 var RDW_COLLECTION_DETAIL_KIND = "collection";
-var RDW_COLLECTION_QUEUE_HASH_PREFIX = exports("cu","#rdw-c=");
+var RDW_COLLECTION_QUEUE_HASH_PREFIX = exports("cx","#rdw-c=");
 /**
 * Mark on a results URL opened from a dynamic collection's card
 * (`/index.php?...#rdw-dc=<collectionId>`). Needed only for a collection whose
@@ -1452,17 +1455,17 @@ var RDW_HASH_STATS = exports("C",`${RDW_HASH_PREFIX}${RDW_ROUTE_STATS}`);
 * Key in `settings.features` for showing Statistics in the site menu.
 * It is a plain switch, not a page tweak with a module.
 */
-var STATS_MENU_SETTING_ID = exports("dk","stats-menu");
-var STATS_MENU_SETTING_LABEL = exports("cO","Statistics in site menu");
-var STATS_MENU_SWITCH_ID = exports("cP","rdw-stats-menu");
-var RDW_OWN_PAGE_CLASS = exports("bo","rdw-own-page");
-var RDW_PAGE_ROOT_ID = exports("bF","rdw-page-root");
+var STATS_MENU_SETTING_ID = exports("dn","stats-menu");
+var STATS_MENU_SETTING_LABEL = exports("cR","Statistics in site menu");
+var STATS_MENU_SWITCH_ID = exports("cS","rdw-stats-menu");
+var RDW_OWN_PAGE_CLASS = exports("bq","rdw-own-page");
+var RDW_PAGE_ROOT_ID = exports("bH","rdw-page-root");
 /** The download manager's panel: stays visible over the script's own pages. */
-var RDW_DOWNLOADS_PANEL_ID = exports("aW","rdw-downloads");
-var RDW_OWN_PAGE_STYLE_ID = exports("bm","rdw-own-page-style");
+var RDW_DOWNLOADS_PANEL_ID = exports("aY","rdw-downloads");
+var RDW_OWN_PAGE_STYLE_ID = exports("bo","rdw-own-page-style");
 var HEADER_SELECTOR$1 = exports("H","div#header");
 var NAVBAR_SELECTOR = exports("N","div#header ul#navbar");
-var CURRENT_PAGE_CLASS = exports("L","current-page");
+var CURRENT_PAGE_CLASS = exports("P","current-page");
 var MENU_ITEM_ID = exports("M",{
 	collections: "rdw-nav-collections",
 	following: "rdw-nav-following",
@@ -1481,7 +1484,7 @@ var MENU_LABEL = exports("y",{
 var MY_FAVORITES_CONTAINER_ID = exports("D","my-favorites-container");
 var FEED_MENU_ITEM_ID = exports("F","rdw-feed-menu");
 /** Shared class names for own-page section layouts (relocated from ui/panel). */
-var PANEL_UI_CLASS = exports("c3",{
+var PANEL_UI_CLASS = exports("c5",{
 	scrollRegion: "rdw-scroll-region",
 	settingsGroup: "rdw-settings-group",
 	settingsRow: "rdw-settings-row",
@@ -1490,16 +1493,16 @@ var PANEL_UI_CLASS = exports("c3",{
 	settingsCaption: "rdw-settings-caption",
 	pageCard: "rdw-page-card"
 });
-var ARTISTS_EMPTY_TITLE = exports("dz","No followed artists yet");
-var ARTISTS_EMPTY_HINT = exports("dy","Follow artists with the Follow button next to their name in the tag list.");
-var ARTIST_FILTER_LABEL = exports("dA","Filter artists (several: space or comma)");
-var FEATURE_CHECKBOX_ID_PREFIX = exports("c_","rdw-feature-");
-var FEATURE_CHOICE_ID_PREFIX = exports("d0","rdw-feature-choice-");
-var UPDATES_GROUP_SIZE_ID = exports("cM","rdw-updates-group-size");
-var PLAYLIST_CHUNK_SIZE_ID = exports("cJ","rdw-playlist-chunk-size");
-var ARTIST_FILTER_ID = exports("dB","rdw-artist-filter");
-var GRID_FAV_CHECKBOX_ID = exports("cH","rdw-grid-fav-buttons");
-var TWEAKS_SWITCH_ID = exports("cF","rdw-tweaks-enabled");
+var ARTISTS_EMPTY_TITLE = exports("dC","No followed artists yet");
+var ARTISTS_EMPTY_HINT = exports("dB","Follow artists with the Follow button next to their name in the tag list.");
+var ARTIST_FILTER_LABEL = exports("dD","Filter artists (several: space or comma)");
+var FEATURE_CHECKBOX_ID_PREFIX = exports("d1","rdw-feature-");
+var FEATURE_CHOICE_ID_PREFIX = exports("d3","rdw-feature-choice-");
+var UPDATES_GROUP_SIZE_ID = exports("cP","rdw-updates-group-size");
+var PLAYLIST_CHUNK_SIZE_ID = exports("cM","rdw-playlist-chunk-size");
+var ARTIST_FILTER_ID = exports("dE","rdw-artist-filter");
+var GRID_FAV_CHECKBOX_ID = exports("cK","rdw-grid-fav-buttons");
+var TWEAKS_SWITCH_ID = exports("cI","rdw-tweaks-enabled");
 var TAG_GROUPS_PANEL_LABEL = "Collapse tags";
 var TAG_WIKI_FEATURE_ID = "tag-wiki";
 /** Short in the settings; the caption under it says where the "?" is. */
@@ -1595,22 +1598,22 @@ html.${RDW_OWN_PAGE_CLASS} ${HEADER_SELECTOR$1} {
 }
 `;
 }
-var THUMB_CLASS = exports("ap","rdw-thumb");
+var THUMB_CLASS = exports("ar","rdw-thumb");
 /**
 * On <html> on the site's Favorites page, set before the first paint. The
 * skin rules for a favorites cell are held to it: the pool page has thumbs
 * of a similar shape, and their links carry an onclick too.
 */
-var FAVORITES_PAGE_CLASS = exports("b3","rdw-page-favorites");
-var THUMB_ANCHOR_NAME = exports("aq","--rdw-img");
+var FAVORITES_PAGE_CLASS = exports("b5","rdw-page-favorites");
+var THUMB_ANCHOR_NAME = exports("as","--rdw-img");
 /**
 * Anchor of a favorites picture. Its scope is the whole cell and comes from
 * the stylesheet, so it is there from the first layout; the buttons of a
 * favorites thumb are placed by it.
 */
-var FAVORITE_IMAGE_ANCHOR_NAME = exports("as","--rdw-fav-img");
+var FAVORITE_IMAGE_ANCHOR_NAME = exports("au","--rdw-fav-img");
 var FEATURE_STYLE_ID_PREFIX = "rdw-feature-style-";
-var POST_ACTIONS_ID = exports("aS","rdw-post-actions");
+var POST_ACTIONS_ID = exports("aU","rdw-post-actions");
 function featureBodyClass(id) {
 	return `rdw-f-${id}`;
 }
@@ -1622,9 +1625,9 @@ function featureChoiceBodyClass(id, value) {
 * it there). Kept here, in a module that imports nothing, because both the
 * marking and the feature that draws the mark need it.
 */
-var VIDEO_THUMB_CLASS = exports("b1","rdw-video-thumb");
+var VIDEO_THUMB_CLASS = exports("b3","rdw-video-thumb");
 /** How a label on a thumb looks: "GIF", and the play sign of a video. */
-var THUMB_LABEL_RULES = exports("b2",`
+var THUMB_LABEL_RULES = exports("b4",`
   position: absolute;
   left: ${String(6)}px;
   bottom: ${String(6)}px;
@@ -1644,16 +1647,16 @@ var THUMB_LABEL_RULES = exports("b2",`
 * module that imports nothing, so that the start stays small.
 */
 /** On <body> while the script's own grid of favorites stands in place of the site's. */
-var FAVORITES_BROWSING_BODY_CLASS = exports("cg","rdw-fav-browsing");
+var FAVORITES_BROWSING_BODY_CLASS = exports("ci","rdw-fav-browsing");
 /** On the script's own grid of favorites. */
-var FAVORITES_RESULTS_CLASS = exports("cm","rdw-fav-results");
+var FAVORITES_RESULTS_CLASS = exports("cp","rdw-fav-results");
 /** Feature state: how Favorites is paged. */
-var FAVORITES_VIEW_STATE_ID = exports("cl","favorites-view");
-var FAVORITES_VIEW_SCROLL = exports("ck","scroll");
+var FAVORITES_VIEW_STATE_ID = exports("co","favorites-view");
+var FAVORITES_VIEW_SCROLL = exports("cn","scroll");
 /** Feature state: AI posts shown or hidden, by the part of the site. */
-var AI_STATE_ID = exports("$","ai-posts");
-var AI_STATE_HIDE = exports("a3","hide");
-var AI_SCOPE_FAVORITES = exports("a0","favorites");
+var AI_STATE_ID = exports("a1","ai-posts");
+var AI_STATE_HIDE = exports("a5","hide");
+var AI_SCOPE_FAVORITES = exports("a2","favorites");
 /**
 * What the script writes to the console: only what went wrong, a warning or
 * an error, always under the script's name. There is no chatter and no switch
@@ -1668,7 +1671,7 @@ var log = exports("l",{
 		console.error(`[ruledesk-web] ${message}`, ...details);
 	}
 });
-var SITE_SELECTORS = exports("ae",{
+var SITE_SELECTORS = exports("ag",{
 	thumb: "span.thumb",
 	thumbLink: "a[href*=\"s=view\"]",
 	previewImage: "img.preview",
@@ -1752,7 +1755,7 @@ function extractPostIdFromFavoritesDeleteOnclick(onclick) {
 * Design tokens for RuleDesk Web UI and site skin.
 * Light values match docs/design/mock-components.html.
 */
-var TOKEN_VAR = exports("c4",{
+var TOKEN_VAR = exports("c6",{
 	bg: "--rdw-bg",
 	surface: "--rdw-surface",
 	surface2: "--rdw-surface-2",
@@ -1892,7 +1895,7 @@ var CONTRAST_OFFSET$1 = .05;
 * Hex equivalents of `docs/design/site-desktop.css` light `* { --c-* }`.
 * Script-page Site default chrome; keep in sync with skin/theme site palette.
 */
-var SITE_LIGHT_C_BG = exports("c5","#aae5a4");
+var SITE_LIGHT_C_BG = exports("c7","#aae5a4");
 var SITE_LIGHT_C_BG_ALT = exports("d","#89cf81");
 var SITE_LIGHT_C_BG_OVERLAY = "#98d491";
 var SITE_LIGHT_C_TEXT = "#000000";
@@ -3603,9 +3606,9 @@ var CollectionSchema = /* @__PURE__ */ object({
 * What a followed tag is. The list began as artists only, so an entry without
 * a kind is an artist.
 */
-var FOLLOW_KIND_ARTIST = exports("aF","artist");
-var FOLLOW_KIND_CHARACTER = exports("aG","character");
-var FOLLOW_KIND_COPYRIGHT = exports("aH","copyright");
+var FOLLOW_KIND_ARTIST = exports("aH","artist");
+var FOLLOW_KIND_CHARACTER = exports("aI","character");
+var FOLLOW_KIND_COPYRIGHT = exports("aJ","copyright");
 var FollowKindSchema = /* @__PURE__ */ _enum([
 	FOLLOW_KIND_ARTIST,
 	FOLLOW_KIND_CHARACTER,
@@ -3632,15 +3635,15 @@ var MarkFlagsSchema = /* @__PURE__ */ object({
 	fav: /* @__PURE__ */ optional(/* @__PURE__ */ boolean()),
 	seen: /* @__PURE__ */ optional(/* @__PURE__ */ boolean())
 });
-var AppearanceThemeSchema = exports("d3",/* @__PURE__ */ _enum([
+var AppearanceThemeSchema = exports("d6",/* @__PURE__ */ _enum([
 	APPEARANCE_THEME_SITE,
 	APPEARANCE_THEME_SITE_DARK,
 	APPEARANCE_THEME_LIGHT,
 	APPEARANCE_THEME_DARK,
 	APPEARANCE_THEME_CUSTOM
 ]));
-var APPEARANCE_CUSTOM_BASE_LIGHT = exports("cW","light");
-var APPEARANCE_CUSTOM_BASE_DARK = exports("cX","dark");
+var APPEARANCE_CUSTOM_BASE_LIGHT = exports("cZ","light");
+var APPEARANCE_CUSTOM_BASE_DARK = exports("c_","dark");
 var AppearanceCustomBaseSchema = /* @__PURE__ */ _enum([APPEARANCE_CUSTOM_BASE_LIGHT, APPEARANCE_CUSTOM_BASE_DARK]);
 /** Canonical custom theme: Light/Dark base + optional background image/dim. */
 var AppearanceCustomSchema = /* @__PURE__ */ object({
@@ -3673,12 +3676,12 @@ var AppearanceStoredSchema = /* @__PURE__ */ object({
 * Package B: module toggle id for «Video player tweaks»
 * (`settings.features[VIDEO_PLAYER_FEATURE_ID]`).
 */
-var VIDEO_PLAYER_FEATURE_ID = exports("ay","video-player");
+var VIDEO_PLAYER_FEATURE_ID = exports("aA","video-player");
 /** Package B: `settings.featureChoice[VIDEO_PLAYER_FEATURE_ID]` values. */
-var VIDEO_SIZE_FIT_HEIGHT = exports("av","fit-height");
-var VIDEO_SIZE_FIT_WIDTH = exports("aw","fit-width");
-var VIDEO_SIZE_ORIGINAL = exports("ax","original");
-var DEFAULT_VIDEO_SIZE = exports("au",VIDEO_SIZE_FIT_HEIGHT);
+var VIDEO_SIZE_FIT_HEIGHT = exports("ax","fit-height");
+var VIDEO_SIZE_FIT_WIDTH = exports("ay","fit-width");
+var VIDEO_SIZE_ORIGINAL = exports("az","original");
+var DEFAULT_VIDEO_SIZE = exports("aw",VIDEO_SIZE_FIT_HEIGHT);
 var VideoSizeSchema = /* @__PURE__ */ _enum([
 	VIDEO_SIZE_FIT_HEIGHT,
 	VIDEO_SIZE_FIT_WIDTH,
@@ -3704,7 +3707,7 @@ var SettingsSchema = /* @__PURE__ */ object({
 	appearance: /* @__PURE__ */ optional(AppearanceStoredSchema)
 });
 var UpdatesSchema = /* @__PURE__ */ object({ seenPostId: int().check(/* @__PURE__ */ _nonnegative()) });
-var StorageSchema = exports("d9",/* @__PURE__ */ object({
+var StorageSchema = exports("dc",/* @__PURE__ */ object({
 	version: /* @__PURE__ */ literal(1),
 	collections: /* @__PURE__ */ array(CollectionSchema),
 	artists: /* @__PURE__ */ array(ArtistEntrySchema),
@@ -3726,7 +3729,7 @@ var FavsSyncLockSchema = /* @__PURE__ */ object({
 	beatAt: /* @__PURE__ */ number()
 });
 /** Package F HANDOFF: incremental stops early; full walks every page. */
-var FAVS_SYNC_MODE_INCREMENTAL = exports("K","incremental");
+var FAVS_SYNC_MODE_INCREMENTAL = exports("O","incremental");
 var FAVS_SYNC_MODE_FULL = exports("I","full");
 var FavsSyncModeSchema = /* @__PURE__ */ _enum([FAVS_SYNC_MODE_INCREMENTAL, FAVS_SYNC_MODE_FULL]);
 var FavsSyncSchema = /* @__PURE__ */ object({
@@ -3737,9 +3740,16 @@ var FavsSyncSchema = /* @__PURE__ */ object({
 	running: /* @__PURE__ */ optional(/* @__PURE__ */ boolean()),
 	userId: /* @__PURE__ */ optional(int()),
 	lock: /* @__PURE__ */ optional(FavsSyncLockSchema),
-	mode: /* @__PURE__ */ optional(FavsSyncModeSchema)
+	mode: /* @__PURE__ */ optional(FavsSyncModeSchema),
+	/**
+	* The list has been read to its end at least once, and every run since has
+	* finished: what is below a page of known posts is known too. False after a
+	* change of the account: the ids kept are of the other one. Absent in what was
+	* stored before 0.75.6 (see isFavoritesListWhole in favs.ts).
+	*/
+	whole: /* @__PURE__ */ optional(/* @__PURE__ */ boolean())
 });
-var FavsSchema = exports("da",/* @__PURE__ */ object({
+var FavsSchema = exports("dd",/* @__PURE__ */ object({
 	version: /* @__PURE__ */ literal(1),
 	ids: /* @__PURE__ */ array(int()),
 	sync: /* @__PURE__ */ optional(FavsSyncSchema)
@@ -4574,6 +4584,16 @@ function ensureCache() {
 	if (cachedIds === null) setCacheFromData(readFavsRaw());
 	return cachedIds ?? /* @__PURE__ */ new Set();
 }
+/**
+* Reads the ids and the state of the sync again. Everything that writes goes
+* through it first: another tab may have added a favorite, or finished a sync,
+* since this page read them, and both are kept in one value.
+*/
+function reloadFavs() {
+	ensureCache();
+	setCacheFromData(readFavsRaw());
+	return ensureCache();
+}
 function persistIds(ids) {
 	const next = {
 		version: createDefaultFavs().version,
@@ -4601,22 +4621,16 @@ function isFav(id) {
 function addFav(id) {
 	const normalized = normalizePostId$1(id);
 	if (normalized === null) return;
-	const ids = new Set(ensureCache());
-	if (ids.has(normalized)) {
-		cachedIds = ids;
-		return;
-	}
+	const ids = new Set(reloadFavs());
+	if (ids.has(normalized)) return;
 	ids.add(normalized);
 	persistIds(ids);
 }
 function removeFav(id) {
 	const normalized = normalizePostId$1(id);
 	if (normalized === null) return;
-	const ids = new Set(ensureCache());
-	if (!ids.has(normalized)) {
-		cachedIds = ids;
-		return;
-	}
+	const ids = new Set(reloadFavs());
+	if (!ids.has(normalized)) return;
 	ids.delete(normalized);
 	persistIds(ids);
 }
@@ -4625,7 +4639,7 @@ function addFavs(ids) {
 		ensureCache();
 		return;
 	}
-	const next = new Set(ensureCache());
+	const next = new Set(reloadFavs());
 	let changed = false;
 	for (const id of ids) {
 		const normalized = normalizePostId$1(id);
@@ -4636,14 +4650,31 @@ function addFavs(ids) {
 		}
 	}
 	if (changed) persistIds(next);
-	else cachedIds = next;
 }
 function getSyncState() {
 	ensureCache();
 	return cachedSync;
 }
+/**
+* When a sync last finished, or undefined when none has. The user's id is kept
+* in the same place before any sync, with a finish time but with no page read
+* (persistFavoritesUserId in pages/menu.ts): that is not a sync.
+*/
+function lastFavoritesSyncAt(sync = getSyncState()) {
+	return sync !== void 0 && sync.nextPid > 0 ? sync.finishedAt : void 0;
+}
+/**
+* True when the local list is known to hold the site's whole list. State
+* stored before 0.75.6 does not say so; there it is whole when the last run was
+* a full one, or when it holds more than all the pages before the last.
+*/
+function isFavoritesListWhole(sync = getSyncState()) {
+	if (sync === void 0 || lastFavoritesSyncAt(sync) === void 0) return false;
+	if (sync.whole !== void 0) return sync.whole;
+	return sync.mode === "full" || loadFavSet().size > sync.lastPid;
+}
 function setSyncState(sync) {
-	const ids = ensureCache();
+	const ids = reloadFavs();
 	cachedSync = sync;
 	const next = {
 		version: createDefaultFavs().version,
@@ -5291,7 +5322,8 @@ function updateDynamicQuery(collectionId, query) {
 	return target;
 }
 function setPostSeenMark(postId) {
-	const data = load();
+	if (load().marks[postId]?.seen === true) return;
+	const data = reloadFromStorage();
 	const previous = data.marks[postId] ?? {};
 	if (previous.seen === true) return;
 	data.marks[postId] = {
@@ -5304,7 +5336,7 @@ function getGridFavButtonsEnabled() {
 	return resolveGridFavButtons(load());
 }
 function setGridFavButtonsEnabled(enabled) {
-	const data = load();
+	const data = reloadFromStorage();
 	data.settings = {
 		...currentSettings(data),
 		gridFavButtons: enabled
@@ -5315,7 +5347,7 @@ function getTweaksEnabled() {
 	return resolveTweaksEnabled(load());
 }
 function setTweaksEnabled(enabled) {
-	const data = load();
+	const data = reloadFromStorage();
 	data.settings = {
 		...currentSettings(data),
 		tweaksEnabled: enabled
@@ -5328,7 +5360,7 @@ function getFeatureEnabled(id, defaultEnabled) {
 	return stored;
 }
 function setFeatureEnabled(id, enabled) {
-	const data = load();
+	const data = reloadFromStorage();
 	const settings = currentSettings(data);
 	const features = {
 		...settings.features ?? {},
@@ -5342,7 +5374,7 @@ function setFeatureEnabled(id, enabled) {
 }
 /** Drops a feature's saved state so its defaults apply on the next mount. */
 function clearFeatureState(id) {
-	const data = load();
+	const data = reloadFromStorage();
 	const settings = currentSettings(data);
 	const current = settings.featureState;
 	if (current === void 0 || !(id in current)) return;
@@ -5358,7 +5390,7 @@ function getFeatureChoiceValue(id) {
 	return load().settings?.featureChoice?.[id];
 }
 function setFeatureChoiceValue(id, value) {
-	const data = load();
+	const data = reloadFromStorage();
 	const settings = currentSettings(data);
 	const featureChoice = {
 		...settings.featureChoice ?? {},
@@ -5398,7 +5430,7 @@ function getUpdatesGroupSize() {
 	return Math.min(Math.floor(stored), 400);
 }
 function setUpdatesGroupSize(size) {
-	const data = load();
+	const data = reloadFromStorage();
 	let safeSize = Number.isFinite(size) && size >= 0 ? Math.floor(size) : 0;
 	if (safeSize > 400) safeSize = 400;
 	data.settings = {
@@ -5411,7 +5443,7 @@ function getPlaylistChunkSize() {
 	return resolvePlaylistChunkSize(load());
 }
 function setPlaylistChunkSize(size) {
-	const data = load();
+	const data = reloadFromStorage();
 	const safeSize = Number.isFinite(size) && size > 0 ? Math.floor(size) : 40;
 	data.settings = {
 		...currentSettings(data),
@@ -5424,7 +5456,7 @@ function getAppearance() {
 }
 function setAppearance(appearance) {
 	const parsed = AppearanceSchema.parse(appearance);
-	const data = load();
+	const data = reloadFromStorage();
 	data.settings = {
 		...currentSettings(data),
 		appearance: parsed
@@ -5436,7 +5468,7 @@ function getSeenPostId() {
 	return resolveSeenPostId(load());
 }
 function setSeenPostId(seenPostId) {
-	const data = load();
+	const data = reloadFromStorage();
 	data.updates = { seenPostId: Number.isFinite(seenPostId) && seenPostId >= 0 ? Math.floor(seenPostId) : 0 };
 	save(data);
 }
@@ -5768,7 +5800,7 @@ function isSiteUrl(address) {
 	}
 	return url.protocol === HTTPS_PROTOCOL$1 && (url.hostname === SITE_DOMAIN || url.hostname.endsWith(`.${SITE_DOMAIN}`));
 }
-var BASE_GRID_CSS = exports("aV",`
+var BASE_GRID_CSS = exports("aX",`
 .${THUMB_CLASS} {
   position: relative;
   anchor-scope: ${THUMB_ANCHOR_NAME};
@@ -5864,7 +5896,7 @@ function deriveThumbUrlFromMedia(mediaUrl, postId) {
 	return `https://${THUMB_IMAGE_HOST}/${THUMB_DIRECTORY}/${media.dir}/${THUMB_FILE_PREFIX}${media.hash}.${THUMB_FILE_EXT}?${String(normalizedId)}`;
 }
 /** The preview image of a thumb, whatever classes the page gave it. */
-var THUMB_IMAGE_SELECTOR = exports("bY",":scope > a > img");
+var THUMB_IMAGE_SELECTOR = exports("b_",":scope > a > img");
 /** The class the site itself puts on the preview image of a video on a search page. */
 var SITE_VIDEO_IMAGE_CLASS = "webm-thumb";
 var VIDEO_TAG = "video";
@@ -9513,7 +9545,7 @@ function gapCss() {
 		`}`
 	].join("\n");
 }
-var gridDensityFeature = exports("at",{
+var gridDensityFeature = exports("av",{
 	id: FEATURE_ID$1,
 	label: "Grid size",
 	pages: ["list", "favorites"],
@@ -9649,14 +9681,14 @@ ${appearRule(MOTION_BODY)}
 * The same for the script's own pages. They live in a shadow root, where a
 * class on <body> is reached only through `:host-context`.
 */
-var MOTION_PAGE_CSS = exports("b$",`
+var MOTION_PAGE_CSS = exports("c1",`
 @media (prefers-reduced-motion: no-preference) {
 ${APPEAR_KEYFRAMES}
 ${transitionRule(`:host-context(${MOTION_BODY})`)}
 ${appearRule(`:host-context(${MOTION_BODY})`)}
 }
 `.trim());
-var sidebarRightFeature = exports("az",{
+var sidebarRightFeature = exports("aB",{
 	id: SIDEBAR_RIGHT_FEATURE_ID,
 	label: "Sidebar on the right",
 	pages: ["list", "post"],
@@ -9665,7 +9697,7 @@ var sidebarRightFeature = exports("az",{
 	css: SIDEBAR_RIGHT_CSS,
 	mount: () => void 0
 });
-var motionFeature = exports("aA",{
+var motionFeature = exports("aC",{
 	id: MOTION_FEATURE_ID,
 	label: "Motion",
 	pages: [
@@ -9735,7 +9767,7 @@ function mountMenuCleanup(_ctx) {
 		listItem.classList.add(HIDDEN_CLASS);
 	}
 }
-var menuCleanupFeature = exports("ar",{
+var menuCleanupFeature = exports("at",{
 	id: FEATURE_ID,
 	label: FEATURE_LABEL,
 	pages: [...FEATURE_PAGES],
@@ -9908,7 +9940,7 @@ function yieldToMain() {
 * imported there: the feature asks the site, this file only reads what the
 * feature left in the site's localStorage.
 */
-var FEED_COUNT_CLASS = exports("b0","rdw-feed-count");
+var FEED_COUNT_CLASS = exports("b2","rdw-feed-count");
 var FEED_COUNT_CACHE_KEY = "ruledesk-web.feed-count";
 /** Every post of the page is new: there are more behind it. */
 var MORE_MARK = "+";
@@ -9989,14 +10021,14 @@ function showFeedCount(link, value) {
 *
 * No imports: used before the first paint as well as from settings.
 */
-var STICKY_HEADER_SETTING_ID = exports("dl","sticky-header");
-var STICKY_HEADER_SETTING_LABEL = exports("cQ","Keep the header and the sidebar in place while scrolling");
-var STICKY_HEADER_SWITCH_ID = exports("cR","rdw-sticky-header");
+var STICKY_HEADER_SETTING_ID = exports("dp","sticky-header");
+var STICKY_HEADER_SETTING_LABEL = exports("cT","Keep the header and the sidebar in place while scrolling");
+var STICKY_HEADER_SWITCH_ID = exports("cU","rdw-sticky-header");
 var STICKY_HEADER_CLASS = "rdw-sticky-header";
 /** Height of the sticky header; absent while the header is not sticky. */
 var HEADER_HEIGHT_VAR = "--rdw-header-h";
 /** Where a bar that sticks to the top of the window goes. */
-var STICKY_TOP = exports("aT",`var(${HEADER_HEIGHT_VAR}, 0px)`);
+var STICKY_TOP = exports("aV",`var(${HEADER_HEIGHT_VAR}, 0px)`);
 var HEADER_SELECTOR = "div#header";
 var HEADER_Z_INDEX = 25;
 /** The class of the skin on <html>; the same as RDW_SKIN_CLASS (no imports here). */
@@ -10707,9 +10739,9 @@ var SEARCH_TOOLS_HEIGHT_KEY = "ruledesk-web.search-tools-height";
 * otherwise the site's row shows for a moment under the panel on every load
 * and the page shifts when it goes away.
 */
-var SEARCH_TOOLS_AI_ROW_BODY_CLASS = exports("ci","rdw-search-tools-ai-posts");
+var SEARCH_TOOLS_AI_ROW_BODY_CLASS = exports("ck","rdw-search-tools-ai-posts");
 /** On the panel root once the panel is rendered: the reserve is dropped. */
-var SEARCH_TOOLS_MOUNTED_CLASS = exports("aO","rdw-search-tools--mounted");
+var SEARCH_TOOLS_MOUNTED_CLASS = exports("aQ","rdw-search-tools--mounted");
 /** The height the panel had the last time it was shown, or the default. */
 function readSearchToolsReserveHeight() {
 	let raw = null;
@@ -10913,12 +10945,12 @@ startEarlyLayout();
 whenDomReady(() => {
 	applyLayoutBeforePaint();
 	scheduleAfterFirstPaint(() => {
-		module.import('./app-CSn2ri-i-DzHcq1PT.js').then(function(n){return n.aW}).then(({ startApp }) => startApp()).catch((error) => {
+		module.import('./app-BlGdpYtC-DVQ7Zcgs.js').then(function(n){return n.aW}).then(({ startApp }) => startApp()).catch((error) => {
 			log.error("start failed", error);
 		});
 	});
 });})}}));
-System.register("./app-CSn2ri-i-DzHcq1PT.js", ['./___monkey.entry.js'],(function(exports,module){'use strict';var resolveSwitchThumbOn,
+System.register("./app-BlGdpYtC-DVQ7Zcgs.js", ['./___monkey.entry.js'],(function(exports,module){'use strict';var resolveSwitchThumbOn,
 RDW_THEME_ATTR,
 APPEARANCE_THEME_SITE,
 SITE_DEFAULT_SWITCH_ON,
@@ -10958,6 +10990,8 @@ MY_FAVORITES_CONTAINER_ID,
 RDW_HASH_SETTINGS,
 NAV_DUE_CLASS,
 FAVS_SYNC_MODE_FULL,
+reloadFavs,
+isFavoritesListWhole,
 addFavs,
 FAVS_SYNC_MODE_INCREMENTAL,
 CURRENT_PAGE_CLASS$1,
@@ -11067,8 +11101,8 @@ buildFeedUrl,
 rememberArtistLastPosts,
 UPDATES_BAR_ID,
 stripUpdatesIdFilter,
-setSeenPostId,
 reloadFromStorage,
+setSeenPostId,
 isPlaylist,
 isUnfilteredQuery,
 queriesMatchIgnoringSortRandom,
@@ -11120,6 +11154,7 @@ FAVORITES_BROWSING_BODY_CLASS,
 deriveThumbUrlFromMedia,
 SEARCH_TOOLS_AI_ROW_BODY_CLASS,
 followKindOf,
+lastFavoritesSyncAt,
 FAVORITES_VIEW_SCROLL,
 FAVORITES_VIEW_STATE_ID,
 FAVORITES_RESULTS_CLASS,
@@ -11181,189 +11216,192 @@ MY_FAVORITES_CONTAINER_ID=module.D;
 RDW_HASH_SETTINGS=module.E;
 NAV_DUE_CLASS=module.G;
 FAVS_SYNC_MODE_FULL=module.I;
-addFavs=module.J;
-FAVS_SYNC_MODE_INCREMENTAL=module.K;
-CURRENT_PAGE_CLASS$1=module.L;
-rememberFavoritesUser=module.O;
-setSyncState=module.P;
-SEARCH_PARAM_PAGE=module.Q;
-FAVORITES_PAGE=module.T;
-FAVORITES_SECTION_VIEW=module.U;
-SEARCH_PATH=module.V;
-extractPostIdFromFavoritesDeleteOnclick=module.W;
-isSiteUrl=module.X;
-FETCH_CREDENTIALS=module.Y;
-getTweaksEnabled=module.Z;
-AI_STATE_ID=module.$;
-AI_SCOPE_FAVORITES=module.a0;
-SITE_AI_FILTER_COOKIE_NAME=module.a1;
-detectPageKind=module.a2;
-AI_STATE_HIDE=module.a3;
-readDynamicCollectionMark=module.a4;
-isFullUpdatesQuery=module.a5;
-isPartialUpdatesQuery=module.a6;
-findFeedGroupIndex=module.a7;
-normalizeArtistTag=module.a8;
-loadRecent=module.a9;
-COLLECTION_KIND_SEARCH=module.aa;
-serialize=module.ab;
-getUpdatesGroupSize=module.ac;
-withoutSortRandom=module.ad;
-SITE_SELECTORS=module.ae;
-extractPostIdFromThumb=module.af;
-SEARCH_PARAM_TAGS=module.ag;
-SITE_ORIGIN=module.ah;
-nullable=module.ai;
-yieldToMain=module.aj;
-parseRdwHash=module.ak;
-isCollectionDetailPage=module.al;
-mountGifMarks=module.am;
-mountVideoMarks=module.an;
-mountFavoriteVideoMarks=module.ao;
-THUMB_CLASS=module.ap;
-THUMB_ANCHOR_NAME=module.aq;
-menuCleanupFeature=module.ar;
-FAVORITE_IMAGE_ANCHOR_NAME=module.as;
-gridDensityFeature=module.at;
-DEFAULT_VIDEO_SIZE=module.au;
-VIDEO_SIZE_FIT_HEIGHT=module.av;
-VIDEO_SIZE_FIT_WIDTH=module.aw;
-VIDEO_SIZE_ORIGINAL=module.ax;
-VIDEO_PLAYER_FEATURE_ID=module.ay;
-sidebarRightFeature=module.az;
-motionFeature=module.aA;
-getAppearance=module.aB;
-applyAppearanceTheme=module.aC;
-getGridFavButtonsEnabled=module.aD;
-isFav=module.aE;
-FOLLOW_KIND_ARTIST=module.aF;
-FOLLOW_KIND_CHARACTER=module.aG;
-FOLLOW_KIND_COPYRIGHT=module.aH;
-isForeignFavoritesPage=module.aI;
-markVideoThumbs=module.aJ;
-applyFeatureChrome=module.aK;
-getSeenPostId=module.aL;
-featureBodyClass=module.aM;
-RDW_SKIN_CLASS=module.aN;
-SEARCH_TOOLS_MOUNTED_CLASS=module.aO;
-readPostIdFromSearch=module.aP;
-setPostSeenMark=module.aQ;
-parsePlaylistQuery=module.aR;
-POST_ACTIONS_ID=module.aS;
-STICKY_TOP=module.aT;
-scheduleAfterFirstPaint=module.aU;
-BASE_GRID_CSS=module.aV;
-RDW_DOWNLOADS_PANEL_ID=module.aW;
-listArtistTags=module.aX;
-sameSearch=module.aY;
-showFeedCount=module.aZ;
-readFeedCountCache=module.a_;
-writeFeedCountCache=module.a$;
-FEED_COUNT_CLASS=module.b0;
-VIDEO_THUMB_CLASS$1=module.b1;
-THUMB_LABEL_RULES=module.b2;
-FAVORITES_PAGE_CLASS=module.b3;
-onThumbsAdded=module.b4;
-DOCUMENT_STYLE_ID=module.b5;
-CSS_CLASS=module.b6;
-ensureThumbAnchor=module.b7;
-removeFav=module.b8;
-isFeatureMounted=module.b9;
-readArtistsMirror=module.ba;
-writeArtistsMirror=module.bb;
-queryHasSortRandom=module.bc;
-rememberArtistSnapshot=module.bd;
-feedGroupQueries=module.be;
-buildUpdatesSearchUrl=module.bf;
-rememberSearchToolsHeight=module.bg;
-extractPostIdFromThumbLink=module.bh;
-getPlaylistChunkSize=module.bi;
-listPlaylists=module.bj;
-buildPlaylistQueries=module.bk;
-ensureStyleElement=module.bl;
-RDW_OWN_PAGE_STYLE_ID=module.bm;
-buildOwnPageCss=module.bn;
-RDW_OWN_PAGE_CLASS=module.bo;
-UI_TEXT=module.bp;
-createDynamicCollection=module.bq;
-buildFeedUrl=module.br;
-rememberArtistLastPosts=module.bs;
-UPDATES_BAR_ID=module.bt;
-stripUpdatesIdFilter=module.bu;
-setSeenPostId=module.bv;
-reloadFromStorage=module.bw;
-isPlaylist=module.bx;
-isUnfilteredQuery=module.by;
-queriesMatchIgnoringSortRandom=module.bz;
-setDynamicCover=module.bA;
-setDynamicPostCount=module.bB;
-setDynamicNewest=module.bC;
-notifyThumbsAdded=module.bD;
-parseVideoPlayerState=module.bE;
-RDW_PAGE_ROOT_ID=module.bF;
-rdwPageHash=module.bG;
-APPEARANCE_BACKGROUND_KEY=module.bH;
-addFav=module.bI;
-save=module.bJ;
-dynamicCollectionMarkHash=module.bK;
-deleteCollection=module.bL;
-renameCollection=module.bM;
-updateDynamicQuery=module.bN;
-withSortRandom=module.bO;
-SITE_BLACKLIST_COOKIE_NAME=module.bP;
-UPDATES_ID_PREFIX=module.bQ;
-playlistsContaining=module.bR;
-buildSearchUrl=module.bS;
-parseTags=module.bT;
-FAVORITES_SECTION_DELETE=module.bU;
-FAVORITES_PARAM_RETURN_PID=module.bV;
-featureChoiceBodyClass=module.bW;
-resolveVideoSize=module.bX;
-THUMB_IMAGE_SELECTOR=module.bY;
-applyTokenProperties=module.bZ;
-resolveAppearancePalette=module.b_;
-MOTION_PAGE_CSS=module.b$;
-ADDFAV_PATH=module.c0;
-extractPostIdFromCommentThumb=module.c1;
-buildVideoUrlFromThumbUrl=module.c2;
-PANEL_UI_CLASS=module.c3;
-TOKEN_VAR=module.c4;
-SITE_LIGHT_C_BG=module.c5;
-VOTE_PARAM_PAGE=module.c6;
-VOTE_PAGE=module.c7;
-VOTE_SECTION=module.c8;
-VOTE_PARAM_TYPE=module.c9;
-VOTE_PATH=module.ca;
-removePostFromPlaylist=module.cb;
-createPlaylist=module.cc;
-addPostToCollection=module.cd;
-menuRouteForPage=module.ce;
-getSiteSkinCss=module.cf;
-FAVORITES_BROWSING_BODY_CLASS=module.cg;
-deriveThumbUrlFromMedia=module.ch;
-SEARCH_TOOLS_AI_ROW_BODY_CLASS=module.ci;
-followKindOf=module.cj;
-FAVORITES_VIEW_SCROLL=module.ck;
-FAVORITES_VIEW_STATE_ID=module.cl;
-FAVORITES_RESULTS_CLASS=module.cm;
-getCollectionOrder=module.cn;
-collectionDetailHash=module.co;
-SEARCH_SECTION=module.cp;
-TAG_TYPE_INCLUDE=module.cq;
-COLLECTION_KIND_POSTS=module.cr;
-titleSaysVideo=module.cs;
-addPostsToCollection=module.ct;
-RDW_COLLECTION_QUEUE_HASH_PREFIX=module.cu;
-clearChoiceBodyClasses=module.cv;
-ensureFeatureCss=module.cw;
-mountFeatureOnce=module.cx;
-getFeatureChoiceValue=module.cy;
-SEARCH_PAGE=module.cz;
-SEARCH_SECTION_VIEW=module.cA;
-APPEARANCE_BACKGROUND_TOO_LARGE=module.cB;
-activePage=module.cC;
-APPEARANCE_BACKGROUND_MAX_BYTES=module.cD;
-setActivePage=module.cE;
+reloadFavs=module.J;
+isFavoritesListWhole=module.K;
+addFavs=module.L;
+FAVS_SYNC_MODE_INCREMENTAL=module.O;
+CURRENT_PAGE_CLASS$1=module.P;
+rememberFavoritesUser=module.Q;
+setSyncState=module.T;
+SEARCH_PARAM_PAGE=module.U;
+FAVORITES_PAGE=module.V;
+FAVORITES_SECTION_VIEW=module.W;
+SEARCH_PATH=module.X;
+extractPostIdFromFavoritesDeleteOnclick=module.Y;
+isSiteUrl=module.Z;
+FETCH_CREDENTIALS=module.$;
+getTweaksEnabled=module.a0;
+AI_STATE_ID=module.a1;
+AI_SCOPE_FAVORITES=module.a2;
+SITE_AI_FILTER_COOKIE_NAME=module.a3;
+detectPageKind=module.a4;
+AI_STATE_HIDE=module.a5;
+readDynamicCollectionMark=module.a6;
+isFullUpdatesQuery=module.a7;
+isPartialUpdatesQuery=module.a8;
+findFeedGroupIndex=module.a9;
+normalizeArtistTag=module.aa;
+loadRecent=module.ab;
+COLLECTION_KIND_SEARCH=module.ac;
+serialize=module.ad;
+getUpdatesGroupSize=module.ae;
+withoutSortRandom=module.af;
+SITE_SELECTORS=module.ag;
+extractPostIdFromThumb=module.ah;
+SEARCH_PARAM_TAGS=module.ai;
+SITE_ORIGIN=module.aj;
+nullable=module.ak;
+yieldToMain=module.al;
+parseRdwHash=module.am;
+isCollectionDetailPage=module.an;
+mountGifMarks=module.ao;
+mountVideoMarks=module.ap;
+mountFavoriteVideoMarks=module.aq;
+THUMB_CLASS=module.ar;
+THUMB_ANCHOR_NAME=module.as;
+menuCleanupFeature=module.at;
+FAVORITE_IMAGE_ANCHOR_NAME=module.au;
+gridDensityFeature=module.av;
+DEFAULT_VIDEO_SIZE=module.aw;
+VIDEO_SIZE_FIT_HEIGHT=module.ax;
+VIDEO_SIZE_FIT_WIDTH=module.ay;
+VIDEO_SIZE_ORIGINAL=module.az;
+VIDEO_PLAYER_FEATURE_ID=module.aA;
+sidebarRightFeature=module.aB;
+motionFeature=module.aC;
+getAppearance=module.aD;
+applyAppearanceTheme=module.aE;
+getGridFavButtonsEnabled=module.aF;
+isFav=module.aG;
+FOLLOW_KIND_ARTIST=module.aH;
+FOLLOW_KIND_CHARACTER=module.aI;
+FOLLOW_KIND_COPYRIGHT=module.aJ;
+isForeignFavoritesPage=module.aK;
+markVideoThumbs=module.aL;
+applyFeatureChrome=module.aM;
+getSeenPostId=module.aN;
+featureBodyClass=module.aO;
+RDW_SKIN_CLASS=module.aP;
+SEARCH_TOOLS_MOUNTED_CLASS=module.aQ;
+readPostIdFromSearch=module.aR;
+setPostSeenMark=module.aS;
+parsePlaylistQuery=module.aT;
+POST_ACTIONS_ID=module.aU;
+STICKY_TOP=module.aV;
+scheduleAfterFirstPaint=module.aW;
+BASE_GRID_CSS=module.aX;
+RDW_DOWNLOADS_PANEL_ID=module.aY;
+listArtistTags=module.aZ;
+sameSearch=module.a_;
+showFeedCount=module.a$;
+readFeedCountCache=module.b0;
+writeFeedCountCache=module.b1;
+FEED_COUNT_CLASS=module.b2;
+VIDEO_THUMB_CLASS$1=module.b3;
+THUMB_LABEL_RULES=module.b4;
+FAVORITES_PAGE_CLASS=module.b5;
+onThumbsAdded=module.b6;
+DOCUMENT_STYLE_ID=module.b7;
+CSS_CLASS=module.b8;
+ensureThumbAnchor=module.b9;
+removeFav=module.ba;
+isFeatureMounted=module.bb;
+readArtistsMirror=module.bc;
+writeArtistsMirror=module.bd;
+queryHasSortRandom=module.be;
+rememberArtistSnapshot=module.bf;
+feedGroupQueries=module.bg;
+buildUpdatesSearchUrl=module.bh;
+rememberSearchToolsHeight=module.bi;
+extractPostIdFromThumbLink=module.bj;
+getPlaylistChunkSize=module.bk;
+listPlaylists=module.bl;
+buildPlaylistQueries=module.bm;
+ensureStyleElement=module.bn;
+RDW_OWN_PAGE_STYLE_ID=module.bo;
+buildOwnPageCss=module.bp;
+RDW_OWN_PAGE_CLASS=module.bq;
+UI_TEXT=module.br;
+createDynamicCollection=module.bs;
+buildFeedUrl=module.bt;
+rememberArtistLastPosts=module.bu;
+UPDATES_BAR_ID=module.bv;
+stripUpdatesIdFilter=module.bw;
+reloadFromStorage=module.bx;
+setSeenPostId=module.by;
+isPlaylist=module.bz;
+isUnfilteredQuery=module.bA;
+queriesMatchIgnoringSortRandom=module.bB;
+setDynamicCover=module.bC;
+setDynamicPostCount=module.bD;
+setDynamicNewest=module.bE;
+notifyThumbsAdded=module.bF;
+parseVideoPlayerState=module.bG;
+RDW_PAGE_ROOT_ID=module.bH;
+rdwPageHash=module.bI;
+APPEARANCE_BACKGROUND_KEY=module.bJ;
+addFav=module.bK;
+save=module.bL;
+dynamicCollectionMarkHash=module.bM;
+deleteCollection=module.bN;
+renameCollection=module.bO;
+updateDynamicQuery=module.bP;
+withSortRandom=module.bQ;
+SITE_BLACKLIST_COOKIE_NAME=module.bR;
+UPDATES_ID_PREFIX=module.bS;
+playlistsContaining=module.bT;
+buildSearchUrl=module.bU;
+parseTags=module.bV;
+FAVORITES_SECTION_DELETE=module.bW;
+FAVORITES_PARAM_RETURN_PID=module.bX;
+featureChoiceBodyClass=module.bY;
+resolveVideoSize=module.bZ;
+THUMB_IMAGE_SELECTOR=module.b_;
+applyTokenProperties=module.b$;
+resolveAppearancePalette=module.c0;
+MOTION_PAGE_CSS=module.c1;
+ADDFAV_PATH=module.c2;
+extractPostIdFromCommentThumb=module.c3;
+buildVideoUrlFromThumbUrl=module.c4;
+PANEL_UI_CLASS=module.c5;
+TOKEN_VAR=module.c6;
+SITE_LIGHT_C_BG=module.c7;
+VOTE_PARAM_PAGE=module.c8;
+VOTE_PAGE=module.c9;
+VOTE_SECTION=module.ca;
+VOTE_PARAM_TYPE=module.cb;
+VOTE_PATH=module.cc;
+removePostFromPlaylist=module.cd;
+createPlaylist=module.ce;
+addPostToCollection=module.cf;
+menuRouteForPage=module.cg;
+getSiteSkinCss=module.ch;
+FAVORITES_BROWSING_BODY_CLASS=module.ci;
+deriveThumbUrlFromMedia=module.cj;
+SEARCH_TOOLS_AI_ROW_BODY_CLASS=module.ck;
+followKindOf=module.cl;
+lastFavoritesSyncAt=module.cm;
+FAVORITES_VIEW_SCROLL=module.cn;
+FAVORITES_VIEW_STATE_ID=module.co;
+FAVORITES_RESULTS_CLASS=module.cp;
+getCollectionOrder=module.cq;
+collectionDetailHash=module.cr;
+SEARCH_SECTION=module.cs;
+TAG_TYPE_INCLUDE=module.ct;
+COLLECTION_KIND_POSTS=module.cu;
+titleSaysVideo=module.cv;
+addPostsToCollection=module.cw;
+RDW_COLLECTION_QUEUE_HASH_PREFIX=module.cx;
+clearChoiceBodyClasses=module.cy;
+ensureFeatureCss=module.cz;
+mountFeatureOnce=module.cA;
+getFeatureChoiceValue=module.cB;
+SEARCH_PAGE=module.cC;
+SEARCH_SECTION_VIEW=module.cD;
+APPEARANCE_BACKGROUND_TOO_LARGE=module.cE;
+activePage=module.cF;
+APPEARANCE_BACKGROUND_MAX_BYTES=module.cG;
+setActivePage=module.cH;
 }],execute:(function(){exports({
 $:setApiCredentials,
 B:Button,
@@ -11392,12 +11430,12 @@ _:parseApiCredentials,
 a:useRef,
 a2:toggleMaskToken,
 a3:maskHasToken,
-a4:writeTagSets,
-a5:writeSiteBlacklist,
-a6:writeFileMask,
-a7:readFileMask,
-a8:buildFileName,
-a9:currentBackupStatus,
+a4:readFreshTagSets,
+a5:writeTagSets,
+a6:writeSiteBlacklist,
+a7:writeFileMask,
+a8:readFileMask,
+a9:buildFileName,
 aA:IconCheck,
 aC:readViewMode,
 aF:completeLastQueryToken,
@@ -11415,13 +11453,13 @@ aS:Toast,
 aT:isDownloadBusy,
 aU:startDownload,
 aV:navigateToRdwRoute,
-aa:readLastBackup,
-ab:markBackupDue,
-ac:backgroundTooLarge,
-ad:readFavoritesSyncMode,
-af:rememberBackup,
-aj:hasApiCredentials,
-ak:readTagSets,
+aa:currentBackupStatus,
+ab:readLastBackup,
+ac:markBackupDue,
+ad:backgroundTooLarge,
+ae:readFavoritesSyncMode,
+ag:rememberBackup,
+ak:hasApiCredentials,
 al:aiHiddenEverywhere,
 am:takeSettingsSection,
 an:useEscape,
@@ -16693,15 +16731,15 @@ function readFavoriteIndexEntries(page, run, firstPos, base = window.location.hr
 	return entries;
 }
 /** Minimum pause between sequential favorites page fetches. */
-var FAVORITES_SYNC_PAGE_PAUSE_MS = exports("ai",1500);
+var FAVORITES_SYNC_PAGE_PAUSE_MS = exports("aj",1500);
 /** Pauses before each of the three retries (HTTP error / missing paginator). */
 var FAVORITES_SYNC_RETRY_DELAYS_MS = [
 	1e4,
 	3e4,
 	6e4
 ];
-var FAVORITES_SYNC_MODE_INCREMENTAL = exports("ag",FAVS_SYNC_MODE_INCREMENTAL);
-var FAVORITES_SYNC_MODE_FULL = exports("ae",FAVS_SYNC_MODE_FULL);
+var FAVORITES_SYNC_MODE_INCREMENTAL = exports("ah",FAVS_SYNC_MODE_INCREMENTAL);
+var FAVORITES_SYNC_MODE_FULL = exports("af",FAVS_SYNC_MODE_FULL);
 var MY_FAVORITES_LINK_SELECTOR = "li#my-favorites-container a[href*=\"page=favorites\"]";
 var THUMB_SELECTOR$1 = "span.thumb";
 var THUMB_POST_LINK_SELECTOR = "span.thumb a[id^=\"p\"]";
@@ -16894,6 +16932,7 @@ function persistSyncProgress(fields) {
 		}
 	};
 	if (fields.finishedAt !== void 0) state.finishedAt = fields.finishedAt;
+	if (fields.whole !== void 0) state.whole = fields.whole;
 	setSyncState(state);
 	return state;
 }
@@ -16982,6 +17021,7 @@ async function fetchFavoritesPageWithRetries(url, signal) {
 async function runFavoritesSync(options) {
 	const { onProgress, signal } = options;
 	const tabId = options.tabId ?? createFavoritesSyncTabId();
+	reloadFavs();
 	const existing = getSyncState();
 	const userId = resolveFavoritesUserId(document, existing?.userId);
 	if (userId === null) {
@@ -16992,6 +17032,8 @@ async function runFavoritesSync(options) {
 		};
 	}
 	const unfinished = existing !== void 0 && existing.finishedAt === void 0;
+	const wasWhole = !unfinished && existing?.userId === userId && isFavoritesListWhole(existing);
+	const countTells = existing?.whole !== false;
 	const mode = resolveRunMode(unfinished, existing, options.mode);
 	const startedAt = unfinished ? existing.startedAt : (/* @__PURE__ */ new Date()).toISOString();
 	const parsedStart = Date.parse(startedAt);
@@ -17016,7 +17058,10 @@ async function runFavoritesSync(options) {
 			running: fields.running,
 			mode
 		};
-		if (fields.finishedAt !== void 0) payload.finishedAt = fields.finishedAt;
+		if (fields.finishedAt !== void 0) {
+			payload.finishedAt = fields.finishedAt;
+			payload.whole = true;
+		} else if (!countTells) payload.whole = false;
 		persistSyncProgress(payload);
 	};
 	try {
@@ -17096,7 +17141,7 @@ async function runFavoritesSync(options) {
 				pages,
 				total
 			});
-			if (mode === FAVORITES_SYNC_MODE_INCREMENTAL && allKnown) {
+			if (mode === FAVORITES_SYNC_MODE_INCREMENTAL && allKnown && (wasWhole || countTells && total > lastPid)) {
 				const finishedAt = (/* @__PURE__ */ new Date()).toISOString();
 				writeProgress({
 					nextPid,
@@ -17275,6 +17320,7 @@ function persistFavoritesUserId(userId) {
 			...existing,
 			userId: normalized
 		};
+		if (existing.userId !== void 0) next.whole = false;
 		setSyncState(next);
 		return;
 	}
@@ -18951,7 +18997,7 @@ ${GRID_SELECT_CSS}`,
 * failed request ends the run; what was left is asked on another page.
 */
 /** In the settings: off, no chip asks the site for anything. */
-var TAG_KIND_LOOKUP_SETTING_ID = exports("ah","tag-kind-lookup");
+var TAG_KIND_LOOKUP_SETTING_ID = exports("ai","tag-kind-lookup");
 /** Between two requests of a run; the pace of the script's other requests. */
 var TAG_KIND_LOOKUP_PAUSE_MS = 1100;
 /** What a tag is taken for when the site names no kind, or does not list it. */
@@ -20448,7 +20494,7 @@ function unsupportedNotice(terms) {
 }
 /** True once a sync of the favorites has finished: the local list is then whole, or was. */
 function favoritesSynced() {
-	return getSyncState()?.finishedAt !== void 0;
+	return lastFavoritesSyncAt() !== void 0;
 }
 /** Opens a random post of the local list of favorites. */
 function openRandomFavorite() {
@@ -22523,7 +22569,7 @@ function IdleActions(props) {
 		setShownIds(narrowed ? shownFavoriteIds() : null);
 		setDownloadOpen(true);
 	};
-	const age = syncAge(getSyncState()?.finishedAt, Date.now());
+	const age = syncAge(lastFavoritesSyncAt(), Date.now());
 	const synced = favoritesSynced();
 	const closeMenu = () => {
 		setMenuOpen(false);
@@ -23499,6 +23545,7 @@ function mountFullBar(imageList, search, tagsParam, merged) {
 	markButton.className = CSS_CLASS.primaryButton;
 	markButton.textContent = UI_TEXT.markAllSeen;
 	markButton.addEventListener("click", () => {
+		reloadFromStorage();
 		const nextSeen = Math.max(getSeenPostId(), maxThumbPostId(imageList));
 		setSeenPostId(nextSeen);
 		clearNewHighlights(document);
@@ -27294,9 +27341,12 @@ var VIDEO_SELECTOR$1 = "video";
 * True when the key is not the page's: pressed with a modifier, held down,
 * taken by something else, typed into a field, pressed while a dialog is open,
 * or pressed in a video or in the player around one, which has its own keys.
+* Nor is it while a page of the script covers the page of the site: F in the
+* settings opened over a post put that post in the favorites.
 */
 function notForThePage(event) {
 	if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return true;
+	if (document.documentElement.classList.contains("rdw-own-page")) return true;
 	if (document.querySelector(OPEN_DIALOG_SELECTOR) !== null) return true;
 	const origin = event.composedPath()[0];
 	if (!(origin instanceof Element)) return false;
@@ -31930,35 +31980,35 @@ var followingFactory = null;
 var statsFactory = null;
 function getSettingsFactory() {
 	if (settingsFactory === null) settingsFactory = async () => {
-		const mod = await module.import('./settings-page-IbbriEk_-BsJSRm9o.js');
+		const mod = await module.import('./settings-page-W-dBPl6I-DcMLlDxk.js');
 		return /* @__PURE__ */ createVNode(mod.SettingsPage, {});
 	};
 	return settingsFactory;
 }
 function getCollectionsFactory() {
 	if (collectionsFactory === null) collectionsFactory = async () => {
-		const mod = await module.import('./collections-page-DZga8tjI-BnsvPF33.js');
+		const mod = await module.import('./collections-page-DlE49mcq-CZ1-ea6K.js');
 		return /* @__PURE__ */ createVNode(mod.CollectionsPage, {});
 	};
 	return collectionsFactory;
 }
 function getFollowingFactory() {
 	if (followingFactory === null) followingFactory = async () => {
-		const mod = await module.import('./following-page-CoqjcXfx-ep9pmaUE.js');
+		const mod = await module.import('./following-page-CESCz2mc-y3zVXTdr.js');
 		return /* @__PURE__ */ createVNode(mod.FollowingPage, {});
 	};
 	return followingFactory;
 }
 function getStatsFactory() {
 	if (statsFactory === null) statsFactory = async () => {
-		const mod = await module.import('./stats-section-DYFqx7XL-DbCCOjXr.js');
+		const mod = await module.import('./stats-section-BCnANCrI-BeME9hi5.js');
 		return /* @__PURE__ */ createVNode(mod.StatsPage, {});
 	};
 	return statsFactory;
 }
 function collectionDetailFactory(collectionId) {
 	return async () => {
-		const mod = await module.import('./collection-detail-page-YcxiolRP-CXPueMhB.js');
+		const mod = await module.import('./collection-detail-page-DW0_upel-B0v6agl6.js');
 		return /* @__PURE__ */ createVNode(mod.CollectionDetailPage, { collectionId }, collectionId);
 	};
 }
@@ -32829,6 +32879,11 @@ function writeTagSets(sets) {
 		tags: set.tags.slice(0, TAG_SET_TAGS_MAX)
 	})));
 }
+/** The sets as they are now, with what another tab wrote since this page was opened. */
+function readFreshTagSets() {
+	reloadFromStorage();
+	return readTagSets();
+}
 /** The sets that give a button: with a name and at least one tag. */
 function usableTagSets() {
 	return readTagSets().filter((set) => set.name.trim().length > 0 && set.tags.trim().length > 0);
@@ -33199,7 +33254,7 @@ function trimFavoritesPager(root, lastPid, currentPid) {
 /** True when the local list of favorites was read from the site to the end. */
 function favoritesListIsComplete() {
 	const sync = getSyncState();
-	return sync?.finishedAt !== void 0 && sync.running !== true;
+	return isFavoritesListWhole(sync) && sync?.running !== true;
 }
 /** Call once on the Favorites page. Another user's pager is left as it is. */
 function mountFavoritesPager(search = window.location.search) {
@@ -33256,6 +33311,7 @@ async function resumeFavoritesSyncIfStale() {
 	if (shouldSkipForFreshForeignLock(before, tabId, Date.now())) return false;
 	if (!shouldResumeStaleFavoritesSync(before, Date.now())) return false;
 	await delay(FAVORITES_SYNC_RESUME_DELAY_MS);
+	reloadFavs();
 	const after = getSyncState();
 	if (shouldSkipForFreshForeignLock(after, tabId, Date.now())) return false;
 	if (!shouldResumeStaleFavoritesSync(after, Date.now())) return false;
@@ -33609,8 +33665,8 @@ async function startApp() {
 	await yieldToMain();
 	step("favorites sync resume", maybeResumeFavoritesSync);
 	step("stats point", recordStatsPoint);
-}var appCSn2riI=/*#__PURE__*/Object.freeze({__proto__:null,A:useEscape,C:FEATURES,D:fetchNextPage,E:featureSettingsGroup,F:readSiteBlacklist,I:writeSiteBlacklist,M:useTagKindLookup,N:chipKindOfTag,O:fetchArtistSnapshot,P:TAG_KIND_LOOKUP_SETTING_ID,S:isFeatureEnabled,T:SETTINGS_GROUPS,_:readViewMode,a:SETTINGS_SECTION_UPLOAD,b:applyCssOnlyFeatureEnabled,c:writeTagSets,d:FOLLOWING_VIEW_STATE_ID,f:PAGE_CENTRE_PADDING,g:isViewMode,h:VIEW_OPTIONS,i:saveBackground,j:topFavoriteTags,k:setGridFavButtonsVisible,l:navigateToRdwRoute,m:VIEW_LIST,n:clearBackground,o:TAG_SET_TAGS_MAX,p:VIEW_LABEL,r:loadBackground,s:readTagSets,startApp:startApp,t:backgroundTooLarge,u:COLLECTIONS_VIEW_STATE_ID,v:writeViewMode,w:SETTINGS_GROUP,x:getFeatureChoice,y:applyCssOnlyFeatureChoice});exports("aW",appCSn2riI);})}}));
-System.register("./settings-page-IbbriEk_-BsJSRm9o.js", ['./app-CSn2ri-i-DzHcq1PT.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var useState,
+}var appBlGdpYtC=/*#__PURE__*/Object.freeze({__proto__:null,A:useEscape,C:FEATURES,D:fetchNextPage,E:featureSettingsGroup,F:readSiteBlacklist,I:writeSiteBlacklist,M:useTagKindLookup,N:chipKindOfTag,O:fetchArtistSnapshot,P:TAG_KIND_LOOKUP_SETTING_ID,S:isFeatureEnabled,T:SETTINGS_GROUPS,_:readViewMode,a:SETTINGS_SECTION_UPLOAD,b:applyCssOnlyFeatureEnabled,c:writeTagSets,d:FOLLOWING_VIEW_STATE_ID,f:PAGE_CENTRE_PADDING,g:isViewMode,h:VIEW_OPTIONS,i:saveBackground,j:topFavoriteTags,k:setGridFavButtonsVisible,l:navigateToRdwRoute,m:VIEW_LIST,n:clearBackground,o:TAG_SET_TAGS_MAX,p:VIEW_LABEL,r:loadBackground,s:readFreshTagSets,startApp:startApp,t:backgroundTooLarge,u:COLLECTIONS_VIEW_STATE_ID,v:writeViewMode,w:SETTINGS_GROUP,x:getFeatureChoice,y:applyCssOnlyFeatureChoice});exports("aW",appBlGdpYtC);})}}));
+System.register("./settings-page-W-dBPl6I-DcMLlDxk.js", ['./app-BlGdpYtC-DVQ7Zcgs.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var useState,
 useRef,
 useEffect,
 settingsSectionFromHash,
@@ -33668,6 +33724,7 @@ DEFAULT_FILE_MASK,
 FILE_MASK_TOKENS,
 toggleMaskToken,
 maskHasToken,
+readFreshTagSets,
 writeTagSets,
 writeSiteBlacklist,
 writeFileMask,
@@ -33684,7 +33741,6 @@ FAVORITES_SYNC_MODE_INCREMENTAL,
 TAG_KIND_LOOKUP_SETTING_ID,
 FAVORITES_SYNC_PAGE_PAUSE_MS,
 hasApiCredentials,
-readTagSets,
 aiHiddenEverywhere,
 takeSettingsSection,
 PANEL_UI_CLASS,
@@ -33728,11 +33784,12 @@ prepareBackgroundImageFile,
 log,
 getSyncState,
 APPEARANCE_BACKGROUND_TOO_LARGE,
-load,
+reloadFromStorage,
 createDefaultStorage,
 clearStorageCache,
 clearFavsCache,
 setAppearance,
+lastFavoritesSyncAt,
 loadFavSet,
 object,
 StorageSchema,
@@ -33745,6 +33802,7 @@ isSiteUrl,
 stripLegacyPanelWindowSize,
 save,
 migrateMarksFavToFavs,
+load,
 FAVS_STORAGE_KEY,
 createDefaultFavs,
 parseFavsStrict,
@@ -33817,97 +33875,99 @@ DEFAULT_FILE_MASK=module.a0;
 FILE_MASK_TOKENS=module.a1;
 toggleMaskToken=module.a2;
 maskHasToken=module.a3;
-writeTagSets=module.a4;
-writeSiteBlacklist=module.a5;
-writeFileMask=module.a6;
-readFileMask=module.a7;
-buildFileName=module.a8;
-currentBackupStatus=module.a9;
-readLastBackup=module.aa;
-markBackupDue=module.ab;
-backgroundTooLarge=module.ac;
-readFavoritesSyncMode=module.ad;
-FAVORITES_SYNC_MODE_FULL=module.ae;
-rememberBackup=module.af;
-FAVORITES_SYNC_MODE_INCREMENTAL=module.ag;
-TAG_KIND_LOOKUP_SETTING_ID=module.ah;
-FAVORITES_SYNC_PAGE_PAUSE_MS=module.ai;
-hasApiCredentials=module.aj;
-readTagSets=module.ak;
+readFreshTagSets=module.a4;
+writeTagSets=module.a5;
+writeSiteBlacklist=module.a6;
+writeFileMask=module.a7;
+readFileMask=module.a8;
+buildFileName=module.a9;
+currentBackupStatus=module.aa;
+readLastBackup=module.ab;
+markBackupDue=module.ac;
+backgroundTooLarge=module.ad;
+readFavoritesSyncMode=module.ae;
+FAVORITES_SYNC_MODE_FULL=module.af;
+rememberBackup=module.ag;
+FAVORITES_SYNC_MODE_INCREMENTAL=module.ah;
+TAG_KIND_LOOKUP_SETTING_ID=module.ai;
+FAVORITES_SYNC_PAGE_PAUSE_MS=module.aj;
+hasApiCredentials=module.ak;
 aiHiddenEverywhere=module.al;
 takeSettingsSection=module.am;
 },function(module){
-PANEL_UI_CLASS=module.c3;
-UI_TEXT=module.bp;
-TWEAKS_SWITCH_ID=module.cF;
-setTweaksEnabled=module.cG;
-STICKY_TOP=module.aT;
-GRID_FAV_CHECKBOX_ID=module.cH;
-setGridFavButtonsEnabled=module.cI;
-PLAYLIST_CHUNK_SIZE_ID=module.cJ;
-setPlaylistChunkSize=module.cK;
-getPlaylistChunkSize=module.bi;
-setFeatureEnabled=module.cL;
-UPDATES_GROUP_SIZE_ID=module.cM;
-setUpdatesGroupSize=module.cN;
-getUpdatesGroupSize=module.ac;
-STATS_MENU_SETTING_LABEL=module.cO;
-STATS_MENU_SWITCH_ID=module.cP;
-STICKY_HEADER_SETTING_LABEL=module.cQ;
-STICKY_HEADER_SWITCH_ID=module.cR;
-applyStickyHeader=module.cS;
-getAppearance=module.aB;
-applyAppearanceTheme=module.aC;
-getSiteSkinCss=module.cf;
-APPEARANCE_THEME_CUSTOM=module.cT;
+PANEL_UI_CLASS=module.c5;
+UI_TEXT=module.br;
+TWEAKS_SWITCH_ID=module.cI;
+setTweaksEnabled=module.cJ;
+STICKY_TOP=module.aV;
+GRID_FAV_CHECKBOX_ID=module.cK;
+setGridFavButtonsEnabled=module.cL;
+PLAYLIST_CHUNK_SIZE_ID=module.cM;
+setPlaylistChunkSize=module.cN;
+getPlaylistChunkSize=module.bk;
+setFeatureEnabled=module.cO;
+UPDATES_GROUP_SIZE_ID=module.cP;
+setUpdatesGroupSize=module.cQ;
+getUpdatesGroupSize=module.ae;
+STATS_MENU_SETTING_LABEL=module.cR;
+STATS_MENU_SWITCH_ID=module.cS;
+STICKY_HEADER_SETTING_LABEL=module.cT;
+STICKY_HEADER_SWITCH_ID=module.cU;
+applyStickyHeader=module.cV;
+getAppearance=module.aD;
+applyAppearanceTheme=module.aE;
+getSiteSkinCss=module.ch;
+APPEARANCE_THEME_CUSTOM=module.cW;
 APPEARANCE_THEME_SITE=module.A;
 APPEARANCE_THEME_SITE_DARK=module.a;
-APPEARANCE_THEME_LIGHT=module.cU;
-APPEARANCE_THEME_DARK=module.cV;
-APPEARANCE_CUSTOM_BASE_LIGHT=module.cW;
-APPEARANCE_CUSTOM_BASE_DARK=module.cX;
-clampBackgroundDim=module.cY;
-featurePanelLabel=module.cZ;
-FEATURE_CHECKBOX_ID_PREFIX=module.c_;
-clearFeatureState=module.c$;
-FEATURE_CHOICE_ID_PREFIX=module.d0;
-setFeatureChoiceValue=module.d1;
-createDefaultCustomTheme=module.d2;
-AppearanceThemeSchema=module.d3;
-prepareBackgroundImageFile=module.d4;
+APPEARANCE_THEME_LIGHT=module.cX;
+APPEARANCE_THEME_DARK=module.cY;
+APPEARANCE_CUSTOM_BASE_LIGHT=module.cZ;
+APPEARANCE_CUSTOM_BASE_DARK=module.c_;
+clampBackgroundDim=module.c$;
+featurePanelLabel=module.d0;
+FEATURE_CHECKBOX_ID_PREFIX=module.d1;
+clearFeatureState=module.d2;
+FEATURE_CHOICE_ID_PREFIX=module.d3;
+setFeatureChoiceValue=module.d4;
+createDefaultCustomTheme=module.d5;
+AppearanceThemeSchema=module.d6;
+prepareBackgroundImageFile=module.d7;
 log=module.l;
 getSyncState=module.B;
-APPEARANCE_BACKGROUND_TOO_LARGE=module.cB;
-load=module.j;
-createDefaultStorage=module.d5;
-clearStorageCache=module.d6;
-clearFavsCache=module.d7;
-setAppearance=module.d8;
+APPEARANCE_BACKGROUND_TOO_LARGE=module.cE;
+reloadFromStorage=module.bx;
+createDefaultStorage=module.d8;
+clearStorageCache=module.d9;
+clearFavsCache=module.da;
+setAppearance=module.db;
+lastFavoritesSyncAt=module.cm;
 loadFavSet=module.m;
 object=module.o;
-StorageSchema=module.d9;
+StorageSchema=module.dc;
 optional=module.g;
 string=module.s;
-FavsSchema=module.da;
-literal=module.db;
-IMPORT_SCHEMA_ERROR_PREFIX=module.dc;
-isSiteUrl=module.X;
-stripLegacyPanelWindowSize=module.dd;
-save=module.bJ;
-migrateMarksFavToFavs=module.de;
-FAVS_STORAGE_KEY=module.df;
-createDefaultFavs=module.dg;
-parseFavsStrict=module.dh;
-STORAGE_BACKUP_KEY=module.di;
-extractFavIdsFromMarks=module.dj;
-gridDensityFeature=module.at;
-STATS_MENU_SETTING_ID=module.dk;
-STICKY_HEADER_SETTING_ID=module.dl;
-getTweaksEnabled=module.Z;
-getGridFavButtonsEnabled=module.aD;
+FavsSchema=module.dd;
+literal=module.de;
+IMPORT_SCHEMA_ERROR_PREFIX=module.df;
+isSiteUrl=module.Z;
+stripLegacyPanelWindowSize=module.dg;
+save=module.bL;
+migrateMarksFavToFavs=module.dh;
+load=module.j;
+FAVS_STORAGE_KEY=module.di;
+createDefaultFavs=module.dj;
+parseFavsStrict=module.dk;
+STORAGE_BACKUP_KEY=module.dl;
+extractFavIdsFromMarks=module.dm;
+gridDensityFeature=module.av;
+STATS_MENU_SETTING_ID=module.dn;
+STICKY_HEADER_SETTING_ID=module.dp;
+getTweaksEnabled=module.a0;
+getGridFavButtonsEnabled=module.aF;
 getFeatureEnabled=module.p;
-getFeatureChoiceValue=module.cy;
-getScreenPixelSize=module.dm;
+getFeatureChoiceValue=module.cB;
+getScreenPixelSize=module.dq;
 },function(module){
 formatDayTime=module.f;
 }],execute:(function(){exports("SettingsPage",SettingsPage);var GRID_FEATURE_ID = gridDensityFeature.id;
@@ -34652,7 +34712,7 @@ async function snapshotCurrentToBackupKey() {
 		format: BACKUP_FORMAT,
 		version: 1,
 		exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
-		storage: load(),
+		storage: reloadFromStorage(),
 		favs: readFavsForBackup(),
 		...background !== void 0 ? { background } : {}
 	};
@@ -34810,7 +34870,7 @@ function buildBackupFilename(date = /* @__PURE__ */ new Date()) {
 }
 /** Build a validated backup object from current storage + optional IDB background. */
 async function buildBackupFile(options) {
-	const storage = withoutProfile(load());
+	const storage = withoutProfile(reloadFromStorage());
 	const file = {
 		format: BACKUP_FORMAT,
 		version: 1,
@@ -34891,7 +34951,7 @@ async function importBackupJson(raw, mode) {
 			ok: true,
 			summary: await applyImportedState(incoming.storage, hasFavsField ? incomingFavs : void 0, hasBackgroundField ? incoming.background : void 0, true, hasFavsField)
 		};
-		const currentStorage = load();
+		const currentStorage = reloadFromStorage();
 		const currentFavs = readFavsForBackup();
 		const mergedStorage = {
 			version: currentStorage.version,
@@ -35598,17 +35658,41 @@ var UPLOAD_SETS_SECTION_CSS = `
   display: flex;
 }
 `.trim();
+/**
+* The sets in storage as rows. One that is in the list already keeps its row,
+* so that the field being typed in stays with its set when another tab has
+* added or removed one before it.
+*/
+function toRows(sets, known, nextRow) {
+	const left = [...known];
+	return sets.map((set) => {
+		const at = left.findIndex((item) => item.name === set.name && item.tags === set.tags);
+		const [same] = at < 0 ? [] : left.splice(at, 1);
+		return {
+			name: set.name,
+			tags: set.tags,
+			row: same?.row ?? nextRow()
+		};
+	});
+}
 function UploadSetsSection() {
-	const [sets, setSets] = useState(() => readTagSets());
-	const keep = (next) => {
+	const lastRow = useRef(0);
+	const nextRow = () => {
+		lastRow.current += 1;
+		return lastRow.current;
+	};
+	const [sets, setSets] = useState(() => toRows(readFreshTagSets(), [], nextRow));
+	const update = (change) => {
+		const next = change(toRows(readFreshTagSets(), sets, nextRow));
 		writeTagSets(next);
 		setSets(next);
 	};
-	const change = (index, patch) => {
-		keep(sets.map((set, at) => at === index ? {
+	const edit = (set, patch) => {
+		const edited = {
 			...set,
 			...patch
-		} : set));
+		};
+		update((rows) => rows.some((item) => item.row === set.row) ? rows.map((item) => item.row === set.row ? edited : item) : [...rows, edited]);
 	};
 	return /* @__PURE__ */ createVNode("section", {
 		className: `rdw-section ${SECTION_CLASS$2}`,
@@ -35628,7 +35712,7 @@ function UploadSetsSection() {
 						placeholder: NAME_PLACEHOLDER,
 						inputAttrs: { maxLength: 40 },
 						onChange: (name) => {
-							change(index, { name });
+							edit(set, { name });
 						}
 					}),
 					/* @__PURE__ */ createVNode(QueryField, {
@@ -35637,26 +35721,27 @@ function UploadSetsSection() {
 						value: set.tags,
 						placeholder: TAGS_PLACEHOLDER,
 						onChange: (tags) => {
-							change(index, { tags: tags.slice(0, TAG_SET_TAGS_MAX) });
+							edit(set, { tags: tags.slice(0, TAG_SET_TAGS_MAX) });
 						}
 					}),
 					/* @__PURE__ */ createVNode(IconButton, {
 						label: set.name.trim().length > 0 ? `${REMOVE_PREFIX}${set.name.trim()}` : REMOVE_UNNAMED,
 						onClick: () => {
-							keep(sets.filter((_set, at) => at !== index));
+							update((rows) => rows.filter((item) => item.row !== set.row));
 						},
 						children: /* @__PURE__ */ createVNode(IconX, { size: ICON_PX })
 					})
 				]
-			}, index)),
+			}, set.row)),
 			/* @__PURE__ */ createVNode("div", {
 				className: ACTIONS_CLASS$1,
 				children: /* @__PURE__ */ createVNode(Button, {
 					variant: "secondary",
 					onClick: () => {
-						keep([...sets, {
+						update((rows) => [...rows, {
 							name: "",
-							tags: ""
+							tags: "",
+							row: nextRow()
 						}]);
 					},
 					children: [/* @__PURE__ */ createVNode(IconPlus, { size: ICON_PX }), ADD_LABEL]
@@ -35690,7 +35775,7 @@ var TEXT_LAST_FULL_SYNC = (when) => `last full sync ${when}`;
 var TEXT_PAGE = (page, pages) => pages === null ? `page ${page.toLocaleString(LOCALE)}` : `page ${page.toLocaleString(LOCALE)} of ${pages.toLocaleString(LOCALE)}`;
 var TEXT_PAUSED = (page, pages) => `paused at ${TEXT_PAGE(page, pages)}`;
 var TEXT_PROGRESS = (p) => `Page ${p.page.toLocaleString(LOCALE)} of ${p.pages.toLocaleString(LOCALE)}`;
-var NOTE_SYNC = "Sync adds new favorites and stops at the first page where every favorite is already known.";
+var NOTE_SYNC = "Sync adds new favorites and stops at the first page where every favorite is already known; the first one reads every page.";
 var NOTE_FULL_ALL = "Full resync re-reads every page to refresh tags.";
 var NOTE_FULL = (pages, duration) => `Full resync re-reads all ${pages.toLocaleString(LOCALE)} pages (${duration}) to refresh tags.`;
 var NOTE_REMOVED = "Posts you removed on the site stay here.";
@@ -35764,13 +35849,14 @@ function ratioFromProgress(progress) {
 }
 function buildStatusText() {
 	const sync = getSyncState();
+	const finishedAt = lastFavoritesSyncAt(sync);
 	const parts = [TEXT_COUNT(loadFavSet().size)];
 	if (sync !== void 0 && sync.finishedAt === void 0) {
 		const page = pageFromPid(sync.nextPid);
 		const pages = knownPages(sync);
 		parts.push(TEXT_PAUSED(page, pages === null ? null : Math.max(pages, page)));
-	} else if (sync?.finishedAt !== void 0) {
-		const when = formatSyncDate(sync.finishedAt);
+	} else if (finishedAt !== void 0) {
+		const when = formatSyncDate(finishedAt);
 		parts.push(readFavoritesSyncMode(sync) === FAVORITES_SYNC_MODE_FULL ? TEXT_LAST_FULL_SYNC(when) : TEXT_LAST_SYNC(when));
 	}
 	return parts.join(STATUS_SEPARATOR);
@@ -36635,7 +36721,7 @@ function SettingsPage() {
 		]
 	});
 }})}}));
-System.register("./collections-page-DZga8tjI-BnsvPF33.js", ['./___monkey.entry.js','./app-CSn2ri-i-DzHcq1PT.js','./filter-terms-CT7fH-RQ-B8bx6ue4.js'],(function(exports){'use strict';var reloadFromStorage,
+System.register("./collections-page-DlE49mcq-CZ1-ea6K.js", ['./___monkey.entry.js','./app-BlGdpYtC-DVQ7Zcgs.js','./filter-terms-Y4_Wjz7R-B7rlh9CE.js'],(function(exports){'use strict';var reloadFromStorage,
 load,
 listCollectionGroups,
 UI_TEXT,
@@ -36707,36 +36793,36 @@ GroupDialogs,
 matchesAnyTerm,
 filterTerms,
 COLLECTION_TERM_SEPARATOR;return{setters:[function(module){
-reloadFromStorage=module.bw;
+reloadFromStorage=module.bx;
 load=module.j;
-listCollectionGroups=module.dn;
-UI_TEXT=module.bp;
+listCollectionGroups=module.dr;
+UI_TEXT=module.br;
 setFeatureState=module.k;
-deleteCollection=module.bL;
-deleteCollectionGroup=module.dp;
-renameCollectionGroup=module.dq;
-setCollectionGroup=module.dr;
-createCollectionGroup=module.ds;
-resolveCollectionKind=module.dt;
-STICKY_TOP=module.aT;
+deleteCollection=module.bN;
+deleteCollectionGroup=module.ds;
+renameCollectionGroup=module.dt;
+setCollectionGroup=module.du;
+createCollectionGroup=module.dv;
+resolveCollectionKind=module.dw;
+STICKY_TOP=module.aV;
 RDW_THEME_ATTR=module.R;
-APPEARANCE_THEME_CUSTOM=module.cT;
-isUnfilteredQuery=module.by;
-dynamicHasNew=module.du;
-createDynamicCollection=module.bq;
-createPlaylist=module.cc;
-buildSearchUrl=module.bS;
-setDynamicCover=module.bA;
-setDynamicPostCount=module.bB;
-setDynamicNewest=module.bC;
-COLLECTION_KIND_POSTS=module.cr;
-collectionDetailHash=module.co;
-readCoverMirror=module.dv;
-COLLECTION_KIND_SEARCH=module.aa;
-extractPostIdFromThumb=module.af;
-readCountMirror=module.dw;
-dynamicCollectionMarkHash=module.bK;
-serialize=module.ab;
+APPEARANCE_THEME_CUSTOM=module.cW;
+isUnfilteredQuery=module.bA;
+dynamicHasNew=module.dx;
+createDynamicCollection=module.bs;
+createPlaylist=module.ce;
+buildSearchUrl=module.bU;
+setDynamicCover=module.bC;
+setDynamicPostCount=module.bD;
+setDynamicNewest=module.bE;
+COLLECTION_KIND_POSTS=module.cu;
+collectionDetailHash=module.cr;
+readCoverMirror=module.dy;
+COLLECTION_KIND_SEARCH=module.ac;
+extractPostIdFromThumb=module.ah;
+readCountMirror=module.dz;
+dynamicCollectionMarkHash=module.bM;
+serialize=module.ad;
 getFeatureState=module.t;
 },function(module){
 useState=module.u;
@@ -38135,7 +38221,7 @@ function CollectionsPage() {
 		]
 	});
 }})}}));
-System.register("./following-page-CoqjcXfx-ep9pmaUE.js", ['./___monkey.entry.js','./app-CSn2ri-i-DzHcq1PT.js','./filter-terms-CT7fH-RQ-B8bx6ue4.js'],(function(exports){'use strict';var reloadFromStorage,
+System.register("./following-page-CESCz2mc-y3zVXTdr.js", ['./___monkey.entry.js','./app-BlGdpYtC-DVQ7Zcgs.js','./filter-terms-Y4_Wjz7R-B7rlh9CE.js'],(function(exports){'use strict';var reloadFromStorage,
 getSeenPostId,
 listFollowGroups,
 followKindOf,
@@ -38208,37 +38294,37 @@ GroupDialogs,
 matchesAnyTerm,
 inGroupTab,
 ARTIST_TERM_SEPARATOR;return{setters:[function(module){
-reloadFromStorage=module.bw;
-getSeenPostId=module.aL;
-listFollowGroups=module.dx;
-followKindOf=module.cj;
-FOLLOW_KIND_ARTIST=module.aF;
-ARTISTS_EMPTY_HINT=module.dy;
-ARTISTS_EMPTY_TITLE=module.dz;
-SEARCH_PATH=module.V;
-SEARCH_PARAM_PAGE=module.Q;
-SEARCH_PAGE=module.cz;
-SEARCH_SECTION=module.cp;
-ARTIST_FILTER_LABEL=module.dA;
-ARTIST_FILTER_ID=module.dB;
-FOLLOW_KIND_CHARACTER=module.aG;
-FOLLOW_KIND_COPYRIGHT=module.aH;
-UI_TEXT=module.bp;
-deleteFollowGroup=module.dC;
-renameFollowGroup=module.dD;
-setFollowGroup=module.dE;
-createFollowGroup=module.dF;
-removeArtist=module.dG;
+reloadFromStorage=module.bx;
+getSeenPostId=module.aN;
+listFollowGroups=module.dA;
+followKindOf=module.cl;
+FOLLOW_KIND_ARTIST=module.aH;
+ARTISTS_EMPTY_HINT=module.dB;
+ARTISTS_EMPTY_TITLE=module.dC;
+SEARCH_PATH=module.X;
+SEARCH_PARAM_PAGE=module.U;
+SEARCH_PAGE=module.cC;
+SEARCH_SECTION=module.cs;
+ARTIST_FILTER_LABEL=module.dD;
+ARTIST_FILTER_ID=module.dE;
+FOLLOW_KIND_CHARACTER=module.aI;
+FOLLOW_KIND_COPYRIGHT=module.aJ;
+UI_TEXT=module.br;
+deleteFollowGroup=module.dF;
+renameFollowGroup=module.dG;
+setFollowGroup=module.dH;
+createFollowGroup=module.dI;
+removeArtist=module.dJ;
 load=module.j;
-STICKY_TOP=module.aT;
+STICKY_TOP=module.aV;
 RDW_THEME_ATTR=module.R;
-APPEARANCE_THEME_CUSTOM=module.cT;
-buildSearchUrl=module.bS;
-TAG_TYPE_INCLUDE=module.cq;
-removeArtists=module.dH;
-rememberArtistSnapshot=module.bd;
+APPEARANCE_THEME_CUSTOM=module.cW;
+buildSearchUrl=module.bU;
+TAG_TYPE_INCLUDE=module.ct;
+removeArtists=module.dK;
+rememberArtistSnapshot=module.bf;
 log=module.l;
-addArtists=module.dI;
+addArtists=module.dL;
 },function(module){
 useState=module.u;
 useRef=module.a;
@@ -39421,7 +39507,7 @@ function FollowingPage() {
 		]
 	});
 }})}}));
-System.register("./filter-terms-CT7fH-RQ-B8bx6ue4.js", ['./app-CSn2ri-i-DzHcq1PT.js'],(function(exports){'use strict';var useState,
+System.register("./filter-terms-Y4_Wjz7R-B7rlh9CE.js", ['./app-BlGdpYtC-DVQ7Zcgs.js'],(function(exports){'use strict';var useState,
 useContext,
 OverlayInPlace,
 useRef,
@@ -40374,7 +40460,7 @@ function matchesAnyTerm(texts, terms) {
 	const lowered = texts.map((text) => text.toLowerCase());
 	return terms.some((term) => lowered.some((text) => text.includes(term)));
 }})}}));
-System.register("./stats-section-DYFqx7XL-DbCCOjXr.js", ['./app-CSn2ri-i-DzHcq1PT.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var createVNode,
+System.register("./stats-section-BCnANCrI-BeME9hi5.js", ['./app-BlGdpYtC-DVQ7Zcgs.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var createVNode,
 Card,
 useState,
 useEffect,
@@ -40405,10 +40491,10 @@ Button=module.B;
 readFavoriteIndex=module.aO;
 topFavoriteTags=module.aP;
 },function(module){
-PANEL_UI_CLASS=module.c3;
+PANEL_UI_CLASS=module.c5;
 loadFavSet=module.m;
 load=module.j;
-resolveCollectionKind=module.dt;
+resolveCollectionKind=module.dw;
 getFeatureState=module.t;
 object=module.o;
 number=module.n;
@@ -40416,9 +40502,9 @@ optional=module.g;
 string=module.s;
 setFeatureState=module.k;
 int=module.i;
-FETCH_CREDENTIALS=module.Y;
-SEARCH_PATH=module.V;
-SEARCH_PARAM_PAGE=module.Q;
+FETCH_CREDENTIALS=module.$;
+SEARCH_PATH=module.X;
+SEARCH_PARAM_PAGE=module.U;
 },function(module){
 formatDayTime=module.f;
 formatMonth=module.a;
@@ -41107,7 +41193,7 @@ function formatMonth(time) {
 		year: "numeric"
 	});
 }})}}));
-System.register("./collection-detail-page-YcxiolRP-CXPueMhB.js", ['./app-CSn2ri-i-DzHcq1PT.js','./___monkey.entry.js'],(function(exports){'use strict';var useState,
+System.register("./collection-detail-page-DW0_upel-B0v6agl6.js", ['./app-BlGdpYtC-DVQ7Zcgs.js','./___monkey.entry.js'],(function(exports){'use strict';var useState,
 useEscape,
 useRef,
 useMemo,
@@ -41159,23 +41245,23 @@ isDownloadBusy=module.aT;
 startDownload=module.aU;
 navigateToRdwRoute=module.aV;
 },function(module){
-shuffleCollection=module.dJ;
-resetCollectionOrder=module.dK;
-UI_TEXT=module.bp;
-getCollectionOrder=module.cn;
-listPlaylists=module.bj;
+shuffleCollection=module.dM;
+resetCollectionOrder=module.dN;
+UI_TEXT=module.br;
+getCollectionOrder=module.cq;
+listPlaylists=module.bl;
 RDW_HASH_COLLECTIONS=module.x;
-removePostsFromCollection=module.dL;
-movePostInCollection=module.dM;
-renameCollection=module.bM;
-deleteCollection=module.bL;
-RDW_ROUTE_COLLECTIONS=module.dN;
-restorePosts=module.dO;
-SEARCH_PARAM_PAGE=module.Q;
-SEARCH_PAGE=module.cz;
-SEARCH_SECTION_VIEW=module.cA;
-SEARCH_PATH=module.V;
-collectionQueueHash=module.dP;
+removePostsFromCollection=module.dO;
+movePostInCollection=module.dP;
+renameCollection=module.bO;
+deleteCollection=module.bN;
+RDW_ROUTE_COLLECTIONS=module.dQ;
+restorePosts=module.dR;
+SEARCH_PARAM_PAGE=module.U;
+SEARCH_PAGE=module.cC;
+SEARCH_SECTION_VIEW=module.cD;
+SEARCH_PATH=module.X;
+collectionQueueHash=module.dS;
 }],execute:(function(){exports("CollectionDetailPage",CollectionDetailPage);var CELL_SIZE_PX = 200;
 var GRID_GAP_PX = 4;
 var SECTION_GAP_PX = 12;

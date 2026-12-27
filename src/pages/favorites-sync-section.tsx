@@ -13,7 +13,7 @@ import {
   type FavoritesSyncProgress,
   type FavoritesSyncResult,
 } from "../site/favorites-sync";
-import { getSyncState, loadFavSet } from "../storage/favs";
+import { getSyncState, lastFavoritesSyncAt, loadFavSet } from "../storage/favs";
 import type { FavsSyncState } from "../storage/schema";
 import { formatDayTime } from "../ui/format-date";
 import { Button, ProgressBar, SectionLabel } from "../ui/kit";
@@ -49,7 +49,7 @@ const TEXT_PROGRESS = (p: FavoritesSyncProgress): string =>
   `Page ${p.page.toLocaleString(LOCALE)} of ${p.pages.toLocaleString(LOCALE)}`;
 
 const NOTE_SYNC =
-  "Sync adds new favorites and stops at the first page where every favorite is already known.";
+  "Sync adds new favorites and stops at the first page where every favorite is already known; the first one reads every page.";
 const NOTE_FULL_ALL = "Full resync re-reads every page to refresh tags.";
 const NOTE_FULL = (pages: number, duration: string): string =>
   `Full resync re-reads all ${pages.toLocaleString(LOCALE)} pages (${duration}) to refresh tags.`;
@@ -158,15 +158,16 @@ function ratioFromProgress(progress: FavoritesSyncProgress): number | null {
 
 function buildStatusText(): string {
   const sync = getSyncState();
+  const finishedAt = lastFavoritesSyncAt(sync);
   const parts = [TEXT_COUNT(loadFavSet().size)];
   if (sync !== undefined && sync.finishedAt === undefined) {
     const page = pageFromPid(sync.nextPid);
     const pages = knownPages(sync);
     parts.push(TEXT_PAUSED(page, pages === null ? null : Math.max(pages, page)));
-  } else if (sync?.finishedAt !== undefined) {
+  } else if (finishedAt !== undefined) {
     // "Sync" finishes a run as well, and a run that stopped at the first known
     // page is not a full one: the line says which of the two the last was.
-    const when = formatSyncDate(sync.finishedAt);
+    const when = formatSyncDate(finishedAt);
     parts.push(
       readFavoritesSyncMode(sync) === FAVORITES_SYNC_MODE_FULL
         ? TEXT_LAST_FULL_SYNC(when)

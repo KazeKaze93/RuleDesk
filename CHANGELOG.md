@@ -2,6 +2,15 @@
 
 What changed for the user in each version, newest first. Versions before 0.12.0 are not listed.
 
+## 0.75.6
+
+- Fixed: a tab opened earlier could undo what was saved in another one. A switch in the settings, a change of the theme, "Mark all seen" or an import, made in the older tab, wrote that tab's old copy of the data over everything: a collection made or an artist followed in the other tab meanwhile was gone. Every write is now made on the data as it is at that moment. An export made in an older tab holds everything as well
+- Fixed: the same for the local list of favorites. A star pressed in a tab opened before a sync threw away what the sync had read, brought back favorites removed in another tab, and could start a finished sync again
+- Fixed: the same for the sets of tags of the Upload page, when they were edited in two tabs
+- Favorites: with no sync ever made, the script took the list for synced, and hid the links to pages 2, 3 and further in the site's pager. The pager is now cut only when the list has been read to its end, and "aren't synced yet" is shown until a sync has finished
+- "Sync favorites": the first one stopped after one page when the Favorites page had been opened before, and said it was done. It now reads the list to its end. A list left short by an earlier version is read to its end by the next Sync: that one can take minutes, the ones after it are short again
+- F on a page of the script (settings, Collections, Following) opened over a post no longer adds that post to favorites
+
 ## 0.75.5
 
 - Post panel, Info: Source shows every source of the post, one under another. Before, only the first link was shown, and a post with more than one source (a link to X and one to Patreon) lost the rest. A Source that is text, not a link, is shown as text; before, the Source line was left out of the panel

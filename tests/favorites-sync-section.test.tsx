@@ -161,7 +161,7 @@ describe("FavoritesSyncSection", () => {
     const host = await mount();
     const minutes = Math.ceil(((PAGES - 1) * FAVORITES_SYNC_PAGE_PAUSE_MS) / 60_000);
     expect(host.querySelector(".rdw-favs-sync-note")?.textContent).toBe(
-      `Sync adds new favorites and stops at the first page where every favorite is already known. Full resync re-reads all 262 pages (about ${String(minutes)} min) to refresh tags. Posts you removed on the site stay here.`,
+      `Sync adds new favorites and stops at the first page where every favorite is already known; the first one reads every page. Full resync re-reads all 262 pages (about ${String(minutes)} min) to refresh tags. Posts you removed on the site stay here.`,
     );
     expect(host.textContent).not.toContain("Pause between pages");
     expect(host.textContent).not.toContain("One request per");

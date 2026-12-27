@@ -6,6 +6,7 @@ import {
 import { log } from "../log";
 import { pruneMarksIfNeeded } from "./marks-prune";
 import {
+  FAVS_SYNC_MODE_FULL,
   FavsSchema,
   FavsSyncSchema,
   StorageSchema,
@@ -252,6 +253,18 @@ function ensureCache(): Set<number> {
   return cachedIds ?? new Set();
 }
 
+/**
+ * Reads the ids and the state of the sync again. Everything that writes goes
+ * through it first: another tab may have added a favorite, or finished a sync,
+ * since this page read them, and both are kept in one value.
+ */
+export function reloadFavs(): Set<number> {
+  // The first read of a page also moves the old marks (see migrateMarksFavToFavs).
+  ensureCache();
+  setCacheFromData(readFavsRaw());
+  return ensureCache();
+}
+
 function persistIds(ids: Set<number>): void {
   const next: FavsData = {
     version: createDefaultFavs().version,
@@ -289,9 +302,8 @@ export function addFav(id: number | string): void {
   if (normalized === null) {
     return;
   }
-  const ids = new Set(ensureCache());
+  const ids = new Set(reloadFavs());
   if (ids.has(normalized)) {
-    cachedIds = ids;
     return;
   }
   ids.add(normalized);
@@ -303,9 +315,8 @@ export function removeFav(id: number | string): void {
   if (normalized === null) {
     return;
   }
-  const ids = new Set(ensureCache());
+  const ids = new Set(reloadFavs());
   if (!ids.has(normalized)) {
-    cachedIds = ids;
     return;
   }
   ids.delete(normalized);
@@ -317,7 +328,7 @@ export function addFavs(ids: number[]): void {
     ensureCache();
     return;
   }
-  const next = new Set(ensureCache());
+  const next = new Set(reloadFavs());
   let changed = false;
   for (const id of ids) {
     const normalized = normalizePostId(id);
@@ -331,8 +342,6 @@ export function addFavs(ids: number[]): void {
   }
   if (changed) {
     persistIds(next);
-  } else {
-    cachedIds = next;
   }
 }
 
@@ -341,8 +350,34 @@ export function getSyncState(): FavsSyncState | undefined {
   return cachedSync;
 }
 
+/**
+ * When a sync last finished, or undefined when none has. The user's id is kept
+ * in the same place before any sync, with a finish time but with no page read
+ * (persistFavoritesUserId in pages/menu.ts): that is not a sync.
+ */
+export function lastFavoritesSyncAt(
+  sync: FavsSyncState | undefined = getSyncState(),
+): string | undefined {
+  return sync !== undefined && sync.nextPid > 0 ? sync.finishedAt : undefined;
+}
+
+/**
+ * True when the local list is known to hold the site's whole list. State
+ * stored before 0.75.6 does not say so; there it is whole when the last run was
+ * a full one, or when it holds more than all the pages before the last.
+ */
+export function isFavoritesListWhole(sync: FavsSyncState | undefined = getSyncState()): boolean {
+  if (sync === undefined || lastFavoritesSyncAt(sync) === undefined) {
+    return false;
+  }
+  if (sync.whole !== undefined) {
+    return sync.whole;
+  }
+  return sync.mode === FAVS_SYNC_MODE_FULL || loadFavSet().size > sync.lastPid;
+}
+
 export function setSyncState(sync: FavsSyncState | undefined): void {
-  const ids = ensureCache();
+  const ids = reloadFavs();
   cachedSync = sync;
   const next: FavsData = {
     version: createDefaultFavs().version,

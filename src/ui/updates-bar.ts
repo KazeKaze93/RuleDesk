@@ -27,6 +27,7 @@ import {
   getSeenPostId,
   listArtistTags,
   loadRecent,
+  reloadFromStorage,
   setSeenPostId,
 } from "../storage/store";
 import { ensureDocumentStyles } from "./cards";
@@ -271,6 +272,8 @@ function mountFullBar(
   markButton.className = CSS_CLASS.primaryButton;
   markButton.textContent = UI_TEXT.markAllSeen;
   markButton.addEventListener("click", () => {
+    // Another tab may have moved the mark further: it never goes back.
+    reloadFromStorage();
     const nextSeen = Math.max(getSeenPostId(), maxThumbPostId(imageList));
     setSeenPostId(nextSeen);
     clearNewHighlights(document);

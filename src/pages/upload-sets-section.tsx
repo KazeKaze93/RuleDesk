@@ -1,10 +1,10 @@
 import type { JSX } from "preact";
-import { useState } from "preact/hooks";
+import { useRef, useState } from "preact/hooks";
 
 import {
   TAG_SET_NAME_MAX,
   TAG_SET_TAGS_MAX,
-  readTagSets,
+  readFreshTagSets,
   writeTagSets,
   type TagSet,
 } from "../site/upload-tag-sets";
@@ -66,14 +66,51 @@ export const UPLOAD_SETS_SECTION_CSS = `
 }
 `.trim();
 
+/** A set in the list, with a number of its own while the section is open. */
+type TagSetRow = TagSet & { readonly row: number };
+
+/**
+ * The sets in storage as rows. One that is in the list already keeps its row,
+ * so that the field being typed in stays with its set when another tab has
+ * added or removed one before it.
+ */
+function toRows(
+  sets: readonly TagSet[],
+  known: readonly TagSetRow[],
+  nextRow: () => number,
+): TagSetRow[] {
+  const left = [...known];
+  return sets.map((set) => {
+    const at = left.findIndex((item) => item.name === set.name && item.tags === set.tags);
+    const [same] = at < 0 ? [] : left.splice(at, 1);
+    return { name: set.name, tags: set.tags, row: same?.row ?? nextRow() };
+  });
+}
+
 export function UploadSetsSection(): JSX.Element {
-  const [sets, setSets] = useState<readonly TagSet[]>(() => readTagSets());
-  const keep = (next: readonly TagSet[]): void => {
+  const lastRow = useRef(0);
+  const nextRow = (): number => {
+    lastRow.current += 1;
+    return lastRow.current;
+  };
+  const [sets, setSets] = useState<readonly TagSetRow[]>(() =>
+    toRows(readFreshTagSets(), [], nextRow),
+  );
+  // A change is made on what is stored now, not on what this page has read:
+  // the sets made in another tab stay.
+  const update = (change: (rows: readonly TagSetRow[]) => readonly TagSetRow[]): void => {
+    const next = change(toRows(readFreshTagSets(), sets, nextRow));
     writeTagSets(next);
     setSets(next);
   };
-  const change = (index: number, patch: Partial<TagSet>): void => {
-    keep(sets.map((set, at) => (at === index ? { ...set, ...patch } : set)));
+  const edit = (set: TagSetRow, patch: Partial<TagSet>): void => {
+    const edited = { ...set, ...patch };
+    update((rows) =>
+      rows.some((item) => item.row === set.row)
+        ? rows.map((item) => (item.row === set.row ? edited : item))
+        : // Changed or removed in another tab meanwhile: what is typed here is kept.
+          [...rows, edited],
+    );
   };
 
   return (
@@ -81,8 +118,7 @@ export function UploadSetsSection(): JSX.Element {
       <style>{UPLOAD_SETS_SECTION_CSS}</style>
       {sets.length === 0 ? <p className={HINT_CLASS}>{EMPTY_HINT}</p> : null}
       {sets.map((set, index) => (
-        // The place in the list is the only name a set has while it is being typed.
-        <div key={index} className={ROW_CLASS}>
+        <div key={set.row} className={ROW_CLASS}>
           <TextField
             className={NAME_CLASS}
             // The names of the columns stand over the first row only.
@@ -91,7 +127,7 @@ export function UploadSetsSection(): JSX.Element {
             placeholder={NAME_PLACEHOLDER}
             inputAttrs={{ maxLength: TAG_SET_NAME_MAX }}
             onChange={(name) => {
-              change(index, { name });
+              edit(set, { name });
             }}
           />
           {/* The tag being typed is completed from the site's list, as in every
@@ -102,13 +138,13 @@ export function UploadSetsSection(): JSX.Element {
             value={set.tags}
             placeholder={TAGS_PLACEHOLDER}
             onChange={(tags) => {
-              change(index, { tags: tags.slice(0, TAG_SET_TAGS_MAX) });
+              edit(set, { tags: tags.slice(0, TAG_SET_TAGS_MAX) });
             }}
           />
           <IconButton
             label={set.name.trim().length > 0 ? `${REMOVE_PREFIX}${set.name.trim()}` : REMOVE_UNNAMED}
             onClick={() => {
-              keep(sets.filter((_set, at) => at !== index));
+              update((rows) => rows.filter((item) => item.row !== set.row));
             }}
           >
             <IconX size={ICON_PX} />
@@ -119,7 +155,7 @@ export function UploadSetsSection(): JSX.Element {
         <Button
           variant="secondary"
           onClick={() => {
-            keep([...sets, { name: "", tags: "" }]);
+            update((rows) => [...rows, { name: "", tags: "", row: nextRow() }]);
           }}
         >
           <IconPlus size={ICON_PX} />

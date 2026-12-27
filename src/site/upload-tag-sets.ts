@@ -1,4 +1,4 @@
-import { getFeatureState, setFeatureState } from "../storage/store";
+import { getFeatureState, reloadFromStorage, setFeatureState } from "../storage/store";
 
 /**
  * The user's own sets of tags for the Upload page: a name and the tags under
@@ -54,6 +54,12 @@ export function writeTagSets(sets: readonly TagSet[]): void {
       tags: set.tags.slice(0, TAG_SET_TAGS_MAX),
     })),
   );
+}
+
+/** The sets as they are now, with what another tab wrote since this page was opened. */
+export function readFreshTagSets(): TagSet[] {
+  reloadFromStorage();
+  return readTagSets();
 }
 
 /** The sets that give a button: with a name and at least one tag. */
