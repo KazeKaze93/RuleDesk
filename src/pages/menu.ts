@@ -96,6 +96,10 @@ export function persistFavoritesUserId(userId: number): void {
   }
   if (existing !== undefined) {
     const next: FavsSyncState = { ...existing, userId: normalized };
+    if (existing.userId !== undefined) {
+      // The ids kept are of another account: they say nothing of this one's list.
+      next.whole = false;
+    }
     setSyncState(next);
     return;
   }

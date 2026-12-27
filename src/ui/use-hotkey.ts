@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "preact/hooks";
 
+import { RDW_OWN_PAGE_CLASS } from "../pages/constants";
+
 const EVENT_KEYDOWN = "keydown";
 /** Where a letter is typed or belongs to what is open, not to the page. */
 const TYPING_SELECTOR = [
@@ -18,6 +20,8 @@ const VIDEO_SELECTOR = "video";
  * True when the key is not the page's: pressed with a modifier, held down,
  * taken by something else, typed into a field, pressed while a dialog is open,
  * or pressed in a video or in the player around one, which has its own keys.
+ * Nor is it while a page of the script covers the page of the site: F in the
+ * settings opened over a post put that post in the favorites.
  */
 function notForThePage(event: KeyboardEvent): boolean {
   if (
@@ -28,6 +32,9 @@ function notForThePage(event: KeyboardEvent): boolean {
     event.metaKey ||
     event.shiftKey
   ) {
+    return true;
+  }
+  if (document.documentElement.classList.contains(RDW_OWN_PAGE_CLASS)) {
     return true;
   }
   if (document.querySelector(OPEN_DIALOG_SELECTOR) !== null) {

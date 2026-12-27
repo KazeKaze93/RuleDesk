@@ -171,7 +171,7 @@ The height and the text size of controls come from two custom properties (`--rdw
 | Where | Key | What |
 |---|---|---|
 | Script manager | `ruledesk-web.storage` | Collections, followed tags, seen marks, settings, the feed's seen mark, history points |
-| Script manager | `ruledesk-web.favs` | Local favorite ids and the state of the sync |
+| Script manager | `ruledesk-web.favs` | Local favorite ids and the state of the sync; `sync.whole` says that the site's list has been read to its end |
 | Script manager | `ruledesk-web.storage.backup` | Snapshot taken before an import |
 | Script manager | `ruledesk-web.api` | The user's API credentials for downloads; never exported |
 | Script manager | `ruledesk-web.downloads`, `.position` | The current download job and how far it got |
@@ -180,7 +180,7 @@ The height and the text size of controls come from two custom properties (`--rdw
 | `localStorage` | mirrors | Followed tags; covers and counts of dynamic collections; the Feed counter's last answer; the height of the search panel; the id in the address of the user's favorites |
 | Site cookies | `tag_blacklist`, `theme` | The site's own blacklist and theme |
 
-`src/storage/schema.ts` is the single definition of the stored shape; `src/storage/store.ts` writes it; `src/storage/favs.ts` also does, once, when it moves the old favorite marks out of it. Reading and validating the whole storage costs tens of milliseconds on a large library, so there are three ways to get it: `load()` returns the in-memory copy; `loadRecent()` returns it when it is under a second old and reads otherwise, and is what read-only code on a page uses; `reloadFromStorage()` always reads, and every write goes through it first so that a change made in another tab is not overwritten. The mirrors exist because a page restored by the Back button can get stale data from the script manager; pages that list data re-read it on `pageshow`.
+`src/storage/schema.ts` is the single definition of the stored shape; `src/storage/store.ts` writes it; `src/storage/favs.ts` also does, once, when it moves the old favorite marks out of it. Reading and validating the whole storage costs tens of milliseconds on a large library, so there are three ways to get it: `load()` returns the in-memory copy; `loadRecent()` returns it when it is under a second old and reads otherwise, and is what read-only code on a page uses; `reloadFromStorage()` always reads, and every write goes through it first so that a change made in another tab is not overwritten (`reloadFavs()` in `favs.ts` is the same for the favorites). A list kept under `featureState` is written whole, so the change is made on the list read again, not on the one the page holds. `tests/tabs.ts` opens two tabs over one storage; a new function that writes gets a line in `tests/two-tabs.test.ts`. The mirrors exist because a page restored by the Back button can get stale data from the script manager; pages that list data re-read it on `pageshow`.
 
 The storage keys and the userscript's name and namespace keep the old `ruledesk-web` spelling on purpose: they identify the script and its data to the manager.
 

@@ -25,6 +25,7 @@ import {
   addPostToCollection,
   clearStorageCache,
   createPlaylist,
+  getCollectionOrder,
   load,
   save,
 } from "../src/storage/store";
@@ -392,6 +393,67 @@ describe("backup export/import", () => {
     expect(Array.from(loadFavSet()).sort((a, b) => a - b)).toEqual([1, 2, 3]);
     expect(load().settings?.gridFavButtons).toBe(false);
     expect(load().settings?.updatesGroupSize).toBe(3);
+  });
+
+  it("merge keeps the posts of a custom collection from both sides, with the file's name and order", async () => {
+    const thumb = (id: number): string => `https://rule34.xxx/thumbnails/1/thumbnail_${String(id)}.jpg`;
+    const made = createPlaylist("In the file");
+    addPostToCollection(made.id, 1, thumb(1));
+    addPostToCollection(made.id, 2, thumb(2));
+    const data = load();
+    const target = data.collections[0];
+    if (target === undefined) {
+      throw new Error("no collection");
+    }
+    target.shuffledOrder = [2, 1];
+    save(data);
+    const file = serializeBackupFile(
+      await buildBackupFile({ includeBackground: false, includeFavorites: false }),
+    );
+
+    // After the backup: a post is added, one is removed, and the name is changed.
+    const later = load();
+    const here = later.collections[0];
+    if (here === undefined) {
+      throw new Error("no collection");
+    }
+    here.name = "Here";
+    here.postIds = [2, 3];
+    here.shuffledOrder = null;
+    here.thumbs = { "3": thumb(3) };
+    save(later);
+
+    expect((await importBackupJson(file, IMPORT_MODE_MERGE)).ok).toBe(true);
+    clearStorageCache();
+    const merged = load().collections;
+    expect(merged).toHaveLength(1);
+    expect(merged[0]?.name).toBe("In the file");
+    expect(merged[0]?.postIds).toEqual([1, 2, 3]);
+    expect(getCollectionOrder(made.id)).toEqual([2, 1, 3]);
+    expect(merged[0]?.thumbs).toEqual({ "1": thumb(1), "2": thumb(2), "3": thumb(3) });
+
+    // The same file again adds nothing; Replace takes the file as it is.
+    await importBackupJson(file, IMPORT_MODE_MERGE);
+    clearStorageCache();
+    expect(load().collections[0]?.postIds).toEqual([1, 2, 3]);
+    await importBackupJson(file, IMPORT_MODE_REPLACE);
+    clearStorageCache();
+    expect(load().collections[0]?.postIds).toEqual([1, 2]);
+  });
+
+  it("merge takes a saved search from the file as it is", async () => {
+    const saved = { id: "d", name: "Cats", tags: [], kind: "search" as const, query: "cat" };
+    const blank = createDefaultStorage();
+    save({ ...blank, collections: [saved] });
+    const file = serializeBackupFile(
+      await buildBackupFile({ includeBackground: false, includeFavorites: false }),
+    );
+    save({ ...blank, collections: [{ ...saved, query: "dog" }] });
+    await importBackupJson(file, IMPORT_MODE_MERGE);
+    clearStorageCache();
+    const merged = load().collections[0];
+    expect(merged?.query).toBe("cat");
+    expect(merged?.postIds).toBeUndefined();
   });
 
   it("corrupt file changes nothing", async () => {

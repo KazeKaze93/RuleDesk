@@ -574,6 +574,10 @@ describe("postActionsFeature", () => {
     press(document.body, { code: "KeyF", key: "f", ctrlKey: true });
     press(document.body, { code: "KeyF", key: "f", repeat: true });
     press(document.body, { code: "KeyD", key: "d" });
+    // A page of the script, such as the settings, is open over the post.
+    document.documentElement.classList.add("rdw-own-page");
+    press(document.body, { code: "KeyF", key: "f" });
+    document.documentElement.classList.remove("rdw-own-page");
     await act(async () => {
       await Promise.resolve();
     });

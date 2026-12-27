@@ -259,6 +259,13 @@ export const FavsSyncSchema = z.object({
   userId: z.optional(z.int()),
   lock: z.optional(FavsSyncLockSchema),
   mode: z.optional(FavsSyncModeSchema),
+  /**
+   * The list has been read to its end at least once, and every run since has
+   * finished: what is below a page of known posts is known too. False after a
+   * change of the account: the ids kept are of the other one. Absent in what was
+   * stored before 0.75.6 (see isFavoritesListWhole in favs.ts).
+   */
+  whole: z.optional(z.boolean()),
 });
 export const FavsSchema = z.object({
   version: z.literal(FAVS_SCHEMA_VERSION),

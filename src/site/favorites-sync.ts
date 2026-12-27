@@ -13,7 +13,9 @@ import { log } from "../log";
 import {
   addFavs,
   getSyncState,
+  isFavoritesListWhole,
   loadFavSet,
+  reloadFavs,
   setSyncState,
 } from "../storage/favs";
 import {
@@ -326,6 +328,7 @@ type SyncProgressFields = {
   running: boolean;
   mode: FavoritesSyncMode;
   finishedAt?: string;
+  whole?: boolean;
 };
 
 /**
@@ -391,6 +394,9 @@ function persistSyncProgress(fields: SyncProgressFields): FavsSyncState {
   };
   if (fields.finishedAt !== undefined) {
     state.finishedAt = fields.finishedAt;
+  }
+  if (fields.whole !== undefined) {
+    state.whole = fields.whole;
   }
   setSyncState(state);
   return state;
@@ -514,6 +520,8 @@ export async function runFavoritesSync(
   const { onProgress, signal } = options;
   const tabId = options.tabId ?? createFavoritesSyncTabId();
 
+  // This page may be older than a sync run in another tab.
+  reloadFavs();
   const existing = getSyncState();
   const userId = resolveFavoritesUserId(document, existing?.userId);
   if (userId === null) {
@@ -523,6 +531,12 @@ export async function runFavoritesSync(
 
   const unfinished =
     existing !== undefined && existing.finishedAt === undefined;
+  // Read before the run writes its own state. A run that goes on after a stop
+  // knows nothing of what was added to the top of the list meanwhile.
+  const wasWhole =
+    !unfinished && existing?.userId === userId && isFavoritesListWhole(existing);
+  // The ids kept may be of another account: their number says nothing then.
+  const countTells = existing?.whole !== false;
   const mode = resolveRunMode(unfinished, existing, options.mode);
   const startedAt = unfinished
     ? existing.startedAt
@@ -556,7 +570,11 @@ export async function runFavoritesSync(
       mode,
     };
     if (fields.finishedAt !== undefined) {
+      // Each way to finish leaves the whole list known.
       payload.finishedAt = fields.finishedAt;
+      payload.whole = true;
+    } else if (!countTells) {
+      payload.whole = false;
     }
     persistSyncProgress(payload);
   };
@@ -634,8 +652,12 @@ export async function runFavoritesSync(
       });
       onProgress({ page, pages, total });
 
-      // Incremental: site lists newest first — stop at first all-known page.
-      if (mode === FAVORITES_SYNC_MODE_INCREMENTAL && allKnown) {
+      // Incremental: site lists newest first — stop at first all-known page,
+      // when what is below it is known as well. It is not after a first visit
+      // of the Favorites page, which keeps the posts it shows by itself: the
+      // first Sync stopped there and left the rest of the list unread.
+      const restKnown = wasWhole || (countTells && total > lastPid);
+      if (mode === FAVORITES_SYNC_MODE_INCREMENTAL && allKnown && restKnown) {
         const finishedAt = new Date().toISOString();
         writeProgress({
           nextPid,

@@ -494,7 +494,7 @@ describe("favoritesBulkFeature", () => {
   /** A sync that has finished: the column is then the full one. */
   function markSynced(): void {
     setSyncState({
-      nextPid: 0,
+      nextPid: 50,
       lastPid: 0,
       startedAt: "2026-11-15T00:00:00.000Z",
       finishedAt: "2026-11-15T00:01:00.000Z",

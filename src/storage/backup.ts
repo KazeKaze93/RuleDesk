@@ -25,12 +25,13 @@ import {
   StorageSchema,
   createDefaultFavs,
   createDefaultStorage,
+  isPlaylist,
   stripLegacyPanelWindowSize,
   type FavsData,
   type StorageData,
 } from "./schema";
 import { rememberBackup } from "./history";
-import { clearStorageCache, load, save } from "./store";
+import { clearStorageCache, load, reloadFromStorage, save } from "./store";
 
 export const BACKUP_FORMAT = "ruledesk-web-backup" as const;
 export const BACKUP_VERSION = 1 as const;
@@ -137,7 +138,7 @@ async function snapshotCurrentToBackupKey(): Promise<void> {
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
     exportedAt: new Date().toISOString(),
-    storage: load(),
+    storage: reloadFromStorage(),
     favs: readFavsForBackup(),
     ...(background !== undefined ? { background } : {}),
   };
@@ -247,6 +248,25 @@ function mergeArtists(
   return Array.from(byTag.values());
 }
 
+/**
+ * A collection that is here and in the file. Its name, group and order are the
+ * file's; the posts of a custom one are of both, those only here at the end, as
+ * if added after the backup. A saved search is a query and is taken as it is.
+ */
+function mergeCollection(
+  current: StorageData["collections"][number] | undefined,
+  incoming: StorageData["collections"][number],
+): StorageData["collections"][number] {
+  if (current === undefined || !isPlaylist(current) || !isPlaylist(incoming)) {
+    return incoming;
+  }
+  return {
+    ...incoming,
+    postIds: [...new Set([...(incoming.postIds ?? []), ...(current.postIds ?? [])])],
+    thumbs: { ...current.thumbs, ...incoming.thumbs },
+  };
+}
+
 function mergeCollections(
   current: StorageData["collections"],
   incoming: StorageData["collections"],
@@ -256,7 +276,7 @@ function mergeCollections(
     byId.set(entry.id, entry);
   }
   for (const entry of incoming) {
-    byId.set(entry.id, entry);
+    byId.set(entry.id, mergeCollection(byId.get(entry.id), entry));
   }
   return Array.from(byId.values());
 }
@@ -352,7 +372,7 @@ export async function buildBackupFile(
   // someone: the account id kept with the state of the sync (a file's word on
   // the sync is not taken on import anyway), and the figures read from the
   // account's profile for Statistics.
-  const storage = withoutProfile(load());
+  const storage = withoutProfile(reloadFromStorage());
   const file: BackupFile = {
     format: BACKUP_FORMAT,
     version: BACKUP_VERSION,
@@ -449,7 +469,7 @@ export async function importBackupJson(
       return { ok: true, summary };
     }
 
-    const currentStorage = load();
+    const currentStorage = reloadFromStorage();
     const currentFavs = readFavsForBackup();
     const mergedStorage: StorageData = {
       version: currentStorage.version,

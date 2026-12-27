@@ -36,7 +36,7 @@ const FAVORITES_EXPORT_HINT =
   "Favorites restore via Favorites sync. Include them in the file only if you need to copy the local fav list.";
 const IMPORT_TITLE = "Import the file";
 const IMPORT_MESSAGE =
-  "Merge adds the collections, followed artists and marks of the file to the ones here and takes the settings from the file. Replace erases what is here first.";
+  "Merge adds the collections, followed artists and marks of the file to the ones here and takes the settings from the file. A collection that is in both keeps the posts of both. Replace erases what is here first.";
 const IMPORT_MERGE_LABEL = "Merge into current data";
 const IMPORT_REPLACE_LABEL = "Replace current data";
 const REPLACE_TITLE = "Replace everything?";

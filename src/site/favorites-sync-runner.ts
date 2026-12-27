@@ -1,5 +1,5 @@
 import { log } from "../log";
-import { getSyncState } from "../storage/favs";
+import { getSyncState, reloadFavs } from "../storage/favs";
 import type { FavsSyncState } from "../storage/schema";
 import {
   createFavoritesSyncTabId,
@@ -86,6 +86,8 @@ export async function resumeFavoritesSyncIfStale(): Promise<boolean> {
 
   await delay(FAVORITES_SYNC_RESUME_DELAY_MS);
 
+  // Read again: the tab that holds the run may have gone on, or finished it.
+  reloadFavs();
   const after = getSyncState();
   if (shouldSkipForFreshForeignLock(after, tabId, Date.now())) {
     return false;

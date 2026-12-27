@@ -662,6 +662,17 @@ describe("runFavoritesSync", () => {
   it("incremental mode stops on first page where all ids are already local", async () => {
     addFav(10);
     addFav(11);
+    // The list was read to its end before: what is below a known page is known.
+    setSyncState({
+      nextPid: FAVORITES_SYNC_PID_STEP * 2,
+      lastPid: FAVORITES_SYNC_PID_STEP,
+      startedAt: "2020-01-01T00:00:00.000Z",
+      finishedAt: "2020-01-02T00:00:00.000Z",
+      userId: USER_ID,
+      running: false,
+      mode: FAVORITES_SYNC_MODE_INCREMENTAL,
+      whole: true,
+    });
     const fetchMock = mockFetchSequence([
       {
         body: favoritesPageHtml({

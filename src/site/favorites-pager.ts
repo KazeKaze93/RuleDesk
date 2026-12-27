@@ -1,6 +1,6 @@
 import { isForeignFavoritesPage } from "../boot/favorites-user";
 import { SEARCH_PARAM_PID } from "../config/constants";
-import { getSyncState, loadFavSet } from "../storage/favs";
+import { getSyncState, isFavoritesListWhole, loadFavSet } from "../storage/favs";
 import { FAVORITES_SYNC_PID_STEP } from "./favorites-sync";
 
 /**
@@ -78,7 +78,7 @@ export function trimFavoritesPager(
 /** True when the local list of favorites was read from the site to the end. */
 function favoritesListIsComplete(): boolean {
   const sync = getSyncState();
-  return sync?.finishedAt !== undefined && sync.running !== true;
+  return isFavoritesListWhole(sync) && sync?.running !== true;
 }
 
 /** Call once on the Favorites page. Another user's pager is left as it is. */
