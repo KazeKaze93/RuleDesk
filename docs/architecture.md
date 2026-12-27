@@ -63,7 +63,7 @@ Nothing heavy may be imported on the path of steps 1 and 2: `tests/boot-path.tes
 | Dynamic collection bar | `features/playlist-bar.ts` |
 | Post panel, the block of a deleted post, Related posts | `features/post-actions.ts`, `features/post-panel/*`, `features/more-like-this.tsx`, `site/related.ts` |
 | Picture viewer, GIFs, video | `features/image-zoom.ts`, `features/gif-post.ts`, `features/full-image.ts`, `features/cdn-fallback.ts`, `features/video-player.ts`, `features/video-preview.ts`, `features/video-mark.ts` |
-| Kinds of tags (the colour of a chip's dot) | `site/tag-types.ts`, `site/tag-type-lookup.ts`, `ui/tag-chip-kind.ts`, `ui/use-tag-kinds.ts` |
+| Kinds of tags (the colour of a chip's dot) | `site/tag-types.ts`, `site/tag-type-lookup.ts` (asked through `ui/use-tag-kinds.ts` once the tags stand still), `ui/tag-chip-kind.ts`, `ui/use-tag-kinds.ts` |
 | Feed | `features/feed.ts`, `features/feed-merge.ts`, `ui/updates-bar.ts` |
 | Following | `pages/following-page.tsx`, `features/artist-snapshots.ts`, `site/artist-snapshot.ts` |
 | Collections | `pages/collections-page.tsx`, `pages/collection-detail-page.tsx`, `pages/collections-check.ts`, `ui/collection-picker.tsx`, `ui/bulk-collection-dialog.tsx` |
@@ -111,6 +111,8 @@ A dialog or a popover opened from a block must not be clipped or layered by it: 
 ## Themes and tokens
 
 Marking posts in a grid (`downloads/grid-select.ts` on Posts, the bulk bar on Favorites) goes through `bindPressSelect` in `src/features/press-select.ts`: the post is marked on `mousedown`, the drag of the picture is cancelled, and the click that follows is only kept from opening the post; a click made without a press (the keyboard) marks too.
+
+One run at a time across tabs: `src/site/tab-lock.ts` (`runIfFree`, `runInTurn`) over the browser's `navigator.locks`. The favorites sync holds a lock for the whole run, pauses included, and a second run ends at once with a message; the pace of the API takes its turns under another. A lock goes with its tab, so nothing has to be refreshed. The time in `favs.sync.lock` only says when a run that lost its tab may be taken up.
 
 AI posts by the part of the site: `src/features/ai-scope.ts` holds the choice of each part (feature state `ai-posts`), tells which part a list is of by its query (`listScope`: the feed, one followed tag, a saved search, otherwise Posts) and puts the site's switch to it (`alignSiteAiFilter`, the cookie in `src/site/ai-filter.ts`). `src/boot/ai-filter.ts` does that at the start of a page (a list given the wrong way is reloaded once, guarded in session storage), on a press of any link to a list, on a change of the hash to an own page, and keeps a press of the site's own checkbox as the choice of the part. Requests for a list made by the script align the switch first; the Feed counter, read from any page, sets it for the request and puts it back (`withSiteAiFilter`). Favorites adds `-ai_generated` to the parsed query instead.
 

@@ -424,6 +424,36 @@ describe("infiniteScrollFeature", () => {
     }
   });
 
+  it("pauses when every post of two pages is hidden, though the Page N lines make the page higher", async () => {
+    setCookie(encodeURI("blocked_tag"));
+    const { imageList } = buildListPage();
+    Object.defineProperty(document.documentElement, "scrollHeight", {
+      configurable: true,
+      get: () => 1000 + 30 * imageList.querySelectorAll(`.${CLASS_SEPARATOR}`).length,
+    });
+    mockFetchSequence(
+      Array.from({ length: 8 }, (_, index) => ({
+        body: pageHtml(
+          [buildThumbHtml(`s${String(301 + index)}`, "blocked_tag", 1, "s")],
+          `?page=post&s=list&tags=test&pid=${String(84 + index * 42)}`,
+        ),
+      })),
+    );
+    try {
+      infiniteScrollFeature.mount(makeCtx());
+      await triggerIntersect();
+      await vi.waitFor(
+        () => {
+          expect(document.body.textContent).toContain("Paused");
+        },
+        { timeout: 4000, interval: 10 },
+      );
+      expect(imageList.querySelectorAll(`.${CLASS_SEPARATOR}`)).toHaveLength(2);
+    } finally {
+      Reflect.deleteProperty(document.documentElement, "scrollHeight");
+    }
+  });
+
   it("skips thumbs whose id already exists on the page", async () => {
     const { imageList } = buildListPage({ initialThumbIds: ["s100", "s200"] });
     mockFetchSequence([

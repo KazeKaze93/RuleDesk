@@ -10,10 +10,41 @@ import { vi } from "vitest";
 
 const stored = new Map<string, string>();
 
+/** The browser's locks (`navigator.locks`), which jsdom has not: one set for all the tabs. */
+function installLocks(): void {
+  const held = new Map<string, Promise<unknown>>();
+  const request = async (
+    name: string,
+    second: LockOptions | LockGrantedCallback<unknown>,
+    third?: LockGrantedCallback<unknown>,
+  ): Promise<unknown> => {
+    const callback = typeof second === "function" ? second : third;
+    const ifAvailable = typeof second !== "function" && second.ifAvailable === true;
+    if (callback === undefined) {
+      throw new Error("no callback");
+    }
+    if (ifAvailable && held.has(name)) {
+      return callback(null);
+    }
+    while (held.has(name)) {
+      await held.get(name);
+    }
+    const run = Promise.resolve(callback({ name, mode: "exclusive" }));
+    held.set(name, run.catch(() => undefined));
+    try {
+      return await run;
+    } finally {
+      held.delete(name);
+    }
+  };
+  Object.defineProperty(navigator, "locks", { configurable: true, value: { request } });
+}
+
 /** An empty script manager's storage. It gives copies, as a real one does. */
 export function installSharedStorage(): void {
   stored.clear();
   window.localStorage.clear();
+  installLocks();
   vi.stubGlobal("GM_getValue", (key: string, defaultValue?: unknown): unknown => {
     const value = stored.get(key);
     return value === undefined ? defaultValue : JSON.parse(value);
@@ -34,6 +65,8 @@ export async function openTab() {
     menu: await import("../src/pages/menu"),
     pager: await import("../src/site/favorites-pager"),
     sync: await import("../src/site/favorites-sync"),
+    syncRunner: await import("../src/site/favorites-sync-runner"),
+    downloads: await import("../src/features/downloads/queue"),
   };
 }
 

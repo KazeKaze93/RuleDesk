@@ -149,6 +149,44 @@ describe("mountFeedMerge", () => {
     expect(onChange).toHaveBeenCalled();
   });
 
+  it("pauses when the pages it reads hold only hidden posts, and goes on by one page at a click", async () => {
+    vi.useFakeTimers();
+    document.cookie = "tag_blacklist=bad; path=/";
+    const hidden = (id: number): HTMLElement => {
+      const node = thumb(id);
+      const image = document.createElement("img");
+      image.className = "preview";
+      image.title = "bad score:1 rating:explicit";
+      node.append(image);
+      return node;
+    };
+    const list = document.createElement("div");
+    list.className = "image-list";
+    list.append(thumb(1000));
+    document.body.append(list);
+    let id = 900;
+    vi.mocked(fetchNextPage).mockImplementation(() => {
+      id -= 1;
+      return Promise.resolve({ thumbs: [hidden(id)], nextUrl: `/index.php?pid=${String(id)}` });
+    });
+    try {
+      mountFeedMerge({ artistTags: ARTISTS, groupSize: GROUP_SIZE, onChange: () => {} });
+      await vi.advanceTimersByTimeAsync(30_000);
+      // The first page of the second group, then two that showed nothing.
+      expect(fetchNextPage).toHaveBeenCalledTimes(3);
+      const status = document.querySelector(".rdw-feed-merge-status");
+      expect(status?.textContent).toContain("Paused");
+
+      status?.querySelector("button")?.click();
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(fetchNextPage).toHaveBeenCalledTimes(4);
+      expect(status?.textContent).toContain("Load more");
+    } finally {
+      vi.useRealTimers();
+      document.cookie = "tag_blacklist=; path=/; max-age=0";
+    }
+  });
+
   it("keeps the page's own posts hidden and offers Retry when a group fails to load", async () => {
     const list = document.createElement("div");
     list.className = "image-list";
@@ -171,9 +209,13 @@ describe("mountFeedMerge", () => {
     expect(document.querySelectorAll(".rdw-feed-merge-pending")).toHaveLength(1);
     retry.click();
 
-    await vi.waitFor(() => {
-      expect(gridIds()).toEqual(["s11", "s10"]);
-    });
+    // The second request keeps its pause of a second: more than waitFor gives by itself.
+    await vi.waitFor(
+      () => {
+        expect(gridIds()).toEqual(["s11", "s10"]);
+      },
+      { timeout: 4000 },
+    );
     expect(document.querySelector(".rdw-feed-merge-pending")).toBeNull();
     vi.restoreAllMocks();
   });

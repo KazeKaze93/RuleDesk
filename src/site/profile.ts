@@ -165,12 +165,22 @@ function sleep(ms: number): Promise<void> {
   });
 }
 
+let reading: Promise<ProfileStats> | null = null;
+
 /**
- * Reads the user's profile numbers and stores them. Two requests. Throws with
- * a readable reason on a network error, a non-OK status, a missing profile
- * link or a page without the table.
+ * Reads the user's profile numbers and stores them. Two requests; asked again
+ * while they are on their way (Statistics closed and opened), it gives the same
+ * answer and makes no more. Throws with a readable reason on a network error, a
+ * non-OK status, a missing profile link or a page without the table.
  */
-export async function refreshProfileStats(): Promise<ProfileStats> {
+export function refreshProfileStats(): Promise<ProfileStats> {
+  reading ??= readFromSite().finally(() => {
+    reading = null;
+  });
+  return reading;
+}
+
+async function readFromSite(): Promise<ProfileStats> {
   const base = window.location.href;
   const profileUrl = readProfileUrl(await fetchPage(accountHomeUrl()), base);
   if (profileUrl === null) {
