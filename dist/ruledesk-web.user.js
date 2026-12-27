@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         RuleDesk Web
 // @namespace    https://github.com/kazekaze93/ruledesk-web
-// @version      0.75.6
+// @version      0.75.7
 // @description  Collections, playlists, favorites, artist updates, and page tweaks for rule34.xxx
 // @license      GPL-3.0-or-later
 // @match        https://rule34.xxx/*
@@ -10945,12 +10945,12 @@ startEarlyLayout();
 whenDomReady(() => {
 	applyLayoutBeforePaint();
 	scheduleAfterFirstPaint(() => {
-		module.import('./app-BlGdpYtC-DVQ7Zcgs.js').then(function(n){return n.aW}).then(({ startApp }) => startApp()).catch((error) => {
+		module.import('./app-BJKnUxxE-DFaFzwDH.js').then(function(n){return n.aW}).then(({ startApp }) => startApp()).catch((error) => {
 			log.error("start failed", error);
 		});
 	});
 });})}}));
-System.register("./app-BlGdpYtC-DVQ7Zcgs.js", ['./___monkey.entry.js'],(function(exports,module){'use strict';var resolveSwitchThumbOn,
+System.register("./app-BJKnUxxE-DFaFzwDH.js", ['./___monkey.entry.js'],(function(exports,module){'use strict';var resolveSwitchThumbOn,
 RDW_THEME_ATTR,
 APPEARANCE_THEME_SITE,
 SITE_DEFAULT_SWITCH_ON,
@@ -31980,35 +31980,35 @@ var followingFactory = null;
 var statsFactory = null;
 function getSettingsFactory() {
 	if (settingsFactory === null) settingsFactory = async () => {
-		const mod = await module.import('./settings-page-W-dBPl6I-DcMLlDxk.js');
+		const mod = await module.import('./settings-page-BnxoVYFa-CJ42CM_a.js');
 		return /* @__PURE__ */ createVNode(mod.SettingsPage, {});
 	};
 	return settingsFactory;
 }
 function getCollectionsFactory() {
 	if (collectionsFactory === null) collectionsFactory = async () => {
-		const mod = await module.import('./collections-page-DlE49mcq-CZ1-ea6K.js');
+		const mod = await module.import('./collections-page-DK2U5HeQ-4ZUEe26c.js');
 		return /* @__PURE__ */ createVNode(mod.CollectionsPage, {});
 	};
 	return collectionsFactory;
 }
 function getFollowingFactory() {
 	if (followingFactory === null) followingFactory = async () => {
-		const mod = await module.import('./following-page-CESCz2mc-y3zVXTdr.js');
+		const mod = await module.import('./following-page-Bsm8e15P-y5G9W-xC.js');
 		return /* @__PURE__ */ createVNode(mod.FollowingPage, {});
 	};
 	return followingFactory;
 }
 function getStatsFactory() {
 	if (statsFactory === null) statsFactory = async () => {
-		const mod = await module.import('./stats-section-BCnANCrI-BeME9hi5.js');
+		const mod = await module.import('./stats-section-BsJnGKCn-D_92j0qt.js');
 		return /* @__PURE__ */ createVNode(mod.StatsPage, {});
 	};
 	return statsFactory;
 }
 function collectionDetailFactory(collectionId) {
 	return async () => {
-		const mod = await module.import('./collection-detail-page-DW0_upel-B0v6agl6.js');
+		const mod = await module.import('./collection-detail-page-CZSYwOa5-DiReDesW.js');
 		return /* @__PURE__ */ createVNode(mod.CollectionDetailPage, { collectionId }, collectionId);
 	};
 }
@@ -33665,8 +33665,8 @@ async function startApp() {
 	await yieldToMain();
 	step("favorites sync resume", maybeResumeFavoritesSync);
 	step("stats point", recordStatsPoint);
-}var appBlGdpYtC=/*#__PURE__*/Object.freeze({__proto__:null,A:useEscape,C:FEATURES,D:fetchNextPage,E:featureSettingsGroup,F:readSiteBlacklist,I:writeSiteBlacklist,M:useTagKindLookup,N:chipKindOfTag,O:fetchArtistSnapshot,P:TAG_KIND_LOOKUP_SETTING_ID,S:isFeatureEnabled,T:SETTINGS_GROUPS,_:readViewMode,a:SETTINGS_SECTION_UPLOAD,b:applyCssOnlyFeatureEnabled,c:writeTagSets,d:FOLLOWING_VIEW_STATE_ID,f:PAGE_CENTRE_PADDING,g:isViewMode,h:VIEW_OPTIONS,i:saveBackground,j:topFavoriteTags,k:setGridFavButtonsVisible,l:navigateToRdwRoute,m:VIEW_LIST,n:clearBackground,o:TAG_SET_TAGS_MAX,p:VIEW_LABEL,r:loadBackground,s:readFreshTagSets,startApp:startApp,t:backgroundTooLarge,u:COLLECTIONS_VIEW_STATE_ID,v:writeViewMode,w:SETTINGS_GROUP,x:getFeatureChoice,y:applyCssOnlyFeatureChoice});exports("aW",appBlGdpYtC);})}}));
-System.register("./settings-page-W-dBPl6I-DcMLlDxk.js", ['./app-BlGdpYtC-DVQ7Zcgs.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var useState,
+}var appBJKnUxxE=/*#__PURE__*/Object.freeze({__proto__:null,A:useEscape,C:FEATURES,D:fetchNextPage,E:featureSettingsGroup,F:readSiteBlacklist,I:writeSiteBlacklist,M:useTagKindLookup,N:chipKindOfTag,O:fetchArtistSnapshot,P:TAG_KIND_LOOKUP_SETTING_ID,S:isFeatureEnabled,T:SETTINGS_GROUPS,_:readViewMode,a:SETTINGS_SECTION_UPLOAD,b:applyCssOnlyFeatureEnabled,c:writeTagSets,d:FOLLOWING_VIEW_STATE_ID,f:PAGE_CENTRE_PADDING,g:isViewMode,h:VIEW_OPTIONS,i:saveBackground,j:topFavoriteTags,k:setGridFavButtonsVisible,l:navigateToRdwRoute,m:VIEW_LIST,n:clearBackground,o:TAG_SET_TAGS_MAX,p:VIEW_LABEL,r:loadBackground,s:readFreshTagSets,startApp:startApp,t:backgroundTooLarge,u:COLLECTIONS_VIEW_STATE_ID,v:writeViewMode,w:SETTINGS_GROUP,x:getFeatureChoice,y:applyCssOnlyFeatureChoice});exports("aW",appBJKnUxxE);})}}));
+System.register("./settings-page-BnxoVYFa-CJ42CM_a.js", ['./app-BJKnUxxE-DFaFzwDH.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var useState,
 useRef,
 useEffect,
 settingsSectionFromHash,
@@ -33808,6 +33808,7 @@ createDefaultFavs,
 parseFavsStrict,
 STORAGE_BACKUP_KEY,
 extractFavIdsFromMarks,
+isPlaylist,
 gridDensityFeature,
 STATS_MENU_SETTING_ID,
 STICKY_HEADER_SETTING_ID,
@@ -33960,6 +33961,7 @@ createDefaultFavs=module.dj;
 parseFavsStrict=module.dk;
 STORAGE_BACKUP_KEY=module.dl;
 extractFavIdsFromMarks=module.dm;
+isPlaylist=module.bz;
 gridDensityFeature=module.av;
 STATS_MENU_SETTING_ID=module.dn;
 STICKY_HEADER_SETTING_ID=module.dp;
@@ -34808,10 +34810,26 @@ function mergeArtists(current, incoming) {
 	});
 	return Array.from(byTag.values());
 }
+/**
+* A collection that is here and in the file. Its name, group and order are the
+* file's; the posts of a custom one are of both, those only here at the end, as
+* if added after the backup. A saved search is a query and is taken as it is.
+*/
+function mergeCollection(current, incoming) {
+	if (current === void 0 || !isPlaylist(current) || !isPlaylist(incoming)) return incoming;
+	return {
+		...incoming,
+		postIds: [.../* @__PURE__ */ new Set([...incoming.postIds ?? [], ...current.postIds ?? []])],
+		thumbs: {
+			...current.thumbs,
+			...incoming.thumbs
+		}
+	};
+}
 function mergeCollections(current, incoming) {
 	const byId = /* @__PURE__ */ new Map();
 	for (const entry of current) byId.set(entry.id, entry);
-	for (const entry of incoming) byId.set(entry.id, entry);
+	for (const entry of incoming) byId.set(entry.id, mergeCollection(byId.get(entry.id), entry));
 	return Array.from(byId.values());
 }
 function mergeMarks(current, incoming) {
@@ -35011,7 +35029,7 @@ var INCLUDE_FAVORITES_LABEL = "Include favorites";
 var INCLUDE_FAVORITES_ID = "rdw-backup-include-favs";
 var FAVORITES_EXPORT_HINT = "Favorites restore via Favorites sync. Include them in the file only if you need to copy the local fav list.";
 var IMPORT_TITLE = "Import the file";
-var IMPORT_MESSAGE = "Merge adds the collections, followed artists and marks of the file to the ones here and takes the settings from the file. Replace erases what is here first.";
+var IMPORT_MESSAGE = "Merge adds the collections, followed artists and marks of the file to the ones here and takes the settings from the file. A collection that is in both keeps the posts of both. Replace erases what is here first.";
 var IMPORT_MERGE_LABEL = "Merge into current data";
 var IMPORT_REPLACE_LABEL = "Replace current data";
 var REPLACE_TITLE = "Replace everything?";
@@ -36721,7 +36739,7 @@ function SettingsPage() {
 		]
 	});
 }})}}));
-System.register("./collections-page-DlE49mcq-CZ1-ea6K.js", ['./___monkey.entry.js','./app-BlGdpYtC-DVQ7Zcgs.js','./filter-terms-Y4_Wjz7R-B7rlh9CE.js'],(function(exports){'use strict';var reloadFromStorage,
+System.register("./collections-page-DK2U5HeQ-4ZUEe26c.js", ['./___monkey.entry.js','./app-BJKnUxxE-DFaFzwDH.js','./filter-terms-Y4_Wjz7R-BEg4vKxh.js'],(function(exports){'use strict';var reloadFromStorage,
 load,
 listCollectionGroups,
 UI_TEXT,
@@ -38221,7 +38239,7 @@ function CollectionsPage() {
 		]
 	});
 }})}}));
-System.register("./following-page-CESCz2mc-y3zVXTdr.js", ['./___monkey.entry.js','./app-BlGdpYtC-DVQ7Zcgs.js','./filter-terms-Y4_Wjz7R-B7rlh9CE.js'],(function(exports){'use strict';var reloadFromStorage,
+System.register("./following-page-Bsm8e15P-y5G9W-xC.js", ['./___monkey.entry.js','./app-BJKnUxxE-DFaFzwDH.js','./filter-terms-Y4_Wjz7R-BEg4vKxh.js'],(function(exports){'use strict';var reloadFromStorage,
 getSeenPostId,
 listFollowGroups,
 followKindOf,
@@ -39507,7 +39525,7 @@ function FollowingPage() {
 		]
 	});
 }})}}));
-System.register("./filter-terms-Y4_Wjz7R-B7rlh9CE.js", ['./app-BlGdpYtC-DVQ7Zcgs.js'],(function(exports){'use strict';var useState,
+System.register("./filter-terms-Y4_Wjz7R-BEg4vKxh.js", ['./app-BJKnUxxE-DFaFzwDH.js'],(function(exports){'use strict';var useState,
 useContext,
 OverlayInPlace,
 useRef,
@@ -40460,7 +40478,7 @@ function matchesAnyTerm(texts, terms) {
 	const lowered = texts.map((text) => text.toLowerCase());
 	return terms.some((term) => lowered.some((text) => text.includes(term)));
 }})}}));
-System.register("./stats-section-BCnANCrI-BeME9hi5.js", ['./app-BlGdpYtC-DVQ7Zcgs.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var createVNode,
+System.register("./stats-section-BsJnGKCn-D_92j0qt.js", ['./app-BJKnUxxE-DFaFzwDH.js','./___monkey.entry.js','./format-date-BzlgeVEi-Bc3e-WAe.js'],(function(exports){'use strict';var createVNode,
 Card,
 useState,
 useEffect,
@@ -41193,7 +41211,7 @@ function formatMonth(time) {
 		year: "numeric"
 	});
 }})}}));
-System.register("./collection-detail-page-DW0_upel-B0v6agl6.js", ['./app-BlGdpYtC-DVQ7Zcgs.js','./___monkey.entry.js'],(function(exports){'use strict';var useState,
+System.register("./collection-detail-page-CZSYwOa5-DiReDesW.js", ['./app-BJKnUxxE-DFaFzwDH.js','./___monkey.entry.js'],(function(exports){'use strict';var useState,
 useEscape,
 useRef,
 useMemo,

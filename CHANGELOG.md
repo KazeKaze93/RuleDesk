@@ -2,6 +2,10 @@
 
 What changed for the user in each version, newest first. Versions before 0.12.0 are not listed.
 
+## 0.75.7
+
+- Import, Merge: a custom collection that is both in the file and in the browser now holds the posts of both. Before, the file's version took its place, and the posts added after the backup were gone. The name, the group and the order come from the file, and the posts that are only in the browser go to the end. A post removed from the collection after the backup comes back
+
 ## 0.75.6
 
 - Fixed: a tab opened earlier could undo what was saved in another one. A switch in the settings, a change of the theme, "Mark all seen" or an import, made in the older tab, wrote that tab's old copy of the data over everything: a collection made or an artist followed in the other tab meanwhile was gone. Every write is now made on the data as it is at that moment. An export made in an older tab holds everything as well

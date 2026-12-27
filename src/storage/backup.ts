@@ -25,6 +25,7 @@ import {
   StorageSchema,
   createDefaultFavs,
   createDefaultStorage,
+  isPlaylist,
   stripLegacyPanelWindowSize,
   type FavsData,
   type StorageData,
@@ -247,6 +248,25 @@ function mergeArtists(
   return Array.from(byTag.values());
 }
 
+/**
+ * A collection that is here and in the file. Its name, group and order are the
+ * file's; the posts of a custom one are of both, those only here at the end, as
+ * if added after the backup. A saved search is a query and is taken as it is.
+ */
+function mergeCollection(
+  current: StorageData["collections"][number] | undefined,
+  incoming: StorageData["collections"][number],
+): StorageData["collections"][number] {
+  if (current === undefined || !isPlaylist(current) || !isPlaylist(incoming)) {
+    return incoming;
+  }
+  return {
+    ...incoming,
+    postIds: [...new Set([...(incoming.postIds ?? []), ...(current.postIds ?? [])])],
+    thumbs: { ...current.thumbs, ...incoming.thumbs },
+  };
+}
+
 function mergeCollections(
   current: StorageData["collections"],
   incoming: StorageData["collections"],
@@ -256,7 +276,7 @@ function mergeCollections(
     byId.set(entry.id, entry);
   }
   for (const entry of incoming) {
-    byId.set(entry.id, entry);
+    byId.set(entry.id, mergeCollection(byId.get(entry.id), entry));
   }
   return Array.from(byId.values());
 }
